@@ -1,0 +1,10 @@
+# One project and the services it deploys.
+# Where each push lands is decided by the platform's environment triggers.
+apiVersion: v2
+name: "ai-intake-portal"
+
+services:
+  - name: "ai-intake-portal"
+    dockerfile: Dockerfile
+    port: 3000
+    public: true
