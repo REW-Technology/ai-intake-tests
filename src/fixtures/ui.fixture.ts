@@ -6,19 +6,32 @@ import {
   mockIdentity,
   mockIdentityForLocalUser,
 } from '@/mocks';
-import { AppShellPage } from '@/ui/pages';
+import {
+  AppShellPage,
+  HomePage,
+  RequestFormPage,
+  ReviewSubmitPage,
+  SubmittedPage,
+} from '@/ui/pages';
 import type { UserMenuWidget } from '@/ui/pages';
 
 import { expect, test as base } from './base.fixture';
 
 export interface UiFixtures {
-  /** Auto fixture: applies the spec's persona to the local browser context. */
+  /** Auto fixture: applies the test's persona to the local browser context. */
   personaSession: void;
   /** The mocked backend. Every `/api/**` call is intercepted; unregistered routes answer 501. */
   mocks: MockBackend;
   /** The signed-in shell, with `userMenu`. */
   app: AppShellPage;
+  home: HomePage;
   userMenu: UserMenuWidget;
+  /** The request form (`/drafts/new`, `/drafts/:id`). */
+  form: RequestFormPage;
+  /** Review and submit (`/drafts/:id/review`). */
+  review: ReviewSubmitPage;
+  /** The Submitted page (`/requests/:id/submitted`). */
+  submitted: SubmittedPage;
 }
 
 /**
@@ -49,11 +62,19 @@ export const test = base.extend<UiFixtures>({
             'For deployed environments use the e2e level (real backend).'
         );
       }
+      // Functional UI tests do not depend on motion; disabling transitions keeps MUI's jump menu stable while
+      // an evaluation re-renders its items.
+      await page
+        .addStyleTag({
+          content:
+            '*, *::before, *::after { transition: none !important; animation: none !important; }',
+        })
+        .catch(() => undefined);
       const mocks = new MockBackend(page);
       const specLocalUser = localUserId(persona);
       mocks.on('GET', '/api/me', ({ request }) => {
         const requestedUser = localUserIdFromRequest(request) ?? specLocalUser;
-        // The same local user as the spec keeps the spec identity (Finance/Governance personas share
+        // The same local user as the test keeps the test identity (Finance/Governance personas share
         // `local-reviewer` locally); a different one means the user menu switched, so answer as that user.
         const identity =
           requestedUser === specLocalUser
@@ -72,8 +93,24 @@ export const test = base.extend<UiFixtures>({
     await use(new AppShellPage(page));
   },
 
+  home: async ({ page }, use) => {
+    await use(new HomePage(page));
+  },
+
   userMenu: async ({ app }, use) => {
     await use(app.userMenu);
+  },
+
+  form: async ({ page }, use) => {
+    await use(new RequestFormPage(page));
+  },
+
+  review: async ({ page }, use) => {
+    await use(new ReviewSubmitPage(page));
+  },
+
+  submitted: async ({ page }, use) => {
+    await use(new SubmittedPage(page));
   },
 });
 

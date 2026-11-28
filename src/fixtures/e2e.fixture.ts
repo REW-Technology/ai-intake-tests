@@ -1,8 +1,18 @@
 import type { BrowserContext, Page } from '@playwright/test';
 
+import { ApiClient } from '@/api/api-client';
+import { RequestTypesApi } from '@/api/request-types';
 import { auth } from '@/auth';
 import { config, type Persona } from '@/config';
-import { AppShellPage, UserMenuWidget } from '@/ui/pages';
+import {
+  AppShellPage,
+  HomePage,
+  MyRequestsPage,
+  RequestFormPage,
+  ReviewSubmitPage,
+  SubmittedPage,
+  UserMenuWidget,
+} from '@/ui/pages';
 
 import { expect, test as base } from './base.fixture';
 
@@ -15,10 +25,22 @@ export interface OpenedSession {
 }
 
 export interface E2EFixtures {
-  /** Auto fixture: applies the spec's persona to the local browser context. */
+  /** Auto fixture: applies the test's persona to the local browser context. */
   personaSession: void;
   app: AppShellPage;
+  home: HomePage;
+  myRequests: MyRequestsPage;
   userMenu: UserMenuWidget;
+  /** The request form (`/drafts/new`, `/drafts/:id`). */
+  form: RequestFormPage;
+  /** Review and submit (`/drafts/:id/review`). */
+  review: ReviewSubmitPage;
+  /** The Submitted page (`/requests/:id/submitted`). */
+  submitted: SubmittedPage;
+  /** The portal's canonical entry URL. */
+  portalUrl: URL;
+  /** Reads the active request types from the API, for expected test data. */
+  requestTypes: RequestTypesApi;
   /**
    * A second (or third) signed-in browser for a multi-user scenario, e.g. a requester and a reviewer at the
    * same time. Local switches fake users per context; a deployed environment loads the persona's saved SSO
@@ -32,11 +54,11 @@ export interface E2EFixtures {
  *
  * - Local: the project starts as a requester; switch with the UI user menu (`userMenu.switchTo`), or use
  *   `openAs` for a second user.
- * - Dev/UAT: declare the persona at the top of the spec with `test.use(asPersona('reviewerTech'))`. There is
+ * - Dev/UAT: declare the persona at the top of the test with `test.use(asPersona('reviewerTech'))`. There is
  *   no switcher on UAT.
  */
 export const test = base.extend<E2EFixtures>({
-  // Local only: `test.use({ persona })` changes the fake user of the primary page. Deployed specs choose a
+  // Local only: `test.use({ persona })` changes the fake user of the primary page. Deployed tests choose a
   // persona with `test.use(asPersona(...))`, which sets the context's saved session at creation.
   personaSession: [
     async ({ context, persona }, use) => {
@@ -55,6 +77,34 @@ export const test = base.extend<E2EFixtures>({
   app: async ({ page }, use) => {
     config.requireAppUrl();
     await use(new AppShellPage(page));
+  },
+
+  home: async ({ page }, use) => {
+    await use(new HomePage(page));
+  },
+
+  myRequests: async ({ page }, use) => {
+    await use(new MyRequestsPage(page));
+  },
+
+  form: async ({ page }, use) => {
+    await use(new RequestFormPage(page));
+  },
+
+  review: async ({ page }, use) => {
+    await use(new ReviewSubmitPage(page));
+  },
+
+  submitted: async ({ page }, use) => {
+    await use(new SubmittedPage(page));
+  },
+
+  portalUrl: async ({}, use) => {
+    await use(new URL(config.requireAppUrl()));
+  },
+
+  requestTypes: async ({ page }, use) => {
+    await use(new RequestTypesApi(new ApiClient(page.request)));
   },
 
   openAs: async ({ browser }, use) => {

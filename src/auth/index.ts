@@ -16,11 +16,11 @@ export const auth: AuthStrategy =
   authMode === 'local-users' ? new LocalUserStrategy() : new PlatformSessionStrategy();
 
 /**
- * Shorthand for a spec that acts as one persona in a deployed environment:
+ * Shorthand for a test that acts as one persona in a deployed environment:
  *
  *   test.use(asPersona('reviewerTech'));
  *
- * Local specs can also do this, but usually switch with the UI user menu instead.
+ * Local tests can also do this, but usually switch with the UI user menu instead.
  */
 export const asPersona = (
   persona: Persona

@@ -1,0 +1,246 @@
+Routing rules
+
+    Should be configurable on the portal for Admin role
+
+Request Types vs Form Sections
+
+           Section         AI Initiative   System         Data Access Technology
+                                           Integration                Procurement
+           Problem         Mandatory       Mandatory     Mandatory     Mandatory
+           Description
+           Business        Mandatory       Mandatory     Mandatory     Mandatory
+           Value
+           KPI             Mandatory       Mandatory     Mandatory     Mandatory
+           Definition
+           Feasibility     Mandatory       Mandatory     Mandatory     Optional
+           Systems         Optional        Mandatory     Optional      Optional
+           Involved
+           Data        Optional            Mandatory     Mandatory     Optional
+           Dependencie
+           s
+           Existing    Mandatory           Mandatory     Mandatory     Mandatory
+           Reuse Check
+           Risk            Mandatory       Mandatory     Mandatory     Mandatory
+           Assessment
+           Funding         Mandatory       Optional      Optional      Mandatory
+           Information
+           Vendor          Conditional     Conditional   Conditional   Mandatory
+           Information
+           STEP         Conditional        Conditional   Conditional   Conditional
+           Questionnair
+           e
+
+
+Routing Matrix
+AI Initiative
+
+                Condition                             Reviewer/Queue
+                All AI Initiatives                    Governance Review
+                All AI Initiatives                    Architecture Review
+                New AI Capability                     AI Review
+                Sensitive Data = Confidential /       Security Review
+                Restricted
+                New Vendor                            Procurement Review
+                Estimated Cost > Funding              Finance Approval
+                Threshold
+                External Data Transfer                Compliance Review
+
+Typical Flow
+
+
+             1     Submitted
+             2     ↓
+             3
+             4     Governance Review
+             5
+             6       ↓
+             7
+             8     Architecture Review
+             9
+            10       ↓
+            11
+            12     AI Review
+            13
+            14       ↓
+            15
+            16     Additional Reviews (if required)
+            17
+            18       ↓
+            19
+            20     Pending Approval
+            21
+            22       ↓
+            23
+            24     Approved / Rejected
+
+
+
+
+System Integration
+
+                Condition                             Reviewer/Queue
+                All Integrations                      Governance Review
+                All Integrations                      Architecture Review
+           New Integration                       Integration Review
+           Sensitive Data                        Security Review
+           New Vendor                            Procurement Review
+           External Data Transfer                Compliance Review
+
+Typical Flow
+            1    Submitted
+            2
+            3     ↓
+            4
+            5    Architecture Review
+            6
+            7     ↓
+            8
+            9    Integration Review
+           10
+           11     ↓
+           12
+           13    Additional Reviews
+           14
+           15     ↓
+           16
+           17    Pending Approval
+           18
+           19     ↓
+           20
+           21    Approved / Rejected
+
+
+
+
+Data Access Request
+
+           Condition                             Reviewer/Queue
+           All Data Access Requests              Governance Review
+           Data Owner Identified                 Data Owner Review
+           Confidential / Restricted Data        Security Review
+           External Data Transfer                Compliance Review
+           AI Usage Identified                   AI Review
+
+Typical Flow
+               1 Submitted
+               2
+               3 ↓
+               4
+               5 Data Owner Review
+               6
+               7 ↓
+               8
+               9 Security Review (if required)
+           10
+           11 ↓
+           12
+           13 Compliance Review (if required)
+           14
+           15 ↓
+           16
+           17 Pending Approval
+           18
+           19 ↓
+           20
+           21 Approved / Rejected
+           22
+
+Technology Procurement
+
+           Condition                            Reviewer/Queue
+           All Procurement Requests             Governance Review
+           All Procurement Requests             Procurement Review
+           New Vendor                           Procurement Review
+           Technology Introduction              Architecture Review
+           Confidential Data Processing         Security Review
+           Cost Threshold Exceeded              Finance Approval
+           External Data Transfer               Compliance Review
+
+Typical Flow
+            1   Submitted
+            2
+            3    ↓
+            4
+            5   Procurement Review
+            6
+            7    ↓
+            8
+            9   Architecture Review
+           10
+           11    ↓
+           12
+           13   Security Review
+           14
+           15    ↓
+           16
+           17   Finance Approval
+           18
+           19    ↓
+           20
+           21   Pending Approval
+           22
+           23    ↓
+           24
+           25   Approved / Rejected
+           26
+
+STEP Trigger Matrix
+           Trigger                    Condition                Additional Review
+           New Vendor                 Vendor not in            Procurement
+                                      Approved Vendor
+                                      Register
+           New Integration            System not in            Architecture
+                                      Integration Catalogue
+           Sensitive Data             Confidential or          Security
+                                      Restricted
+           New AI Solution            AI Initiative selected or AI Review
+                                      AI capability included
+           External Data Transfer     "Yes" on                 Compliance
+                                      External/Cross-Border
+                                      Transfer question
+           High Funding Request       Cost exceeds             Finance
+                                      configurable threshold
+
+
+Final Approval Matrix
+After all required reviews are complete:
+
+ Request Complexity                                Final Approver
+ Standard Request                                  Governance Lead
+ Security Exception                                Governance Lead + Security Owner
+ New Vendor                                        Governance Lead + Procurement Owner
+ High Cost Request                                 Governance Lead + Finance Owner
+ Strategic / High Impact Initiative                Governance Lead with escalation capability
+                                                   to Steering Committee
+
+Status Progression
+            1 Draft
+            2
+            3 ↓
+            4
+            5 Submitted
+            6
+            7 ↓
+            8
+            9 Under Review
+           10
+11    ↓
+12
+13   Information Requested (optional)
+14
+15    ↓
+16
+17   Architecture Review (if applicable)
+18
+19    ↓
+20
+21   Additional Reviews (STEP triggered)
+22
+23    ↓
+24
+25   Pending Approval
+26
+27    ↓
+28
+29   Approved / Rejected
+

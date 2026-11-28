@@ -1,4 +1,4 @@
-import { expect, type Locator } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 
 import { UserMenuWidget } from '../components/user-menu.widget';
 import { BasePage } from './base.page';
@@ -23,9 +23,12 @@ export class AppShellPage extends BasePage {
     return this.page.getByRole('heading', { level: 1 });
   }
 
-  /** Opens the app and waits for the shell, i.e. for `/api/me` and the first page to resolve. */
+  /**
+   * Opens the app and waits for the shell, i.e. for `/api/me` and the first page to resolve. The top bar's title
+   * is used, not the menu: below `md` the menu lives in a closed drawer, so it is not on the page until opened.
+   */
   async open(path = '/'): Promise<void> {
     await this.goto(path);
-    await expect(this.mainMenu).toBeVisible();
+    await this.heading.waitFor({ state: 'visible' });
   }
 }

@@ -22,6 +22,17 @@ export interface Me {
   environment: string;
 }
 
+/** GET /api/request-types - an active request type of the live release. */
+export interface RequestTypeSummary {
+  key: string;
+  name: string;
+}
+
+/** GET /api/request-types */
+export interface RequestTypeList {
+  items: RequestTypeSummary[];
+}
+
 /** RFC 9457 problem detail, as the backend returns it (`application/problem+json`). */
 export interface ProblemDetail {
   type?: string;

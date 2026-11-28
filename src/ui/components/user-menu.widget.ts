@@ -38,6 +38,14 @@ export class UserMenuWidget {
     await expect(this.panel).toBeHidden();
   }
 
+  /** Opens the menu, reads the signed-in name, and closes it. */
+  async signedInName(): Promise<string> {
+    await this.open();
+    const name = (await this.panel.getByRole('paragraph').first().innerText()).trim();
+    await this.close();
+    return name;
+  }
+
   /**
    * Opens the menu, checks the signed-in name, and closes it. The profile name is a paragraph; the local
    * switcher lists the same name on a menu item, so a plain text locator would match twice.

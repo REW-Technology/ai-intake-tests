@@ -5,7 +5,7 @@ import { ApiSessions } from '@/api/api-session';
 import { expect, test as base } from './base.fixture';
 
 export interface ApiFixtures {
-  /** The API client for the spec's `persona` option. */
+  /** The API client for the test's `persona` option. */
   api: ApiClient;
   /** A client for another persona, cached per worker. */
   as: (persona: Persona) => Promise<ApiClient>;
