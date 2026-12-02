@@ -24,6 +24,21 @@ export class HomePage extends BasePage {
     return this.requestTypes.getByText(name, { exact: true });
   }
 
+  /** Administrators' "Needs attention": one count per All requests Show filter, each a link to that list. */
+  get needsAttention(): Locator {
+    return this.page.getByRole('region', { name: 'Needs attention' });
+  }
+
+  /** "Your reviews": a Reviewer's or Administrator's queue counts, each opening its tab. */
+  get yourReviews(): Locator {
+    return this.page.getByRole('region', { name: 'Your reviews' });
+  }
+
+  /** A "Your reviews" or "Needs attention" count link, by its accessible name ("4 Waiting in your areas"). */
+  countLink(name: string | RegExp): Locator {
+    return this.page.getByTestId('count-link').filter({ hasText: name }).first();
+  }
+
   /** "Your requests": the requester's active requests, newest update first, with status and next action. */
   get yourRequests(): Locator {
     return this.page.getByRole('region', { name: 'Your requests' });

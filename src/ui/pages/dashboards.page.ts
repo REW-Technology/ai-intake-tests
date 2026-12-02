@@ -30,6 +30,14 @@ export class DashboardsPage extends BasePage {
     return this.page.getByRole('table', { name: `${title}, as a table`, exact: true });
   }
 
+  /**
+   * A line chart's drawn series path. The drawing is decoration for screen readers, so this is only for the line's
+   * shape (its continuity), never for its figures: those come from `chartTable`.
+   */
+  chartLine(title: string): Locator {
+    return this.chart(title).locator('path.MuiLineChart-line');
+  }
+
   /** A pie's legend: the list of slices with their counts and shares. */
   pieLegend(title: string): Locator {
     return this.chart(title).getByRole('list');

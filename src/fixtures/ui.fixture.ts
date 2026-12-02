@@ -14,6 +14,7 @@ import {
   NotificationsPage,
   RequestDetailPage,
   RequestFormPage,
+  ReviewQueuePage,
   ReviewSubmitPage,
   SubmittedPage,
 } from '@/ui/pages';
@@ -42,6 +43,8 @@ export interface UiFixtures {
   dashboards: DashboardsPage;
   /** A submitted request's detail (`/requests/:id`). */
   requestDetail: RequestDetailPage;
+  /** The review queue (`/review-queue`): its views, filters and entries. */
+  reviewQueue: ReviewQueuePage;
   /** Notifications (`/notifications`). */
   notifications: NotificationsPage;
 }
@@ -135,6 +138,10 @@ export const test = base.extend<UiFixtures>({
 
   requestDetail: async ({ page }, use) => {
     await use(new RequestDetailPage(page));
+  },
+
+  reviewQueue: async ({ page }, use) => {
+    await use(new ReviewQueuePage(page));
   },
 
   notifications: async ({ page }, use) => {

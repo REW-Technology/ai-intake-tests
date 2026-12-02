@@ -266,9 +266,64 @@ test.describe('US 5.2 role-based access control (UI, mocked)', () => {
       await expect(app.heading).toHaveText('Admin');
       await expect(page.getByTestId('no-access-state')).toHaveCount(0);
       if (!isPhone(page)) {
-        await expect(page.getByRole('link', { name: 'Access' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Audit log' })).toBeVisible();
+        for (const name of [
+          'Configuration',
+          'Access',
+          'Business units and calendar',
+          'Audit log',
+          'Email outbox',
+        ]) {
+          await expect(page.getByRole('link', { name })).toBeVisible();
+        }
       }
+    });
+
+    test('[test] AC4: Home shows the Needs attention counts and each opens its Show filter', async ({
+      app,
+      home,
+      mocks,
+    }) => {
+      await mocks.json('GET', '/api/requests/attention-counts', {
+        manualAssignment: 2,
+        overrideRequested: 3,
+        rejected: 4,
+        assigneeWithoutRole: 5,
+        stepAreaNotInPlan: 6,
+        rejectedWithinDays: 30,
+      });
+      await mocks.json('GET', '/api/admin/job-health', {
+        lateJobs: [],
+        heldEmails: 0,
+        failedScopeReports: { count: 0, requests: [] },
+      });
+      await mocks.json('GET', '/api/request-types', { items: [] });
+      await mocks.json('GET', '/api/requests/mine', {
+        items: [],
+        page: 0,
+        size: 5,
+        totalItems: 0,
+      });
+      await mocks.json('GET', '/api/information-requests/mine', { items: [] });
+      await mocks.json('GET', '/api/notifications/unread-count', { count: 0 });
+      await mocks.json('GET', '/api/review-queue/counts', { waiting: 0, assigned: 0, overdue: 0 });
+
+      await app.open();
+      const attention = home.needsAttention;
+      await expect(attention).toBeVisible();
+
+      await test.step('Assert: each count links to All requests with its Show filter', async () => {
+        const links = [
+          [2, 'MANUAL_ASSIGNMENT'],
+          [3, 'OVERRIDE_REQUESTED'],
+          [4, 'REJECTED_RECENTLY'],
+          [5, 'ASSIGNEE_WITHOUT_ROLE'],
+          [6, 'STEP_AREA_NOT_IN_PLAN'],
+        ] as const;
+        for (const [count, attentionFilter] of links) {
+          const link = attention.getByRole('link', { name: new RegExp(`^${count}\\b`) });
+          await expect(link).toHaveAttribute('href', `/requests?attention=${attentionFilter}`);
+        }
+      });
     });
 
     test('[test] AC4: an administrator gets the request and manual step actions', async ({

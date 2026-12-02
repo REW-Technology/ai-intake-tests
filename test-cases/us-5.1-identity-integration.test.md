@@ -22,6 +22,7 @@ Automation:
 - `tests/api/us-5.1-identity-integration.test.ts` — AC1/AC2 (identity and environment are stable across sessions, admin-readable profile and grants, no local password endpoints), refusal of an unknown principal with no account creation, and sign-out. It also pins D-37: the platform profile discloses no business unit or job title.
 - `tests/ui/us-5.1-identity-integration.test.ts` — AC2/AC3 on the mocked UI: the account menu shows name, email and roles, asks for no portal password, and is read-only (no edit fields and no business-unit/job-title attributes); switching identity reloads the shell with that user's roles.
 - `tests/e2e/us-5.1-identity-journey.test.ts` — AC2/AC3/AC4 end to end: the real sign-in identity persists across a reload, and the local fake-user switch changes the role-based menu.
+- `tests/ui/session-expired.test.ts` — AC5 on the mocked UI: a 401 while a page is open reloads once, and a continued 401 shows **Your session has ended** without the menu.
 
 Preconditions (common to all cases):
 
@@ -148,3 +149,29 @@ Requirement: `US 5.1 AC1`, `US 5.1 AC4`; local-only substitute for `D-36`.
   *Expected*: The chosen identity and its role-based menu remain.
 - Repeat on Dev or UAT
   *Expected*: The switcher and the **Local user** section are absent; sign-in is the platform SSO.
+
+<!-- test
+type: manual
+priority: critical
+tags: us-5.1, ac5, session, expiry, smoke
+-->
+
+# A session that ends while a page is open shows Your session has ended
+
+The portal follows the platform session and never leaves the user on a broken page (US 5.1 AC5; Spec 4.15).
+
+Requirement: `US 5.1 AC5`.
+
+## Steps
+
+- Sign in and open _My requests_
+  *Expected*: The page and its menu load normally.
+- End the platform session (sign out in another tab, or let the platform session expire), then trigger a page read (for example reload or change a filter)
+  *Expected*: The first `401` reloads the page, which goes through the platform sign-in.
+- If the session is still refused after that reload
+  *Expected*: The page shows **Your session has ended**, **Sign in again to continue.** and a **Sign in again** button.
+  *Expected*: The main menu and account menu are not shown.
+- Select **Sign in again**
+  *Expected*: The page reloads through the platform sign-in; a working session returns to the portal.
+- Repeat on local with a mocked `401` on `/api/me` after a reload
+  *Expected*: The same page shows, without a reload loop.

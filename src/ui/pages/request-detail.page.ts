@@ -54,6 +54,13 @@ export class RequestDetailPage extends BasePage {
     if (await this.actionsButton.isVisible().catch(() => false)) await this.actionsButton.click();
   }
 
+  /** Below md the actions drawer hides the page from the accessibility tree until it is closed. */
+  async closeActions(): Promise<void> {
+    if (!(await this.actionsButton.isVisible().catch(() => false))) {
+      await this.page.keyboard.press('Escape');
+    }
+  }
+
   /** The history table from md up, its card list below. */
   get historyTable(): Locator {
     return this.page

@@ -266,6 +266,23 @@ export const actOnStep = async (
   return result.request;
 };
 
+/**
+ * Records Recommend on every step of an earlier stage, as an Administrator, so the next stage starts. Used to
+ * reach the AI Council step (stage 20) whose scores the Review Areas dashboard reads.
+ */
+export const clearStage = async (
+  admin: ApiClient,
+  requestId: string,
+  stageNumber: number
+): Promise<void> => {
+  const reviews = await reviewsOf(admin, requestId);
+  const stage = reviews.rounds[0]?.stages.find((candidate) => candidate.number === stageNumber);
+  if (!stage) throw new Error(`No stage ${stageNumber} on request ${requestId}.`);
+  for (const step of stage.steps) {
+    await actOnStep(admin, requestId, step.area.key, 'RECOMMEND', `Cleared stage ${stageNumber}.`);
+  }
+};
+
 /** Moves the request to Information Requested, which notifies the requester and queues their email. */
 export const requestInformation = async (
   reviewer: ApiClient,

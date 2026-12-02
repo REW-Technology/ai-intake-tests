@@ -18,6 +18,7 @@ Automation — the suite now covers the whole user story:
 - **AC3** — `tests/api/us-1.1-access.test.ts`; the deployed e2e case `a visitor without a session is redirected to the SSO sign-in` (skipped locally, where fake users sign in).
 - **AC4/AC5** — `tests/ui/us-1.1-home.test.ts` for the Home rows, and `tests/api/us-1.1-home.test.ts` for the user's own data and the waiting-on areas.
 - **AC6** — `tests/ui/us-1.1-home.test.ts`, at web, tablet and mobile widths (rail from md up, drawer below).
+- **Home blocks by role** — `tests/ui/home-reviews.test.ts`: Your reviews counts and the no-area notice, Needs attention, the background-jobs warning, and their absence for a Requester.
 - **AC7** — `tests/e2e/us-1.1-access-intake-portal.test.ts`, Home usable within three seconds.
 - **WCAG 2.1 AA** — the e2e Home accessibility test (axe).
 - **Availability (99.5%)** — operational; not asserted by the functional suite.
@@ -189,3 +190,33 @@ Requirement: `US 1.1 AC1`.
   *Expected*: The address has the same origin as `${portalUrl}`.
   *Expected*: The address is not redirected to another host.
   *Expected*: The portal shell is visible.
+
+<!-- test
+type: manual
+priority: critical
+tags: us-1.1, home, roles, reviews, needs-attention, smoke
+-->
+
+# Home shows Your reviews, Needs attention and background-job warnings by role
+
+Home adds role-specific blocks without changing the entry point (US 1.1 AC2; Spec 4.1): a Reviewer sees their queue counts, an Administrator also sees Needs attention and job warnings, and a Requester sees neither.
+
+Requirement: `US 1.1 AC2`, role definitions.
+
+## Steps
+
+- As `requester1`, open _Home_
+  *Expected*: **What do you need?** and **Your requests** show.
+  *Expected*: No **Your reviews**, no **Needs attention** and no background-jobs warning.
+- As `reviewerTech`, open _Home_
+  *Expected*: **Your reviews** shows **Waiting in your areas**, **Assigned to you** and **Overdue** counts.
+  *Expected*: Each count opens its queue view: `/review-queue?view=waiting`, `?view=assigned` and `?view=all&overdue=true`.
+- As a Reviewer with no review area, open _Home_
+  *Expected*: **Your reviews** shows **You have the Reviewer role but no review area. Contact an administrator.**
+  *Expected*: Only **Assigned to you** is counted; **Waiting in your areas** and **Overdue** are absent.
+- As `admin`, open _Home_
+  *Expected*: **Needs attention** shows **Waiting for manual assignment**, **Asked an administrator to submit**, **Rejected in the last N days**, **Reviews assigned to someone without the role** and **STEP areas with no review** counts.
+  *Expected*: Each count opens All requests with its Show filter.
+  *Expected*: A late background job shows **Background jobs have stopped** with the job names and the longest late time; held emails show **Emails are not being sent**.
+- Stop or fail a background job, or hold an email, and reload _Home_
+  *Expected*: The matching warning appears; once the job is healthy again it disappears.

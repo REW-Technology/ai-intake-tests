@@ -6,8 +6,9 @@ import { config, type Persona } from '@/config';
 import { expect, test } from '@/fixtures/api.fixture';
 
 import { baseAnswers, createDraft, seed } from './support/ai-initiative';
+import { askOverride } from './support/compliance';
 import { freshBusinessUnit } from './support/reporting';
-import { submitConfidential } from './support/review';
+import { actOnStep, SECURITY_AREA, stepOf, submitConfidential } from './support/review';
 
 interface RoleMapping {
   id: string;
@@ -431,6 +432,161 @@ test.describe('US 5.2 role-based access control (API)', () => {
     });
   });
 
+  test('[test] AC4: Needs attention counts and Show filters answer an Administrator only', async ({
+    api,
+    as,
+    random,
+  }) => {
+    interface AttentionCounts {
+      manualAssignment: number;
+      overrideRequested: number;
+      rejected: number;
+      assigneeWithoutRole: number;
+      stepAreaNotInPlan: number;
+      rejectedWithinDays: number;
+    }
+    interface AllRequests {
+      items: { id: string }[];
+      totalItems: number;
+    }
+
+    const requester = await as('requester1');
+    const reviewer = await as('reviewerTech');
+    const observer = await as('observer');
+    const unit = await freshBusinessUnit(api, random);
+    const before = await api.get<AttentionCounts>('/api/requests/attention-counts');
+
+    const values = { ...(await seed(requester)), businessUnit: unit.id };
+    const asked = await createDraft(
+      requester,
+      values,
+      random.requestName('api-5.2-attention-ask'),
+      { ...baseAnswers(values), data_sensitivity: 'CONFIDENTIAL' }
+    );
+    await askOverride(requester, asked.id, random.sentence());
+
+    const rejected = await submitConfidential(
+      requester,
+      random,
+      'api-5.2-attention-rejected',
+      unit.id
+    );
+    await actOnStep(reviewer, rejected.id, SECURITY_AREA, 'NOT_RECOMMEND', random.sentence());
+
+    const after = await api.get<AttentionCounts>('/api/requests/attention-counts');
+    await test.step('Assert: the override ask and the recent rejection raise their counts', async () => {
+      expect(after.overrideRequested).toBeGreaterThan(before.overrideRequested);
+      expect(after.rejected).toBeGreaterThan(before.rejected);
+      expect(after.rejectedWithinDays).toBeGreaterThan(0);
+      expect(after.manualAssignment).toBeGreaterThanOrEqual(0);
+      expect(after.assigneeWithoutRole).toBeGreaterThanOrEqual(0);
+      expect(after.stepAreaNotInPlan).toBeGreaterThanOrEqual(0);
+    });
+
+    await test.step('Assert: each count opens All requests with its Show filter and the request', async () => {
+      const overrides = await api.get<AllRequests>(
+        `/api/requests?attention=OVERRIDE_REQUESTED&businessUnit=${unit.id}&size=100`
+      );
+      expect(overrides.items.map((item) => item.id)).toContain(asked.id);
+
+      const rejections = await api.get<AllRequests>(
+        `/api/requests?attention=REJECTED_RECENTLY&businessUnit=${unit.id}&size=100`
+      );
+      expect(rejections.items.map((item) => item.id)).toContain(rejected.id);
+    });
+
+    await test.step('Assert: Needs attention is an Administrator screen, not a Requester, Reviewer or Observer one', async () => {
+      for (const [name, client] of [
+        ['requester', requester],
+        ['reviewer', reviewer],
+        ['observer', observer],
+      ] as const) {
+        expect((await client.raw('GET', '/api/requests/attention-counts')).status(), name).toBe(
+          403
+        );
+        expect(
+          (await client.raw('GET', '/api/requests?attention=OVERRIDE_REQUESTED')).status(),
+          name
+        ).toBe(403);
+      }
+    });
+  });
+
+  test('[test] AC4: an Administrator overrides a Not recommend with a reason the requester sees', async ({
+    api,
+    as,
+    random,
+  }) => {
+    const requester = await as('requester1');
+    const reviewer = await as('reviewerTech');
+    const observer = await as('observer');
+    const submitted = await submitConfidential(requester, random, 'api-5.2-override');
+    await actOnStep(reviewer, submitted.id, SECURITY_AREA, 'NOT_RECOMMEND', random.sentence());
+
+    const step = await stepOf(reviewer, submitted.id, SECURITY_AREA);
+    expect(step.status).toBe('NOT_RECOMMENDED');
+    const reason = random.sentence();
+    const overridePath = `/api/review-steps/${step.id}/override`;
+
+    await test.step('Assert: only an Administrator may override the Not recommend', async () => {
+      expect(
+        (
+          await requester.raw('POST', overridePath, { data: { version: step.version, reason } })
+        ).status()
+      ).toBe(403);
+      expect(
+        (
+          await reviewer.raw('POST', overridePath, { data: { version: step.version, reason } })
+        ).status()
+      ).toBe(403);
+      expect(
+        (
+          await observer.raw('POST', overridePath, { data: { version: step.version, reason } })
+        ).status()
+      ).toBe(404);
+      expect(
+        (await api.raw('POST', overridePath, { data: { version: step.version } })).status()
+      ).toBe(400);
+    });
+
+    const overridden = await api.post<{ step: { status: string } }>(overridePath, {
+      data: { version: step.version, reason },
+    });
+    expect(overridden.step.status).toBe('OVERRIDDEN');
+
+    await test.step('Assert: the requester sees the Not recommend and the override reason', async () => {
+      const requesterStep = await stepOf(requester, submitted.id, SECURITY_AREA);
+      const actions = requesterStep.actions ?? [];
+      expect(actions.map((action) => action.action)).toEqual(
+        expect.arrayContaining(['NOT_RECOMMEND', 'OVERRIDE'])
+      );
+      expect(actions.find((action) => action.action === 'OVERRIDE')?.comment).toBe(reason);
+    });
+  });
+
+  test('[test] AC4: an Administrator acts in any area without being assigned the step', async ({
+    api,
+    as,
+    random,
+  }) => {
+    const requester = await as('requester1');
+    const submitted = await submitConfidential(requester, random, 'api-5.2-admin-unassigned');
+    const step = await stepOf(api, submitted.id, SECURITY_AREA);
+    expect(step.status).toBe('RECEIVED');
+    expect(step.assignee ?? null).toBeNull();
+
+    const comment = random.sentence();
+    const response = await api.raw('POST', `/api/review-steps/${step.id}/actions`, {
+      data: { version: step.version, action: 'RECOMMEND', comment },
+    });
+    expect(response.status()).toBe(200);
+
+    const decided = await stepOf(api, submitted.id, SECURITY_AREA);
+    expect(decided.status).toBe('RECOMMENDED');
+    expect(decided.assignee ?? null).toBeNull();
+    expect(decided.actions?.at(-1)?.comment).toBe(comment);
+  });
+
   test('[test] AC1: the four reviewer personas cover all 14 areas, and two hold Legal', async ({
     as,
   }) => {
@@ -487,12 +643,48 @@ test.describe('US 5.2 role-based access control (API)', () => {
 
     await test.step('Assert: the summary list spans both business units', async () => {
       const summaries = await observer.get<{
-        items: { id: string; requestNo: string; businessUnit: { id: string } }[];
+        items: {
+          id: string;
+          requestNo: string;
+          title: string;
+          status: string;
+          decisionStatus: string;
+          businessUnit: { id: string; code: string; name: string };
+          valueDrivers: string[];
+        }[];
       }>('/api/request-summaries?size=100');
       const byId = new Map(summaries.items.map((item) => [item.id, item]));
 
       expect(byId.get(inFirst.id)?.businessUnit.id).toBe(firstUnit.id);
       expect(byId.get(inSecond.id)?.businessUnit.id).toBe(secondUnit.id);
+    });
+
+    await test.step('Assert: a summary has only the seven fields, with decision status and value drivers', async () => {
+      const summary = await observer.get<
+        Record<string, unknown> & {
+          requestNo: string;
+          decisionStatus: string;
+          valueDrivers: string[];
+        }
+      >(`/api/request-summaries/${inFirst.id}`);
+
+      expect(Object.keys(summary).sort()).toEqual(
+        [
+          'id',
+          'requestNo',
+          'title',
+          'status',
+          'decisionStatus',
+          'businessUnit',
+          'valueDrivers',
+        ].sort()
+      );
+      expect(summary.requestNo).toBe(inFirst.requestNo);
+      expect(summary.decisionStatus).toBe('IN_REVIEW');
+      expect(summary.valueDrivers).toContain('Cost Reduction');
+      expect(summary).not.toHaveProperty('answers');
+      expect(summary).not.toHaveProperty('attachments');
+      expect(summary).not.toHaveProperty('comments');
     });
 
     await test.step('Assert: the full request and the Scope Summary Report stay closed', async () => {

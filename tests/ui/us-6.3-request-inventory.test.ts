@@ -3,6 +3,7 @@ import { expectNoAxeViolations } from '@/ui/helpers/accessibility';
 
 import {
   allRequest,
+  allRequests,
   inventoryFigures,
   mockDashboards,
   pageOf,
@@ -218,6 +219,113 @@ test.describe('US 6.3 request inventory dashboard', () => {
         'No requests in this range'
       );
     });
+
+    test('[test] AC1: the list pages with more data, and a filter goes back to the first page', async ({
+      app,
+      dashboards,
+      mocks,
+      page,
+    }) => {
+      const calls = await mockDashboards(mocks, { requestItems: allRequests(25) });
+      await app.open('/dashboards/request-inventory');
+      await expect(page.getByText('Inventory request 1', { exact: true })).toBeVisible();
+
+      await page.getByRole('button', { name: 'Go to next page' }).click();
+      await expect(page.getByText('Inventory request 11', { exact: true })).toBeVisible();
+      await expect.poll(() => calls.allRequests.at(-1)?.searchParams.get('page')).toBe('1');
+      expect(calls.allRequests.at(-1)?.searchParams.get('size')).toBe('10');
+
+      await dashboards.openFilters();
+      await dashboards.chooseMany(dashboards.statusFilter, ['Under Review']);
+      await dashboards.applyFilters();
+      await expect.poll(() => calls.allRequests.at(-1)?.searchParams.get('page')).toBe('0');
+      expect(calls.allRequests.at(-1)?.searchParams.getAll('status')).toEqual(['UNDER_REVIEW']);
+    });
+
+    test('[test] AC1: Assigned to names the first owner +N, and is blank once approved', async ({
+      app,
+      mocks,
+      page,
+    }) => {
+      const underReview = allRequest({
+        id: 'a0000000-0000-4000-8000-000000000010',
+        requestNo: 'TSA-1126-00010',
+        title: 'Reviewed by two areas',
+        status: 'UNDER_REVIEW',
+        assignedOwner: [
+          { kind: 'USER', user: { name: 'Local Reviewer' } },
+          { kind: 'AREA', area: { key: 'legal', name: 'Legal' } },
+          { kind: 'AREA', area: { key: 'finance', name: 'Finance' } },
+        ],
+      });
+      const approved = allRequest({
+        id: 'a0000000-0000-4000-8000-000000000011',
+        requestNo: 'TSA-1126-00011',
+        title: 'Already approved',
+        status: 'APPROVED',
+        assignedOwner: [{ kind: 'USER', user: { name: 'Local Reviewer' } }],
+      });
+      await mockDashboards(mocks, { requests: pageOf([underReview, approved]) });
+      await app.open('/dashboards/request-inventory');
+      await expect(page.getByRole('heading', { name: 'Requests', exact: true })).toBeVisible();
+
+      if (isMobile(page.viewportSize()?.width ?? 0)) {
+        const list = page.getByRole('list', { name: 'Requests' });
+        await expect(
+          list.getByRole('listitem').filter({ hasText: underReview.title })
+        ).toContainText('Assigned to: Local Reviewer +2');
+        await expect(
+          list.getByRole('listitem').filter({ hasText: approved.title })
+        ).not.toContainText('Assigned to:');
+      } else {
+        const grid = page.getByRole('grid', { name: 'Requests' });
+        await expect(grid.getByRole('row').filter({ hasText: underReview.title })).toContainText(
+          'Local Reviewer +2'
+        );
+        await expect(
+          grid.getByRole('row').filter({ hasText: approved.title }).getByRole('gridcell').last()
+        ).toHaveText('');
+      }
+    });
+
+    test('[test] AC1: a failed figures load offers Try again and retry shows the charts', async ({
+      app,
+      dashboards,
+      mocks,
+      page,
+    }) => {
+      await mockDashboards(mocks);
+      await mocks.problem('GET', '/api/dashboards/request-inventory', {
+        status: 500,
+        code: 'INTERNAL',
+      });
+      await app.open('/dashboards/request-inventory');
+      await expect(page.getByText('This part of the page could not be loaded.')).toBeVisible({
+        timeout: 15_000,
+      });
+
+      await mocks.json('GET', '/api/dashboards/request-inventory', inventoryFigures());
+      await page.getByRole('button', { name: 'Try again' }).click();
+      await expect(dashboards.chart('By status')).toBeVisible();
+    });
+
+    test('[test] AC1: a failed list load offers Try again and retry shows the requests', async ({
+      app,
+      mocks,
+      page,
+    }) => {
+      await mockDashboards(mocks);
+      await mocks.problem('GET', '/api/requests', { status: 500, code: 'INTERNAL' });
+      await app.open('/dashboards/request-inventory');
+      const list = page.getByRole('region', { name: 'Requests' });
+      await expect(list.getByText('This part of the page could not be loaded.')).toBeVisible({
+        timeout: 15_000,
+      });
+
+      await mocks.json('GET', '/api/requests', pageOf([allRequest()]));
+      await list.getByRole('button', { name: 'Try again' }).click();
+      await expect(list.getByText(allRequest().requestNo).first()).toBeVisible();
+    });
   });
 
   test.describe('as an Observer', () => {
@@ -254,6 +362,27 @@ test.describe('US 6.3 request inventory dashboard', () => {
           await expect(grid.getByRole('columnheader', { name: header, exact: true })).toBeVisible();
         }
       }
+    });
+
+    test('[test] AC3: an Observer exports the Request Summaries with the filters, not All requests', async ({
+      app,
+      dashboards,
+      mocks,
+    }) => {
+      const calls = await mockDashboards(mocks);
+      await app.open('/dashboards/request-inventory');
+      await expect(dashboards.chart('By status')).toBeVisible();
+
+      await dashboards.openFilters();
+      await dashboards.chooseMany(dashboards.statusFilter, ['Approved']);
+      await dashboards.applyFilters();
+
+      await dashboards.exportButton.click();
+      await expect.poll(() => calls.exports.at(-1)?.pathname).toBe('/api/request-summaries/export');
+      const exported = calls.exports.at(-1)!;
+      expect(exported.searchParams.getAll('status')).toEqual(['APPROVED']);
+      expect(exported.searchParams.get('assignee')).toBeNull();
+      expect(calls.exports.some((url) => url.pathname === '/api/requests/export')).toBe(false);
     });
   });
 

@@ -129,6 +129,17 @@ test.describe('US 3.2 architecture review (API)', () => {
         expect.arrayContaining([recommendation, comment])
       );
     });
+
+    await test.step('Assert: the requester sees the added recommendation but not the reviewers’ Recommend', async () => {
+      const reviews = await reviewsOf(api, submitted.id);
+      const actions = reviews.rounds
+        .flatMap((round) => round.stages)
+        .flatMap((stage) => stage.steps)
+        .flatMap((step) => step.actions ?? []);
+      expect(actions.map((action) => action.action)).toContain('ADD_RECOMMENDATION');
+      expect(actions.map((action) => action.comment)).toContain(recommendation);
+      expect(actions.map((action) => action.comment)).not.toContain(comment);
+    });
   });
 
   test('[test] Request Information pauses the review, notifies the requester and resumes after the reply', async ({
@@ -151,6 +162,15 @@ test.describe('US 3.2 architecture review (API)', () => {
       const information = openStep.informationRequests?.[0];
       expect(information?.question).toBe(question);
       expect(information?.answer ?? null).toBeNull();
+    });
+
+    await test.step('Assert: the requester sees the information request question', async () => {
+      const view = await reviewsOf(api, submitted.id);
+      const questions = view.rounds
+        .flatMap((round) => round.stages)
+        .flatMap((stage) => stage.steps)
+        .flatMap((step) => step.informationRequests ?? []);
+      expect(questions.map((item) => item.question)).toContain(question);
     });
 
     await test.step('Assert: the requester is notified in-portal', async () => {
@@ -218,6 +238,11 @@ test.describe('US 3.2 architecture review (API)', () => {
       expect(step.actions?.at(-1)?.comment).toBe(reason);
     });
 
+    await test.step('Assert: the requester sees the Not recommend reason', async () => {
+      const step = await stepOf(api, rejected.id, SECURITY_AREA);
+      expect(step.actions?.map((action) => action.comment)).toContain(reason);
+    });
+
     const cleared = await submitConfidential(api, random, 'api-3.2-not-applicable');
     const note = random.sentence();
     await actOnStep(reviewer, cleared.id, SECURITY_AREA, 'NOT_APPLICABLE', note);
@@ -228,6 +253,11 @@ test.describe('US 3.2 architecture review (API)', () => {
       expect(step.actions?.at(-1)?.comment).toBe(note);
       const detail = await reviewer.get<{ status: string }>(`/api/requests/${cleared.id}`);
       expect(detail.status).toBe('UNDER_REVIEW');
+    });
+
+    await test.step('Assert: the requester does not see the reviewers’ Not Applicable note', async () => {
+      const step = await stepOf(api, cleared.id, SECURITY_AREA);
+      expect(step.actions?.map((action) => action.comment) ?? []).not.toContain(note);
     });
   });
 

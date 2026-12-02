@@ -20,11 +20,14 @@ Effective behaviour and requirement gaps in this release (D-38, D-40):
 
 Automation:
 
-- `tests/api/us-5.2-rbac.test.ts` — AC1/AC2 (mappings resolve multi-role users and the admin can add, edit and remove them with a reason), AC5 plus validation (change applies on the next call; stale version `409 VERSION_CONFLICT`; standard mapping locked `409`; invalid mapping `422 ROLE_MAPPING_INVALID`), and AC4 server-side refusals for requester/reviewer/observer/admin. It also pins D-40: an Observer still holds Requestor; proves an Observer's summaries span business units while the full request and report stay closed; and records that a no-role user can still submit on Dev. A Dev-only case checks the four reviewer personas together cover all 14 review areas and that Legal is held by two of them.
-- `tests/ui/us-5.2-rbac.test.ts` — AC1/AC2/AC4 on the mocked UI: role-based routes and menus for requester, reviewer, admin, observer and no-role users; another user's request shows **No access**; request buttons and step actions follow the role (reviewer gets reviewer actions, administrator gets Add reviewer/Set priority/Manage); the Access screen adds, edits and removes a mapping with a reason, refuses a locked standard mapping and shows a server field error; the phone notice branch.
+- `tests/api/us-5.2-rbac.test.ts` — AC1/AC2 (mappings resolve multi-role users and the admin can add, edit and remove them with a reason), AC5 plus validation (change applies on the next call; stale version `409 VERSION_CONFLICT`; standard mapping locked `409`; invalid mapping `422 ROLE_MAPPING_INVALID`), and AC4 server-side refusals for requester/reviewer/observer/admin. It also pins D-40: an Observer still holds Requestor; proves an Observer's summaries span business units, carry only the seven summary fields (decision status and value drivers) while the full request and report stay closed; records that a no-role user can still submit on Dev; proves **Needs attention** counts and Show filters are Administrator-only; and has an Administrator override a Not recommend with a reason the requester sees and act in any area without being assigned. A Dev-only case checks the four reviewer personas together cover all 14 review areas and that Legal is held by two of them.
+- `tests/api/admin-screens.test.ts` — the remaining Administrator screens: business-unit add/edit/deactivate/export with duplicate, invalid and stale refusals; the working-day calendar add/rename/remove with weekend, missing-name and duplicate refusals; escalation user set/remove with reasons and audit; the user list/detail and email outbox including one email's address; and every admin screen refused to a Requester, Reviewer and Observer.
+- `tests/api/admin-audit-log-export.test.ts` — the Audit log's filtered CSV export, its named UTF-8 file, the `AUDIT_LOG_EXPORTED` audit row with the filters and row count, and the refusal to a non-Administrator.
+- `tests/api/us-3.2-architecture-review.test.ts` — the requester sees the reviewer feedback the role allows: the information-request question, the Not recommend reason and an Add Recommendation, but not a Recommend comment or a Not Applicable note.
+- `tests/api/review-queue-visibility.test.ts` — a reviewer's area visibility and the Waiting, Assigned and All views around Assign to me.
+- `tests/ui/us-5.2-rbac.test.ts` — AC1/AC2/AC4 on the mocked UI: role-based routes and menus for requester, reviewer, admin, observer and no-role users; another user's request shows **No access**; request buttons and step actions follow the role (reviewer gets reviewer actions, administrator gets Add reviewer/Set priority/Manage); Home's **Needs attention** counts link to the matching All requests Show filter; the Access screen adds, edits and removes a mapping with a reason, refuses a locked standard mapping and shows a server field error; the phone notice branch.
 - `tests/api/us-1.1-home.test.ts` — a request that is not the user's is absent from their active list and answers `404` when opened by its address.
 - `tests/e2e/us-5.2-rbac-journey.test.ts` — AC1–AC5 end to end: each role reaches only its pages, a Requester never sees or opens another Requester's request, an Observer opens a request only as its Request Summary, and an Administrator grants and revokes a role that applies on the person's next page load.
-- `tests/api/review-queue-visibility.test.ts` already covers area visibility for reviewers.
 
 Preconditions (common to all cases):
 
@@ -277,3 +280,147 @@ Requirement: `US 5.2 AC1`; QA access guide, test-user roles and review areas.
 Notes:
 - The four-reviewer coverage and Legal-pair checks are also asserted against `/api/me` by the Dev-only `tests/api/us-5.2-rbac.test.ts` case; local fake reviewers intentionally hold a smaller set.
 - Never write a password, real personal data or confidential DLR data in the record.
+
+<!-- test
+type: manual
+priority: critical
+tags: test, us-5.2, administrator, needs-attention, override, smoke
+-->
+
+# An Administrator works Needs attention and overrides a Not recommend
+
+An Administrator must see what needs attention on Home, open the matching filtered list, and be able to overturn a Not recommend with a reason the requester sees; no other role may do either (US 5.2 Role Definitions, Administrator).
+
+Requirement: `US 5.2 Role Definitions` (Administrator).
+
+## Steps
+
+- Sign in as `admin` and open **Home**
+  *Expected*: **Needs attention** lists Waiting for manual assignment, Asked an administrator to submit, Rejected in the last 30 days, Reviews assigned to someone without the role and STEP areas with no review, each with a count; when all counts are zero it says **Nothing needs your attention**.
+- As a requester, save a Confidential draft whose STEP questions are outstanding and choose **Ask an administrator**; as a reviewer, Not recommend another request
+  *Expected*: Both actions succeed; the requester sees the ask confirmation and the reviewer sees the request Rejected.
+- Reload Home as `admin`
+  *Expected*: **Asked an administrator to submit** and **Rejected in the last 30 days** counts include the new items.
+- Open **Asked an administrator to submit**
+  *Expected*: **All requests** opens with `?attention=OVERRIDE_REQUESTED`; the draft is listed and the other list filters stay available.
+- Open the rejected request as `admin` and override the Not recommend with a reason
+  *Expected*: The step becomes Overridden and the request leaves Rejected; the reason is recorded in History and is visible to the requester.
+- Try the override as `requester1`, `reviewerTech` and `observer`; call `/api/requests/attention-counts` as each
+  *Expected*: A Requester and a Reviewer get `403` on the override and the counts; an Observer gets `404` for the request and `403` for the counts.
+- Submit the override without a reason
+  *Expected*: It is refused with `400`; the step stays Not Recommended.
+
+<!-- test
+type: manual
+priority: critical
+tags: test, us-5.2, administrator, admin-screens, access, calendar, outbox, smoke
+-->
+
+# An Administrator manages every Admin screen
+
+The Administrator's screens must be usable and closed to the other roles: Access, Business units and the working-day calendar, Audit log, Email outbox and Configuration (US 5.2 Role Definitions, Administrator).
+
+Requirement: `US 5.2 Role Definitions` (Administrator).
+
+## Steps
+
+- Sign in as `admin`; open **Admin**
+  *Expected*: **Configuration**, **Access**, **Business units**, **Audit log** and **Email outbox** cards each open their screen; below the phone width the notice asks for a laptop or tablet.
+- **Business units:** add a unit with a unique 3-letter code and a name
+  *Expected*: It is listed as active and unused; the CSV export carries `code,name,active,mission`.
+- Edit its name and mission, then deactivate it
+  *Expected*: The edit saves at the next version and is audited; a deactivated unit leaves the request forms' pick list. A duplicate code, a code used in a Request ID, an invalid code/name and a stale version are refused (`409 CODE_DUPLICATE`, `409 CODE_IN_USE`, `422 BUSINESS_UNIT_INVALID`, `409 VERSION_CONFLICT`).
+- **Business units → Calendar:** add a future weekday as a non-working day, rename it and remove it
+  *Expected*: Each change is listed and audited. A weekend, a past day, a missing name and a duplicate day are refused (`422 NON_WORKING_DAY_INVALID`, `409 DAY_EXISTS`).
+- **Access → Escalation users:** set an escalation user for an area with a reason, then remove it with a reason
+  *Expected*: The area names the chosen person and the administrator who set it; removing it falls back to every Administrator. Both changes appear in the audit log with their reasons. Setting without a reason and an unknown area/user are refused.
+- **Access → Users:** open the user list and one user's detail
+  *Expected*: The detail shows the user's resolved roles, where each comes from, and the DXM attributes last received.
+- **Email outbox:** open the list and one email
+  *Expected*: The list is newest first, filters by status, names the recipient and marks a held email; one email's detail adds its address and never shows the subject or body.
+- **Audit log:** open the list and one entry
+  *Expected*: The entry shows the actor, action, entity, Request ID and reason where present; the filtered CSV exports.
+- Sign in as `requester1`, `reviewerTech` and `observer`; open each admin route by URL and call its `/api/admin/...` endpoint directly
+  *Expected*: Every screen shows **No access** (or is absent) and every endpoint answers `403`; only the Administrator reaches them.
+
+<!-- test
+type: manual
+priority: critical
+tags: test, us-5.2, requester, reviewer-comments, visibility, smoke
+-->
+
+# A Requester sees only the reviewer feedback their role allows
+
+A Requester sees a reviewer's information request, Not recommend reason and added recommendation, but not the reviewers' Recommend or Not Applicable notes (US 5.2 Role Definitions, Requester; P2).
+
+Requirement: `US 5.2 Role Definitions` (Requester).
+
+## Steps
+
+- As `requester1`, submit a Confidential AI Initiative; as `reviewerTech`, Assign to me and add a recommendation, then Recommend
+  *Expected*: The reviewer's Reviews tab shows both actions with their comments.
+- Open the request as `requester1` and open **Reviews**
+  *Expected*: The Add Recommendation comment is shown; the Recommend comment is absent.
+- On another request, the reviewer asks for information
+  *Expected*: The requester sees the question and can reply, with files; the reviewer's action is visible.
+- Reply, then have the reviewer Not recommend with a reason
+  *Expected*: The requester sees the Not recommend reason; the request is Rejected.
+- On another request, have the reviewer choose Not Applicable with a note
+  *Expected*: The requester does not see the Not Applicable note; the request stays Under review.
+- Try to post a reviewer action or read another user's Reviews as the requester
+  *Expected*: The write is refused (`403`) and the other user's request answers `404`.
+
+<!-- test
+type: manual
+priority: major
+tags: test, us-5.2, reviewer, review-queue, views, smoke
+-->
+
+# A Reviewer finds work in Waiting, Assigned and All
+
+The Reviewer's queue must separate steps waiting in their areas, steps assigned to them, and all steps in their areas, so they can take one and follow it (US 5.2 Role Definitions, Reviewer).
+
+Requirement: `US 5.2 Role Definitions` (Reviewer).
+
+## Steps
+
+- As `requester1`, submit a Confidential AI Initiative; sign in as `reviewerTech` and open **Review queue**
+  *Expected*: The request's Security Architecture step is in **Waiting** and not in **Assigned**.
+- Choose **Assign to me**
+  *Expected*: The step leaves **Waiting**, appears in **Assigned** and remains in **All in my areas**; the request shows it is assigned to the reviewer.
+- Open the step
+  *Expected*: The reviewer sees the answers, the STEP answers, files, other reviews and History, and the action buttons the server lists.
+- Act with a required comment: **Recommend**, **Not recommend**, **Request Information**, **Add Recommendation** or **Not Applicable**
+  *Expected*: Each action is recorded with reviewer, area, comment and time; a blank or missing comment is refused (`400`).
+- Filter the queue by area, status, priority and request type; try an area outside the reviewer's scope
+  *Expected*: Each filter narrows within the reviewer's areas; an outside area is refused (`400`).
+- Sign in as `requester1`; call `/api/review-queue` and `/api/review-queue/counts`
+  *Expected*: Both are refused (`403`); the queue is a Reviewer and Administrator feature.
+
+<!-- test
+type: manual
+priority: critical
+tags: us-5.2, admin, audit, export, smoke
+-->
+
+# An administrator reads and exports the Audit log
+
+Every audited change is readable with its actor, action, entity and reason, and the filtered list exports as CSV (Spec 4.14; US 5.2 Administrator).
+
+Requirement: `US 5.2 AC4`.
+
+## Steps
+
+- As `admin`, open **Admin → Audit log**
+  *Expected*: Entries show newest first with **Time**, **Actor**, **On behalf of**, **Action**, **Entity**, **Request ID** and **Reason**.
+  *Expected*: Filters offer **From**, **To**, **Actor**, **Action** and **Request ID**; a Request ID link opens its request.
+- Filter by an action and select an entry
+  *Expected*: A side panel shows the entry's **Before** and **After** (and rule keys/release where present).
+- Select **EXPORT**
+  *Expected*: A `audit-log-<date>.csv` file downloads, UTF-8 with a byte order mark, with the same columns and only the filtered rows.
+- Open the Audit log again
+  *Expected*: A new **Audit log exported** entry records the administrator, the filters and the row count.
+- As `reviewerTech`, `requester1` or `observer`, open **Admin → Audit log** or call the export endpoint
+  *Expected*: **No access** in the UI and `403` from the server.
+- Request more rows than the export maximum
+  *Expected*: The export is refused with **More than N entries match. Narrow the filters and export again.**; nothing is downloaded or audited as a success.

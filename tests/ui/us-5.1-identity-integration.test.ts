@@ -94,4 +94,43 @@ test.describe('US 5.1 identity integration (UI, mocked)', () => {
       await expect(app.mainMenu.getByRole('link', { name: 'Admin' })).toHaveCount(0);
     });
   });
+
+  test('[test] AC5: Sign out asks the server, then leaves for the platform sign-out address', async ({
+    app,
+    userMenu,
+    mocks,
+    page,
+  }) => {
+    await app.open();
+    const leave = new URL('/local-sign-out-stub', page.url()).toString();
+    let signOuts = 0;
+    await mocks.on('POST', '/api/session/sign-out', () => {
+      signOuts += 1;
+      return { body: { signOutUrl: leave } };
+    });
+
+    await userMenu.signOut();
+
+    await expect.poll(() => signOuts).toBe(1);
+    await expect(page).toHaveURL(/local-sign-out-stub$/);
+  });
+
+  test('[test] AC5: a failed sign-out says so and keeps the user in place', async ({
+    app,
+    userMenu,
+    mocks,
+    page,
+  }) => {
+    await mocks.problem('POST', '/api/session/sign-out', {
+      status: 503,
+      code: 'SERVICE_UNAVAILABLE',
+      title: 'Unavailable',
+    });
+    await app.open();
+
+    await userMenu.signOut();
+
+    await expect(userMenu.panel.getByText("Sign-out didn't work. Try again.")).toBeVisible();
+    await expect(page).toHaveURL(/\/(#.*)?$/);
+  });
 });

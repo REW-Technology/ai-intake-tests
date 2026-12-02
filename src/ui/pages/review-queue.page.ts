@@ -11,6 +11,30 @@ export class ReviewQueuePage extends BasePage {
     super(page);
   }
 
+  /** The three views: Waiting in my areas, Assigned to me and All in my areas. */
+  tab(name: string | RegExp): Locator {
+    return this.page.getByRole('tab', { name });
+  }
+
+  async openTab(name: string | RegExp): Promise<void> {
+    await this.tab(name).click();
+  }
+
+  /** "Overdue only": only steps past their SLA. */
+  get overdueOnly(): Locator {
+    return this.page.getByRole('switch', { name: 'Overdue only' });
+  }
+
+  get filtersBar(): Locator {
+    return this.page.getByTestId('filters-bar');
+  }
+
+  /** Below md the filters live in a bottom drawer; from md up they are already on the page. */
+  async openFilters(): Promise<void> {
+    const button = this.page.getByRole('button', { name: /^Filters( \(\d+\))?$/ });
+    if (await button.isVisible().catch(() => false)) await button.click();
+  }
+
   /**
    * The entry for a request, by its title (and Request ID when two runs share a title), whether it renders as
    * a table row or a card.

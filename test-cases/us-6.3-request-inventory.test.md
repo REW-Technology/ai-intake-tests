@@ -21,7 +21,9 @@ Automation:
   answers 500 instead of an empty figure. It pins D-43: the inventory exports CSV only and there is no PDF route.
 - `tests/ui/us-6.3-request-inventory.test.ts` — the five charts as pies and tables, the list's columns and phone cards,
   every filter (status, type, business unit, priority, range, assigned reviewer and clearing), the empty states and the
-  role checks, at web, tablet and phone widths with a mocked backend.
+  role checks; the list's server paging and a filter resetting it to page one; **Assigned to**'s first owner with
+  **+N** and blank once approved; the Observer's summary export; a failed figures and a failed list load with
+  **Try again**, at web, tablet and phone widths with a mocked backend.
 - `tests/e2e/us-6.3-request-inventory-journey.test.ts` — a requester submits, and an Administrator finds the request
   with the status filter and exports the list on the real backend.
 - `tests/ui/us-6.5-visualisation-standards.test.ts` — the chart types this page must use (US 6.5).
@@ -163,3 +165,57 @@ Requirement: `US 6.3 AC1`, Report split.
   *Expected*: The same no-access state.
 
 Note: D-45 — the requirement asks for a single "Data as of" per page; the implementation shows one per dashboard.
+
+<!-- test
+type: manual
+priority: high
+tags: us-6.3, ac1, dashboards, data-volume, pagination
+-->
+
+# The list holds with many requests, and Assigned to shows the first owner
+
+The inventory must page when there are more requests than a screenful, return to page one when a filter changes, and
+name the first owner with the count of the others (US 6.3 AC1).
+
+Requirement: `US 6.3 AC1`.
+
+## Steps
+
+- With more than ten matching requests, open **Dashboards → Request inventory** at desktop width
+  *Expected*: **Requests** shows ten rows and a **Next page** control; **Next page** asks the server for the next page
+  and shows the next requests; **Previous page** returns.
+- Go to a later page, then choose a **Status** or **Business unit**
+  *Expected*: The list goes back to its first page for the new filter.
+- Read a request with several owners (for example a reviewer and two areas)
+  *Expected*: **Assigned to** names the first owner and adds **+N** for the others.
+- Read an **Approved** or **Withdrawn** request
+  *Expected*: **Assigned to** is empty (nothing is left to do).
+- Repeat at phone width
+  *Expected*: The rows are cards with the same fields; paging works under the cards and the owner line follows the same
+  rules.
+
+<!-- test
+type: manual
+priority: high
+tags: us-6.3, ac1, ac3, dashboards, export, observer, error
+-->
+
+# Observer exports, export failures and load failures are handled
+
+An Observer must export the Request Summaries (never All requests), and a failed export or load must be reported
+(US 6.3 AC1/AC3; the Report split).
+
+Requirement: `US 6.3 AC3`, Report split.
+
+## Steps
+
+- As `observer`, choose **Status** = **Approved** and select **Export**
+  *Expected*: The file is the Request Summaries' CSV, with the status filter and no assigned reviewer; the All requests'
+  CSV is never asked for.
+- As `admin`, make the export fail and select **Export**
+  *Expected*: **The export could not be made. Try again.**; the list stays as it was; changing a filter clears it.
+- Make the inventory figures' request fail and open the page
+  *Expected*: **This part of the page could not be loaded.** with **Try again**; the list still loads from its own
+  request (and the reverse when only the list fails).
+- Let the request answer and select **Try again**
+  *Expected*: The charts (or the list) load without a reload.

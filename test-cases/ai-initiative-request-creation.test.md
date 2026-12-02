@@ -22,6 +22,7 @@ Automation:
 - `tests/ui/ai-initiative-request-form.test.ts` — cases 3, 7-11 and 13-14 on the mocked UI (section states, vendor/external/Sensitive fields, money-range validation and the Unknown answer).
 - `tests/api/ai-initiative-completeness.test.ts` — cases 9-15 and 21 server-side (outstanding answers, STEP blocking, money/timeline validation, submit).
 - `tests/ui/us-1.2-help.test.ts` — case 20 (each field's configured help and section guidance).
+- `tests/ui/ai-initiative-request-form.test.ts` — draft auto-save: an edited new form saves once after the 30-second interval without **Save draft**.
 - `tests/api/us-2.1-step-triggering.test.ts` and `tests/api/request-types-completeness.test.ts` — case 12 and the zero-question New integration / High funding routing.
 
 Preconditions (common to all cases):
@@ -548,3 +549,30 @@ Requirement: `US 1.3 AC1`, `US 1.3 AC2`, `US 1.2 AC5`.
   *Expected*: The request type is **AI Initiative** and no **Draft** chip is shown.
 - Open the _Home_ page
   *Expected*: The submitted request appears in **Your requests** with the same Request ID.
+
+<!-- test
+type: manual
+priority: critical
+tags: us-1.2, draft, auto-save, smoke
+-->
+
+# An edited draft saves automatically
+
+Drafts save automatically while the requester works, so closing the tab loses nothing (US 1.2 AC3; Spec 4.2).
+
+Requirement: `US 1.2 AC3`.
+
+## Steps
+
+- Start a new AI Initiative
+  *Expected*: The save state says **Not saved yet** and no draft exists until an answer changes.
+- Type a **Request name** and make no other change
+  *Expected*: Nothing is sent at once.
+- Wait 30 seconds without selecting **Save draft**
+  *Expected*: The draft is created automatically, the address becomes `/drafts/:id`, and the save state shows **Last saved <time>**.
+- Add another answer and wait another 30 seconds
+  *Expected*: The same draft is updated, not created again.
+- Reload the draft address
+  *Expected*: Both answers are present.
+- Make an edit and leave before the interval
+  *Expected*: The app warns that changes are not saved and offers **Stay** or **Leave without saving**.

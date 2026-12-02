@@ -84,7 +84,7 @@ The ID forming convention (2–3 char BU code, MMYY, 5-digit order, dashes) matc
 | D-23 | STEP Data Fields include **Data Classification** (Public/Internal/Confidential/Restricted). | Not seeded as a STEP field. The same data is captured by Risk Assessment's **Data Sensitivity Classification**, and the Sensitive Data trigger reads that field. | GAP / DEV | `slice-2` ("PDF 2.2's 'Data Classification' is not seeded") |
 | D-24 | **Geographic Scope** is a multi-select over a country/region list. | Free text. | DEV | `D22`; `slice-2` |
 | D-25 | **Vendor Involvement Detail** = vendor name, contract status, procurement stage (one STEP field). | Split: vendor name in the Vendor Information section; contract status and procurement stage in the **New vendor** STEP set. | TERM | `slice-2` |
-| D-26 | US 2.1 AC5: STEP trigger logic is configurable by admins **without a code deployment**. | Trigger/routing/SECTION editors are slice 8b (not built); slice 8a's admin editor covers only Settings, SLA policies and Review areas. Triggers can currently change only by uploading a workbook-built release zip. | GAP (partial) | `§4.11`; `slice-8a` |
+| D-26 | US 2.1 AC5: STEP trigger logic is configurable by admins **without a code deployment**. | Trigger/routing/SECTION editors are slice 8b (not built yet). The in-app **admin configuration screens** (request types, form sections, STEP questions, routing rules, stages, review areas, SLA policies) are scheduled for 4 December and scope is being finalized — do **not** log them as missing. Until then, slice 8a's admin editor covers only Settings, SLA policies and Review areas; triggers change by uploading a workbook-built release zip. | GAP (partial, planned 4 Dec) | `§4.11`; `slice-8a` |
 
 ---
 

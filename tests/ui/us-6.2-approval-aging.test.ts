@@ -1,7 +1,14 @@
 import { expect, test } from '@/fixtures/ui.fixture';
 import { expectNoAxeViolations } from '@/ui/helpers/accessibility';
 
-import { agingFigures, mockDashboards, overdueStep, pageOf, UNIT_A } from './us-6.helpers';
+import {
+  agingFigures,
+  mockDashboards,
+  overdueStep,
+  overdueSteps,
+  pageOf,
+  UNIT_A,
+} from './us-6.helpers';
 
 /**
  * US 6.2 — Approval Aging Dashboard (UI). AC1: the four aging charts and the late steps, each late step marked in red
@@ -133,6 +140,168 @@ test.describe('US 6.2 approval aging dashboard', () => {
         );
       }
       await expect(page.getByText('No review steps are past their due date')).toBeVisible();
+    });
+
+    test('[test] AC1: twelve months, many reviewers and many stages are all counted', async ({
+      app,
+      dashboards,
+      mocks,
+    }) => {
+      const aging = agingFigures();
+      aging.averageApprovalPerMonth = Array.from({ length: 12 }, (_, index) => ({
+        month: `2026-${String(index + 1).padStart(2, '0')}`,
+        workingDays: index + 0.5,
+        requests: index + 1,
+      }));
+      aging.pendingAgePerMonth = aging.averageApprovalPerMonth;
+      aging.byReviewer = Array.from({ length: 6 }, (_, index) => ({
+        reviewer: { id: `r-${index}`, name: `Reviewer ${index}` },
+        workingDays: index + 1,
+        steps: 1,
+      }));
+      aging.byStage = Array.from({ length: 6 }, (_, index) => ({
+        stage: (index + 1) * 10,
+        name: null,
+        workingDays: index + 1,
+        steps: 1,
+      }));
+      await mockDashboards(mocks, { aging });
+      await app.open('/dashboards/approval-aging');
+
+      await expect(dashboards.chartTable('Average approval duration').getByRole('row')).toHaveCount(
+        13
+      );
+      await expect(dashboards.chartTable('Pending aging').getByRole('row')).toHaveCount(13);
+
+      const reviewers = dashboards.chartTable('Aging by reviewer');
+      await expect(reviewers.getByRole('row')).toHaveCount(7);
+      await expect(reviewers.getByRole('row').filter({ hasText: 'Reviewer 5' })).toContainText('6');
+      const stages = dashboards.chartTable('Aging by stage');
+      await expect(stages.getByRole('row')).toHaveCount(7);
+      await expect(stages.getByRole('row').filter({ hasText: 'Stage 60' })).toContainText('6');
+    });
+
+    test('[test] AC1: Pending aging is a single line, not dots for months with no open requests', async ({
+      app,
+      dashboards,
+      mocks,
+    }) => {
+      test.fail(
+        true,
+        'Known defect: months without open requests break the Pending aging line, so single months read as scatter dots.'
+      );
+      const pending = [
+        { month: '2026-01', workingDays: 5, requests: 2 },
+        { month: '2026-02', workingDays: null, requests: 0 },
+        { month: '2026-03', workingDays: null, requests: 0 },
+        { month: '2026-04', workingDays: 3, requests: 1 },
+        { month: '2026-05', workingDays: null, requests: 0 },
+        { month: '2026-06', workingDays: null, requests: 0 },
+        { month: '2026-07', workingDays: null, requests: 0 },
+        { month: '2026-08', workingDays: 6, requests: 1 },
+        { month: '2026-09', workingDays: 15, requests: 2 },
+        { month: '2026-10', workingDays: 21, requests: 2 },
+        { month: '2026-11', workingDays: 12, requests: 1 },
+        { month: '2026-12', workingDays: null, requests: 0 },
+      ];
+      await mockDashboards(mocks, {
+        aging: { ...agingFigures(), pendingAgePerMonth: pending },
+      });
+      await app.open('/dashboards/approval-aging');
+
+      const line = dashboards.chartLine('Pending aging');
+      await expect(line).toBeVisible();
+
+      await test.step('Assert: one continuous line through every month with a value', async () => {
+        const d = (await line.getAttribute('d')) ?? '';
+        const commands = d.match(/[A-Za-z]/g) ?? [];
+        expect(commands.filter((command) => command === 'M').length).toBe(1);
+        expect(commands.filter((command) => command === 'M' || command === 'L').length).toBe(
+          pending.filter((month) => month.workingDays != null).length
+        );
+      });
+    });
+
+    test('[test] AC1: late steps page with more data, and a filter goes back to the first page', async ({
+      app,
+      dashboards,
+      mocks,
+      page,
+    }) => {
+      const calls = await mockDashboards(mocks, { overdueItems: overdueSteps(25) });
+      await app.open('/dashboards/approval-aging');
+      await expect(page.getByText('Late request 1', { exact: true })).toBeVisible();
+
+      await page.getByRole('button', { name: 'Go to next page' }).click();
+      await expect(page.getByText('Late request 11', { exact: true })).toBeVisible();
+      await expect.poll(() => calls.overdue.at(-1)?.searchParams.get('page')).toBe('1');
+      expect(calls.overdue.at(-1)?.searchParams.get('size')).toBe('10');
+
+      await dashboards.openFilters();
+      await dashboards.choose(dashboards.areaFilter, 'Security Architecture');
+      await dashboards.applyFilters();
+      await expect.poll(() => calls.overdue.at(-1)?.searchParams.get('page')).toBe('0');
+      expect(calls.overdue.at(-1)?.searchParams.get('area')).toBe('security-architecture');
+      await expect(page.getByText('Late request 1', { exact: true })).toBeVisible();
+    });
+
+    test('[test] AC1: Export sends the area and unit, never the range, and a failure says so', async ({
+      app,
+      dashboards,
+      mocks,
+      page,
+    }) => {
+      const calls = await mockDashboards(mocks);
+      await app.open('/dashboards/approval-aging');
+      await expect(dashboards.chart('Aging by stage')).toBeVisible();
+
+      await dashboards.openFilters();
+      await dashboards.choose(dashboards.areaFilter, 'Security Architecture');
+      await dashboards.applyFilters();
+      await dashboards.openFilters();
+      await dashboards.choose(dashboards.unitFilter, `${UNIT_A.name} (${UNIT_A.code})`);
+      await dashboards.applyFilters();
+      await dashboards.openFilters();
+      await dashboards.setRange('2026-01-01', '2026-01-31');
+      await dashboards.applyFilters();
+
+      await dashboards.exportButton.click();
+      await expect
+        .poll(() => calls.exports.at(-1)?.pathname)
+        .toBe('/api/dashboards/approval-aging/export');
+      const exported = calls.exports.at(-1)!;
+      expect(exported.searchParams.get('area')).toBe('security-architecture');
+      expect(exported.searchParams.get('businessUnit')).toBe(UNIT_A.id);
+      expect(exported.searchParams.get('from')).toBeNull();
+      expect(exported.searchParams.get('to')).toBeNull();
+
+      await mocks.problem('POST', '/api/dashboards/approval-aging/export', {
+        status: 500,
+        code: 'INTERNAL',
+      });
+      await dashboards.exportButton.click();
+      await expect(page.getByText('The export could not be made. Try again.')).toBeVisible();
+    });
+
+    test('[test] AC1: a failed charts load offers Try again and retry shows the charts', async ({
+      app,
+      dashboards,
+      mocks,
+      page,
+    }) => {
+      await mockDashboards(mocks);
+      await mocks.problem('GET', '/api/dashboards/approval-aging', {
+        status: 500,
+        code: 'INTERNAL',
+      });
+      await app.open('/dashboards/approval-aging');
+      await expect(page.getByText('This part of the page could not be loaded.')).toBeVisible({
+        timeout: 15_000,
+      });
+
+      await mocks.json('GET', '/api/dashboards/approval-aging', agingFigures());
+      await page.getByRole('button', { name: 'Try again' }).click();
+      await expect(dashboards.chart('Average approval duration')).toBeVisible();
     });
   });
 

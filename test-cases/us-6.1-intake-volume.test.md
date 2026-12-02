@@ -17,8 +17,10 @@ Automation:
 - `tests/api/us-6.1-intake-volume.test.ts` — AC1 (every figure and its totals), AC2 (the three filters and their
   validation, including a range over 36 months) and AC3 (the CSV's rows, filename and audit entry).
 - `tests/ui/us-6.1-intake-volume.test.ts` — AC1 (the five charts, their tables/legends and the one "Data as of" line),
-  AC2 (the filters sent to the server, the range error and **Export** disabled) and the empty states, at web, tablet and
-  phone widths with a mocked backend.
+  AC2 (the filters sent to the server, the range error and **Export** disabled) and the empty states; the data volumes
+  (a single month and slice, twelve months, an unknown type/unit as **Other**); the **Export** request and a failed
+  export that a filter change clears; and a failed load with **Try again**, at web, tablet and phone widths with a
+  mocked backend.
 - `tests/e2e/us-6.1-intake-volume-journey.test.ts` — the Administrator journey on the real backend: read the figures,
   filter by request type, and download the CSV.
 - `tests/ui/us-6.5-visualisation-standards.test.ts` — the chart types this page must use (US 6.5).
@@ -152,3 +154,58 @@ Requirement: `US 6.1 AC2` (with US 5.2).
   *Expected*: The page says **You don't have access to this page**; there is no dashboards entry in the menu.
 - As `requester1`, open `/dashboards/intake-volume`
   *Expected*: The same no-access state; the menu has no dashboards entry.
+
+<!-- test
+type: manual
+priority: high
+tags: us-6.1, ac1, dashboards, data-volume
+-->
+
+# The figures hold up with no data, one month or a full year with many categories
+
+The charts must read correctly at both ends of the data volume: a single month or slice, a whole year with many
+categories, and an unknown category gathered as **Other** (US 6.1 AC1).
+
+Requirement: `US 6.1 AC1`.
+
+## Steps
+
+- Set the range to one month that has one submitted request of one type and one business unit
+  *Expected*: Both time charts draw that one month (no empty state); the table behind them has one row.
+  *Expected*: **By request type** has one slice at 100%; **Approval rate** counts the one status.
+- Set the range to a window with no requests
+  *Expected*: Every chart shows **No requests in this range**, not an error or a broken axis.
+- Set the range to twelve months with several request types and business units
+  *Expected*: Both time charts list every month of the range; the last month's count matches the table row.
+  *Expected*: **By request type** and **By business unit** name each known category with its count and share.
+  *Expected*: A type or unit whose key the portal does not know is shown as **Other**, last, in grey, with its count and
+  share.
+- Repeat at phone width
+  *Expected*: The same figures are readable as each chart's table or legend; none is dropped.
+
+<!-- test
+type: manual
+priority: high
+tags: us-6.1, ac1, ac3, dashboards, error
+-->
+
+# A failed load or export is reported and can be retried
+
+A failed read must explain itself and offer a retry, and a failed export must be reported without losing the figures
+(US 6.1 AC1/AC3).
+
+Requirement: `US 6.1 AC1`, `US 6.1 AC3`.
+
+## Steps
+
+- Make the intake figures' request fail (for example stop the backend or force a 500 for `/dashboards/intake-volume`)
+  *Expected*: The page says **This part of the page could not be loaded.** with a **Try again** button; no broken chart
+  or console-only failure.
+- Let the figures answer again and select **Try again**
+  *Expected*: The charts load with their **Data as of** line.
+- With the figures loaded, make the export fail and select **Export**
+  *Expected*: **The export could not be made. Try again.** is shown on the page; the charts stay as they were.
+- Change a filter (for example **Request type**)
+  *Expected*: The failure message clears (it was about the old filters).
+- Let the export answer again and select **Export**
+  *Expected*: The CSV downloads with the new filters.

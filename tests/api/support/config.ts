@@ -23,12 +23,106 @@ export interface ConfigSetting {
   value: number | null;
 }
 
+export interface SlaFirstResponse {
+  workingDays: number;
+  remindEveryWorkingDays: number;
+  escalateAfterWorkingDays: number;
+}
+
+export interface SlaDecision {
+  workingDays: number;
+  remindEveryWorkingDays: number;
+}
+
+export interface ConfigSlaPolicy {
+  key: string;
+  name: string;
+  firstResponse: SlaFirstResponse | null;
+  decision: SlaDecision | null;
+}
+
+export interface ConfigReviewArea {
+  key: string;
+  name: string;
+  active: boolean;
+}
+
+export interface ScoringWeight {
+  key: string;
+  label: string;
+  output: string | null;
+  weight: number | null;
+}
+
+export interface ScoringThreshold {
+  output: string;
+  op: string;
+  value: number;
+}
+
+export interface ScoringClass {
+  key: string;
+  label: string;
+  inMix: boolean;
+  thresholds: ScoringThreshold[];
+  targetMin: number | null;
+  targetMax: number | null;
+}
+
+export interface ConfigScoringModel {
+  key: string;
+  name: string;
+  outputs: { key: string; label: string }[];
+  criteria: ScoringWeight[];
+  combinations: ScoringWeight[];
+  classes: ScoringClass[];
+}
+
 export interface ConfigDraftItems {
   draft: ConfigDraft;
   settings: ConfigSetting[];
-  slaPolicies: unknown[];
-  reviewAreas: unknown[];
-  scoringModels: unknown[];
+  slaPolicies: ConfigSlaPolicy[];
+  reviewAreas: ConfigReviewArea[];
+  scoringModels: ConfigScoringModel[];
+}
+
+export interface ConfigRelease {
+  number: number;
+  status: string;
+  source: string;
+  publishedAt: string;
+  publishedBy: { id: string; name: string } | null;
+  note: string | null;
+}
+
+export interface ConfigReleasesPage {
+  live: ConfigRelease | null;
+  draft: ConfigDraft | null;
+  past: { items: ConfigRelease[]; page: number; size: number; totalItems: number };
+  onOlderReleases: { drafts: number; openRequests: number };
+}
+
+export interface SlaPolicyChange {
+  name: string;
+  firstResponse?: SlaFirstResponse;
+  decision?: SlaDecision;
+}
+
+export interface ReviewAreaChange {
+  name: string;
+  active: boolean;
+}
+
+export interface ScoringClassChange {
+  thresholds: number[];
+  targetMin?: number;
+  targetMax?: number;
+}
+
+export interface ScoringModelChange {
+  criteria?: Record<string, number>;
+  combinations?: Record<string, number>;
+  classes?: Record<string, ScoringClassChange>;
 }
 
 export interface ConfigProblem {
@@ -126,4 +220,115 @@ export const numericSetting = (settings: ConfigSetting[]): ConfigSetting => {
   const found = preferred ?? settings.find((setting) => setting.value !== null);
   expect(found, 'A numeric configuration setting').toBeDefined();
   return found!;
+};
+
+/** The Releases page: the live release, the draft, the past releases and the requests on older releases. */
+export const configReleases = (api: ApiClient): Promise<ConfigReleasesPage> =>
+  api.get<ConfigReleasesPage>('/api/admin/config/releases?page=0&size=20');
+
+/** The live release's zip, as the Download live release button asks for it. */
+export const liveReleaseContent = (api: ApiClient) =>
+  api.raw('GET', '/api/admin/config/releases/live/content');
+
+export const olderReleaseDrafts = (api: ApiClient) =>
+  api.get<{ items: unknown[] }>('/api/admin/config/older-releases/drafts?page=0&size=20');
+
+export const olderReleaseRequests = (api: ApiClient) =>
+  api.get<{ items: unknown[] }>('/api/admin/config/older-releases/requests?page=0&size=20');
+
+/** Saves an SLA policy; returns the raw answer so a refusal keeps its status and field errors. */
+export const changeSlaPolicy = (
+  api: ApiClient,
+  key: string,
+  version: number,
+  body: SlaPolicyChange
+) =>
+  api.raw('PUT', `/api/admin/config/draft/sla-policies/${key}`, {
+    data: { version, ...body },
+  });
+
+/** Saves a review area's name and Active; raw for the same reason. */
+export const changeReviewArea = (
+  api: ApiClient,
+  key: string,
+  version: number,
+  body: ReviewAreaChange
+) =>
+  api.raw('PUT', `/api/admin/config/draft/review-areas/${key}`, {
+    data: { version, ...body },
+  });
+
+/** Saves a scoring model's weights, class thresholds and targets; raw for the same reason. */
+export const changeScoringModel = (
+  api: ApiClient,
+  key: string,
+  version: number,
+  body: ScoringModelChange
+) =>
+  api.raw('PUT', `/api/admin/config/draft/scoring-models/${key}`, {
+    data: { version, ...body },
+  });
+
+/** Publish is asserted only through its refusals: a real publish changes the live release for every other test. */
+export const publishDraft = (
+  api: ApiClient,
+  body: { version: number; note: string; manualAssignmentConfirmed?: string[] }
+) => api.raw('POST', '/api/admin/config/draft/publish', { data: body });
+
+/** Republish an earlier release; the live one and an unknown one are refused. */
+export const republishRelease = (api: ApiClient, number: number) =>
+  api.raw('POST', `/api/admin/config/releases/${number}/republish`);
+
+/** Every configuration endpoint an Administrator has, with the status a caller gets. */
+export const configEndpointStatuses = async (
+  api: ApiClient
+): Promise<Record<string, number>> => {
+  const calls: { key: string; method: string; path: string; data?: unknown }[] = [
+    { key: 'releases', method: 'GET', path: '/api/admin/config/releases' },
+    { key: 'live content', method: 'GET', path: '/api/admin/config/releases/live/content' },
+    { key: 'draft', method: 'GET', path: '/api/admin/config/draft' },
+    { key: 'older drafts', method: 'GET', path: '/api/admin/config/older-releases/drafts' },
+    { key: 'older requests', method: 'GET', path: '/api/admin/config/older-releases/requests' },
+    { key: 'create draft', method: 'POST', path: '/api/admin/config/draft' },
+    { key: 'validate', method: 'POST', path: '/api/admin/config/draft/validate', data: { version: 0 } },
+    { key: 'dry run', method: 'POST', path: '/api/admin/config/draft/dry-run', data: { version: 0 } },
+    {
+      key: 'publish',
+      method: 'POST',
+      path: '/api/admin/config/draft/publish',
+      data: { version: 0, note: 'x' },
+    },
+    {
+      key: 'settings',
+      method: 'PUT',
+      path: '/api/admin/config/draft/settings/x',
+      data: { version: 0 },
+    },
+    {
+      key: 'sla policies',
+      method: 'PUT',
+      path: '/api/admin/config/draft/sla-policies/x',
+      data: { version: 0, name: 'x' },
+    },
+    {
+      key: 'review areas',
+      method: 'PUT',
+      path: '/api/admin/config/draft/review-areas/x',
+      data: { version: 0, name: 'x', active: true },
+    },
+    {
+      key: 'scoring models',
+      method: 'PUT',
+      path: '/api/admin/config/draft/scoring-models/x',
+      data: { version: 0 },
+    },
+    { key: 'republish', method: 'POST', path: '/api/admin/config/releases/1/republish' },
+    { key: 'discard', method: 'DELETE', path: '/api/admin/config/draft?version=0' },
+  ];
+  const statuses: Record<string, number> = {};
+  for (const call of calls) {
+    const response = await api.raw(call.method, call.path, { data: call.data });
+    statuses[call.key] = response.status();
+  }
+  return statuses;
 };

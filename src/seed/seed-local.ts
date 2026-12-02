@@ -8,6 +8,7 @@ import { ApiClient } from '../api/api-client';
 import { ApiError } from '../api/problem';
 import { isLocal } from '../config/environment';
 import { getApiUrl, getAppUrl } from '../config/urls';
+import { seedReviewAreas } from './review-areas';
 
 /**
  * Pushes a small, realistic data set into the running local app through its real API. Unlike the app's
@@ -112,6 +113,7 @@ const answers = (unitId: string, ownerId: string, problem: string) => ({
   user_reach: 'TEAM',
   user_count: 'UP_TO_25',
   value_drivers: ['COST_REDUCTION'],
+  strategic_alignment: 'Improves reporting quality and reduces manual effort.',
   annual_savings: 25_000,
   annual_savings_description: 'About 500 hours a year of manual work',
   kpis: [
@@ -293,7 +295,8 @@ const main = async () => {
 
     const run = stamp();
     const title = (label: string) => `${args.prefix} ${label} — ${run}`;
-    const created: { kind: string; request?: RequestRef; draft?: Draft }[] = [];
+    const created: { kind: string; request?: { id: string; requestNo: string }; draft?: Draft }[] =
+      [];
 
     const draft = await createDraft(
       requester.client,
@@ -362,6 +365,26 @@ const main = async () => {
       created.push({ kind: 'Under review', request: extra });
     }
 
+    // REVIEW AREAS (slice 10a): a few scored AI Council requests so the area dashboard's four parts draw something.
+    const areas = await admin.client.get<{ key: string }[]>('/api/scoring/areas');
+    if (areas.some((area) => area.key === 'ai-council')) {
+      const aiForm = await requester.client.get<{ releaseNumber: number }>(
+        '/api/forms/ai-initiative'
+      );
+      const council = await seedReviewAreas({
+        requester: requester.client,
+        reviewer: reviewer.client,
+        admin: admin.client,
+        unit,
+        releaseNumber: aiForm.releaseNumber,
+        ownerId: me.id,
+        title,
+      });
+      for (const item of council) created.push(item);
+    } else {
+      console.log('Skipped Review areas: the live release has no active AI Council scoring model.');
+    }
+
     const appUrl = getAppUrl();
     console.log(`\nCreated ${created.length} items as ${LOCAL_USERS.requester}:\n`);
     for (const item of created) {
@@ -389,6 +412,11 @@ const main = async () => {
 };
 
 main().catch((error: unknown) => {
-  console.error(`\nSeed failed: ${error instanceof Error ? error.message : String(error)}`);
+  const problem = error instanceof ApiError ? error.problem : undefined;
+  console.error(
+    `\nSeed failed: ${error instanceof Error ? error.message : String(error)}${
+      problem ? `\n${JSON.stringify(problem)}` : ''
+    }`
+  );
   process.exitCode = 1;
 });

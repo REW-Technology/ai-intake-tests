@@ -154,6 +154,18 @@ export const overdueStep = (overrides: Partial<OverdueStep> = {}): OverdueStep =
   ...overrides,
 });
 
+/** A page-sized set of late steps: enough to exercise the table's server paging. */
+export const overdueSteps = (count: number): OverdueStep[] =>
+  Array.from({ length: count }, (_, index) =>
+    overdueStep({
+      stepId: `c0000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+      requestId: `a0000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+      requestNo: `TSA-1126-${String(index + 1).padStart(5, '0')}`,
+      title: `Late request ${index + 1}`,
+      overdueWorkingDays: count - index,
+    })
+  );
+
 export interface AllRequest {
   id: string;
   requestNo: string;
@@ -184,6 +196,16 @@ export const allRequest = (overrides: Partial<AllRequest> = {}): AllRequest => (
   waitingOn: [{ key: 'security-architecture', name: 'Security Architecture' }],
   ...overrides,
 });
+
+/** A page-sized set of requests: enough to exercise the table's server paging. */
+export const allRequests = (count: number): AllRequest[] =>
+  Array.from({ length: count }, (_, index) =>
+    allRequest({
+      id: `a0000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+      requestNo: `TSA-1126-${String(index + 1).padStart(5, '0')}`,
+      title: `Inventory request ${index + 1}`,
+    })
+  );
 
 export interface Summary {
   id: string;
@@ -220,6 +242,18 @@ export const pageOf = <T>(items: T[], size = 10): PageOf<T> => ({
   totalItems: items.length,
 });
 
+/** Slices a full list by the page the app asked for, so a test can exercise server paging with more data. */
+const pageFrom = <T>(url: URL, items: T[], defaultSize = 10): PageOf<T> => {
+  const page = Number(url.searchParams.get('page') ?? '0');
+  const size = Number(url.searchParams.get('size') ?? defaultSize);
+  return {
+    items: items.slice(page * size, (page + 1) * size),
+    page,
+    size,
+    totalItems: items.length,
+  };
+};
+
 export interface Problem {
   status: number;
   code: string;
@@ -236,6 +270,10 @@ export interface DashboardMockOptions {
   overdue?: PageOf<OverdueStep>;
   requests?: PageOf<AllRequest>;
   summaries?: PageOf<Summary>;
+  /** A full list the mock pages by the query, so a test can prove the table's server paging. */
+  overdueItems?: OverdueStep[];
+  requestItems?: AllRequest[];
+  summaryItems?: Summary[];
   requestTypes?: { key: string; name: string }[];
   reviewAreas?: { key: string; name: string }[];
   people?: { id: string; name: string; email: string }[];
@@ -329,22 +367,25 @@ export const mockDashboards = async (
     });
   } else {
     const overdue = options.overdue ?? pageOf([overdueStep()]);
+    const overdueItems = options.overdueItems;
     await mocks.on('GET', '/api/dashboards/approval-aging/overdue-steps', ({ url }) => {
       calls.overdue.push(url);
-      return { body: overdue };
+      return { body: overdueItems ? pageFrom(url, overdueItems) : overdue };
     });
   }
 
   const requests = options.requests ?? pageOf([allRequest()]);
+  const requestItems = options.requestItems;
   await mocks.on('GET', '/api/requests', ({ url }) => {
     calls.allRequests.push(url);
-    return { body: requests };
+    return { body: requestItems ? pageFrom(url, requestItems) : requests };
   });
 
   const summaries = options.summaries ?? pageOf([summary()]);
+  const summaryItems = options.summaryItems;
   await mocks.on('GET', '/api/request-summaries', ({ url }) => {
     calls.summaries.push(url);
-    return { body: summaries };
+    return { body: summaryItems ? pageFrom(url, summaryItems) : summaries };
   });
 
   for (const path of [

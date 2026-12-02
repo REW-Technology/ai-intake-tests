@@ -20,6 +20,7 @@ Effective behaviour in this release (C3 and later agreements):
 Automation:
 
 - `tests/api/us-3.2-architecture-review.test.ts` — AC1 (queue order and reviewer areas), AC2 (intake sections, fired STEP set and prior comments), AC3/AC4 (Recommend, Add Recommendation, Not recommend, Not Applicable, and blank/missing comments refused), AC5 (Information Requested, step pause, requester notification and reply/resume), AC6 (reviewer, action, comment, area and time in Reviews and History) and the round/stage read. A lifecycle case drafts, submits into the parallel stage 10, passes **Architecture review** when only Enterprise Architecture is open, starts AI Council at stage 20, and ends **Approved** with every blocking step recommended, and proves an Approved request refuses withdrawal. Two more cases cover withdrawal (**Withdrawn**, every open review cancelled, reason in History, repeat/other-user refusals) and rejection recovery (Not recommend → **Rejected** → relaunch with updated answers: same Request ID, round 2, every area reviews again; guards for not-Rejected, stale version and another requester).
+- `tests/ui/review-queue.test.ts` — AC1 on the mocked UI: the three views, the filters, Overdue only kept in the address, and Assign to me on a waiting step (web, tablet and phone).
 - `tests/e2e/us-3.2-reviewer-action-journey.test.ts` — AC1–AC6 through the UI: assign to me, ask for information, requester reply, Recommend with comment, and the Reviews/notification result.
 - `tests/e2e/us-3.2-request-lifecycle-journey.test.ts` — the requester's side of the lifecycle through the UI: Withdraw (dialog reason, **Withdrawn** status, no further action, reason in History) and rejection recovery (reviewer Not recommend, requester changes a Problem Description answer and resubmits, the same Request ID is Under review with a Round 2 and the old Round 1, History shows **Resubmitted**).
 - `tests/e2e/us-3.2-reviewer-sees-submitted-request.test.ts` — AC1/AC2 through submit and queue lookup.
@@ -315,3 +316,32 @@ Requirement: `Spec 4.6`, `Spec 5.4`, `Arch 7 step 8`.
   *Expected*: Refused with `422 ANSWER_NOT_EDITABLE` and a field error; a locked answer that an editable answer hides does not block the relaunch.
 - As `requester2` call the relaunch endpoint for `requester1`'s request
   *Expected*: `404`; only the owning requester resubmits.
+
+<!-- test
+type: manual
+priority: critical
+tags: us-3.2, ac1, review-queue, overdue, assign, smoke
+-->
+
+# The Review queue has three views, filters, Overdue only and Assign to me
+
+A reviewer works from one queue with the views and filters they need, and can take a waiting step (US 3.2 AC1; Spec 4.7).
+
+Requirement: `US 3.2 AC1`.
+
+## Steps
+
+- As `reviewerTech`, open _Review queue_
+  *Expected*: The three views are **Waiting in my areas**, **Assigned to me** and **All in my areas**.
+  *Expected*: The filters offer **Review area**, **Status**, **Assignee** (Anyone, Me, Nobody, A person), **Priority**, **Request type** and **Overdue only**.
+- Open **Assigned to me**, then **All in my areas**
+  *Expected*: Each view reads its own list from the server; the address keeps the chosen view.
+- Turn **Overdue only** on
+  *Expected*: Only steps past their SLA are listed; the address carries `overdue=true`, and reloading keeps the switch on.
+- As `admin`, open **Your reviews → Overdue** on Home
+  *Expected*: The queue opens on **All in my areas** with **Overdue only** on.
+- On a waiting step, select **Assign to me**
+  *Expected*: The step is assigned to the reviewer, leaves **Waiting in my areas**, and appears under **Assigned to me**.
+  *Expected*: The page says **Assigned to you**.
+- On a phone, open the row's **Actions** and select **Assign to me**
+  *Expected*: The same assignment happens from the card layout.

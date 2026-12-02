@@ -22,6 +22,8 @@ Automation:
 - `tests/api/us-3.3-manual-assignment.test.ts` — AC1 (reassign to an eligible area reviewer, step becomes Under review and the new assignee is notified, with reason), AC2 (delegate to a second Legal reviewer, both people notified, `delegatedFrom` set, and the recipient sees the step in their queue with Recommend/Not recommend/Request Information available), AC3 (add a Legal review with reason and see it start; a second review for the same area refused), AC4 (escalate sets High and notifies the escalation contact; repeat refused), AC5 (History and Admin audit log carry each action, actor and reason).
 - The same file's second case covers permission/refusal negatives: a reviewer cannot reassign, add-reviewer options, or read candidates; a conflicting repeat is `409`.
 - `tests/e2e/us-3.3-manual-assignment-journey.test.ts` — AC1–AC5 through the UI: add reviewer, reassign, delegate, escalate with reasons, and History shows every reason.
+- `tests/e2e/us-3.3-set-priority-journey.test.ts` — Set priority to High with a reason: the header shows High and History records the reason.
+- `tests/api/reason-required.test.ts` — Set priority refuses a blank or missing reason.
 - `tests/e2e/us-3.2-reviewer-action-journey.test.ts` — the reviewer's side of the hand-over: the new assignee can pick up and act on the step.
 - `tests/api/reason-required.test.ts` — every reason- or comment-bearing action refuses a blank/missing text: reviewer actions and step override, reassign/delegate/escalate, Add reviewer, Set priority, role-mapping add/edit/remove, escalation-user set/remove and override-submit.
 - `tests/ui/history-audit.test.ts` — History shows who, what and the reason (and **Portal** for a system action); the Admin audit log shows actor, action, entity, Request ID and reason.
@@ -220,3 +222,32 @@ Requirement: `US 3.3 AC1–AC5`, `US 5.2 AC2`.
   *Expected*: **Reason** is required; the draft stays a draft.
 - Repeat one of the dialogs with only spaces in the reason, and call one endpoint directly without the reason field
   *Expected*: Whitespace and a missing reason are refused (`400`); nothing is saved or audited as a successful change.
+
+<!-- test
+type: manual
+priority: critical
+tags: us-3.3, admin, priority, audit, smoke
+-->
+
+# An administrator sets a request's priority with a reason
+
+Priority drives the queue order, so only an administrator changes it, and the change is reasoned and audited (Arch Q30; Spec 5.8).
+
+Requirement: `US 3.3 AC5`, `Arch Q30`.
+
+## Steps
+
+- As `admin`, open a submitted request and its **Actions**
+  *Expected*: **Set priority** is offered; the current priority is not offered again.
+- Choose **High**, leave **Reason** empty and select **Save**
+  *Expected*: **Reason** is required; nothing is saved.
+- Enter a reason and select **Save**
+  *Expected*: **Priority set** is shown; the header's **Priority** becomes **High**.
+- Open the _Review queue_
+  *Expected*: The request sorts above Medium and Low steps.
+- Open **History** and the Admin audit log
+  *Expected*: The priority change shows the administrator, the new value and the reason.
+- As `reviewerTech`, open the same request
+  *Expected*: No **Set priority** action is offered.
+- Try the priority endpoint directly as a Reviewer with a reason
+  *Expected*: Refused (`403`); the priority is unchanged.

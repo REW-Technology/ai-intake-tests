@@ -44,4 +44,12 @@ export class AppShellPage extends BasePage {
     await this.goto(path);
     await this.heading.waitFor({ state: 'visible' });
   }
+
+  /** Shows the main menu: below `md` it is a closed drawer until the top bar's menu button opens it. */
+  async openMenu(): Promise<void> {
+    if (await this.mainMenu.isVisible().catch(() => false)) return;
+    const button = this.page.getByRole('button', { name: 'Open menu' });
+    if (await button.isVisible().catch(() => false)) await button.click();
+    await this.mainMenu.waitFor({ state: 'visible' });
+  }
 }

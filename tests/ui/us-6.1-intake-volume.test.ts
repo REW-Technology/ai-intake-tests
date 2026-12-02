@@ -1,7 +1,7 @@
 import { expect, test } from '@/fixtures/ui.fixture';
 import { expectNoAxeViolations } from '@/ui/helpers/accessibility';
 
-import { intakeFigures, mockDashboards, UNIT_B } from './us-6.helpers';
+import { intakeFigures, mockDashboards, UNIT_A, UNIT_B } from './us-6.helpers';
 
 /**
  * US 6.1 — Intake Volume Dashboard (UI). AC1: the figures show with their five charts and one "Data as of" line.
@@ -171,6 +171,127 @@ test.describe('US 6.1 intake volume dashboard', () => {
         );
         await expect(dashboards.chartTable(title)).toHaveCount(0);
       }
+    });
+
+    test('[test] AC1: twelve months and an unknown type or unit are all counted, Other last', async ({
+      app,
+      dashboards,
+      mocks,
+    }) => {
+      const figures = intakeFigures();
+      const months = Array.from({ length: 12 }, (_, index) => ({
+        month: `2026-${String(index + 1).padStart(2, '0')}`,
+        requests: index + 1,
+      }));
+      figures.submittedPerMonth = months;
+      figures.last12Months = months;
+      figures.byRequestType = [
+        { key: 'ai-initiative', name: 'AI Initiative', requests: 6 },
+        { key: null, name: null, requests: 2 },
+      ];
+      figures.byBusinessUnit = [
+        { unit: UNIT_A, requests: 6 },
+        { unit: null, requests: 2 },
+      ];
+      await mockDashboards(mocks, { intake: figures });
+      await app.open('/dashboards/intake-volume');
+
+      await test.step('Assert: every month is a row in both time charts', async () => {
+        const submitted = dashboards.chartTable(timeSeries);
+        await expect(submitted.getByRole('row')).toHaveCount(13);
+        await expect(submitted.getByRole('row').filter({ hasText: 'Dec 2026' })).toContainText(
+          '12'
+        );
+        await expect(dashboards.chartTable(rollingMonths).getByRole('row')).toHaveCount(13);
+      });
+
+      await test.step('Assert: an unknown type and an unknown unit are Other, last, with its share', async () => {
+        const types = dashboards.pieLegend('By request type');
+        await expect(types.getByRole('listitem').last()).toContainText('Other');
+        await expect(types.getByRole('listitem').last()).toContainText('25%');
+        const units = dashboards.pieLegend('By business unit');
+        await expect(units.getByRole('listitem').last()).toContainText('Other');
+        await expect(units.getByRole('listitem').last()).toContainText('25%');
+      });
+    });
+
+    test('[test] AC1: a single month and a single slice still draw their figures', async ({
+      app,
+      dashboards,
+      mocks,
+    }) => {
+      const figures = intakeFigures();
+      figures.submittedPerMonth = [{ month: '2026-11', requests: 1 }];
+      figures.last12Months = [{ month: '2026-11', requests: 1 }];
+      figures.byRequestType = [{ key: 'ai-initiative', name: 'AI Initiative', requests: 1 }];
+      figures.byBusinessUnit = [{ unit: UNIT_A, requests: 1 }];
+      figures.approvalRate = { approved: 1, rejected: 0, withdrawn: 0 };
+      await mockDashboards(mocks, { intake: figures });
+      await app.open('/dashboards/intake-volume');
+
+      await expect(dashboards.emptyChart(timeSeries)).toHaveCount(0);
+      await expect(dashboards.chartTable(timeSeries).getByRole('row')).toHaveCount(2);
+
+      const types = dashboards.pieLegend('By request type');
+      await expect(types.getByRole('listitem')).toHaveCount(1);
+      await expect(types).toContainText('100%');
+
+      const rate = dashboards.pieLegend('Approval rate');
+      await expect(rate.getByRole('listitem').filter({ hasText: 'Approved' })).toContainText(
+        '100%'
+      );
+    });
+
+    test('[test] AC3: Export sends the filters and a failed export is shown, then forgotten', async ({
+      app,
+      dashboards,
+      mocks,
+      page,
+    }) => {
+      const calls = await mockDashboards(mocks);
+      await app.open('/dashboards/intake-volume');
+      await expect(dashboards.chart(timeSeries)).toBeVisible();
+
+      await dashboards.openFilters();
+      await dashboards.choose(dashboards.typeFilter, 'Data Access');
+      await dashboards.applyFilters();
+
+      await dashboards.exportButton.click();
+      await expect
+        .poll(() => calls.exports.at(-1)?.pathname)
+        .toBe('/api/dashboards/intake-volume/export');
+      const exported = calls.exports.at(-1)!;
+      expect(exported.searchParams.get('requestType')).toBe('data-access');
+      expect(exported.searchParams.get('submittedFrom')).toBeTruthy();
+
+      await mocks.problem('POST', '/api/dashboards/intake-volume/export', {
+        status: 500,
+        code: 'INTERNAL',
+      });
+      await dashboards.exportButton.click();
+      await expect(page.getByText('The export could not be made. Try again.')).toBeVisible();
+
+      await dashboards.openFilters();
+      await dashboards.choose(dashboards.typeFilter, 'AI Initiative');
+      await dashboards.applyFilters();
+      await expect(page.getByText('The export could not be made. Try again.')).toHaveCount(0);
+    });
+
+    test('[test] AC1: a failed load offers Try again and retry shows the figures', async ({
+      app,
+      dashboards,
+      mocks,
+      page,
+    }) => {
+      await mockDashboards(mocks, { intakeProblem: { status: 500, code: 'INTERNAL' } });
+      await app.open('/dashboards/intake-volume');
+      await expect(page.getByText('This part of the page could not be loaded.')).toBeVisible({
+        timeout: 15_000,
+      });
+
+      await mocks.json('GET', '/api/dashboards/intake-volume', intakeFigures());
+      await page.getByRole('button', { name: 'Try again' }).click();
+      await expect(dashboards.chart(timeSeries)).toBeVisible();
     });
   });
 

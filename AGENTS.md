@@ -86,9 +86,9 @@ disposable; no real/confidential data. Prod is not open for testing.
 `npm run test:api`, `test:ui`, `test:e2e`, `test:ui:mobile`, `test:local`, `test:dev`, `test:uat`,
 `seed`, `typecheck`, `lint`, `format`, `auth:capture`.
 
-`npm run seed` (local only, non-destructive) creates demo requests through the API: a draft, and requests
-ending Approved, Rejected and Under review. `ai-intake/scripts/demo-reset.sh` is the destructive full reset
-plus the app's richer demo data.
+`npm run seed` (local only, non-destructive) creates demo requests through the API: a draft, requests
+ending Approved, Rejected and Under review, and the AI Council's scored requests so the Review areas dashboard
+draws. `ai-intake/scripts/demo-reset.sh` is the destructive full reset plus the app's richer demo data.
 
 ### Status
 
@@ -167,6 +167,19 @@ US 5.1 identity integration and US 5.2 role-based access control (Release 8) are
   D-38 (email/attribute mappings, no Entra groups), D-39 (sign-in failures stay in DXM) and D-40 (Observer keeps
   Requestor).
 
+The visual update and the admin configuration screens are covered where the app has them (the rest is planned
+for 4 December and is not logged as missing):
+
+- UI: `tests/ui/visual-update.test.ts` (3 cases: buttons/chips/tabs in capitals, outlined status chip, overdue as a
+  chip, links not underlined including hover, EXPORT) x web/tablet/mobile, mocked backend.
+- API: `tests/api/admin-config-draft.test.ts` (10 cases: draft setting, SLA check-15 refusal, review area, scoring
+  weights, past releases/republish refusals, non-Administrator 403).
+- UI: `tests/ui/admin-configuration.test.ts` (12 cases: Releases and Draft screens, four item tabs, setting/SLA/review
+  area saves, scoring dialog, Validate/Dry run, Publish/Discard, Requester No access) x web/tablet/mobile, mocked
+  backend. Below md the item tables render as a list; `AdminDraftPage.row()` matches a grid row or a list card.
+- Manual: `test-cases/visual-update.test.md`, `test-cases/admin-configuration.test.md`. Request types, sections, STEP
+  questions, routing rules and stages are still to come (planned 4 December, scope being finalized).
+
 Epic 6 reporting (US 6.1–6.5, Release 8) is green:
 
 - API: `tests/api/us-6.1-intake-volume.test.ts` (3 cases: figures + unique-unit exactness with a `consistent()` retry,
@@ -176,12 +189,16 @@ Epic 6 reporting (US 6.1–6.5, Release 8) is green:
   Observer summary list) and `tests/api/us-6.4-scope-summary-report.test.ts` (3 cases: access matrix, first version &
   sections, key-edit `ANSWERS_EDITED` vs non-key edit, PDF name/disposition, retry refusals). The inventory spec records
   **Bug #6** as `test.fail`: a no-match filter without a date range answers 500 instead of empty figures. Reporting is
-  multi-query, so cases isolate writes with a fresh business unit (`freshBusinessUnit`).
-- UI: `tests/ui/us-6.1-intake-volume.test.ts` (7), `us-6.2-approval-aging.test.ts` (6), `us-6.3-request-inventory.test.ts`
-  (6), `us-6.4-scope-summary-report.test.ts` (6) and `us-6.5-visualisation-standards.test.ts` (4) x web/tablet/mobile,
-  mocked backend, through the `DashboardsPage` object (`src/ui/pages/dashboards.page.ts`). Charts are read by their
-  accessible table (line/bar) or legend (pie), never by the SVG. The filters drawer (below md) is opened/closed through
-  the page object, which waits for the drawer transition and `toBeHidden` so a click never lands on a moving paper.
+  multi-query, so cases isolate writes with a fresh business unit (`freshBusinessUnit`). The UI specs also carry the
+  data-volume cases (one month/slice, twelve months, many reviewers/stages/requests), the tables' server paging and the
+  filter-resets-page check, an unknown type/unit as **Other**, `Assigned to`'s first owner +N and blank once approved,
+  the Observer's summary export, and the failed-load/failed-export states with retry.
+- UI: `tests/ui/us-6.1-intake-volume.test.ts` (11), `us-6.2-approval-aging.test.ts` (10),
+  `us-6.3-request-inventory.test.ts` (11), `us-6.4-scope-summary-report.test.ts` (6) and
+  `us-6.5-visualisation-standards.test.ts` (4) x web/tablet/mobile, mocked backend, through the `DashboardsPage` object
+  (`src/ui/pages/dashboards.page.ts`). Charts are read by their accessible table (line/bar) or legend (pie), never by
+  the SVG. The filters drawer (below md) is opened/closed through the page object, which waits for the drawer transition
+  and `toBeHidden` so a click never lands on a moving paper.
 - E2E: `tests/e2e/us-6.1-intake-volume-journey.test.ts`, `us-6.2-approval-aging-journey.test.ts` (Administrator figures +
   CSV download, Observer refusal), `us-6.3-request-inventory-journey.test.ts` (submit → status filter finds it → CSV) and
   `us-6.4-scope-report-journey.test.ts` (submit → reviewer reads the real PDF; the requester has no tab) x
@@ -191,3 +208,37 @@ Epic 6 reporting (US 6.1–6.5, Release 8) is green:
   `us-6.5-visualisation-standards.test.md`, including gaps D-42 (aging is Administrators only), D-43 (inventory has CSV,
   no PDF), D-44 (report has no Contact Details) and D-45 (one "Data as of" per page). The aging late-step CSV is named
   `open-steps-past-sla-<date>.csv`.
+
+Review area scoring (slice 10a), the REVIEW AREAS dashboard, is covered:
+
+- UI: `tests/ui/us-10-review-areas.test.ts` (15 cases: the four parts and one "Data as of"; decisions with Scorecard/
+  Brief; no-decisions and no-sessions; the matrix's screen-reader table; the mix's shares, targets, advice and
+  not-in-mix; the backlog's ranking, risk in the table and card links to the opened item, and paging; the area select
+  and unknown-area redirect; setting the session date; the one-output model; no-areas and failed-load states; and the
+  Administrator/Reviewer/Requestor/Observer access) x web/tablet/mobile, mocked backend, through `mockReviewAreas`
+  (`tests/ui/us-10.helpers.ts`) and `AppShellPage.openMenu()` for the below-md drawer.
+- API: `tests/api/us-10-review-areas.test.ts` (2 cases: a scored, ready AI Council request fills the decisions, matrix
+  points, mix and backlog from live data; Requestor/Observer are refused the dashboard) and `src/api/scoring.ts`
+  (shared score-sheet and dashboard helpers). `seedReviewAreas` (`src/seed/review-areas.ts`) is run by `npm run seed`
+  and creates a ready, an open, an on-hold and an unscored AI Council request plus the next session date.
+- E2E: `tests/e2e/us-10-review-areas-journey.test.ts` (a freshly scored, ready request read in all four parts) x
+  web/tablet/mobile, real backend.
+- Manual: `test-cases/us-10-review-areas.test.md` (access and tabs, the four parts, decisions, matrix, mix, backlog
+  data volume, area select/session date, empty/error). Observers are excluded pending DLR (spec section 9).
+
+"Ready to test on Dev" remaining screens are green:
+
+- UI: `tests/ui/home-reviews.test.ts` (Your reviews counts and links, no-area notice, requester absence, admin Needs
+  attention and job/held-email warnings), `tests/ui/review-queue.test.ts` (three views, Overdue only in the address,
+  Assign to me), `tests/ui/notifications-bell.test.ts` (unread count/99+, panel, Mark all, See all, Unread only),
+  `tests/ui/request-detail-tabs.test.ts` (tabs by role, Summary report only when allowed, information-request thread),
+  `tests/ui/session-expired.test.ts` (continued 401 → `Your session has ended` without the menu) and
+  `tests/ui/my-requests-reply.test.ts` (reply in place). Sign-out is in `tests/ui/us-5.1-identity-integration.test.ts`
+  (server call + platform address; a failed sign-out keeps the user in place). Auto-save is in
+  `tests/ui/ai-initiative-request-form.test.ts`.
+- API: `tests/api/admin-audit-log-export.test.ts` (CSV name/type/BOM/header, filtered rows, `AUDIT_LOG_EXPORTED`,
+  Observer 403).
+- E2E: `tests/e2e/us-3.3-set-priority-journey.test.ts` (administrator sets High with a reason; header + History).
+- Manual: `us-1.1`, `us-1.4`, `us-3.2`, `us-3.3`, `us-5.1`, `us-5.2`, `us-6.2` and `ai-initiative-request-creation`
+  suites updated. Below md the request-detail Actions drawer hides the page from the accessibility tree; close it with
+  `RequestDetailPage.closeActions()` before reading tabs.

@@ -2,6 +2,7 @@ import { expect, test } from '@/fixtures/api.fixture';
 import type { ApiClient } from '@/api/api-client';
 
 import { type Answers, baseAnswers, createDraft, seed, submit } from './support/ai-initiative';
+import { submitConfidential } from './support/review';
 
 /**
  * US 3.1 AC1 and US 3.2 AC1: the server routes a submitted request to the review areas its rules name, and
@@ -19,7 +20,12 @@ interface ReviewQueueItem {
     title: string;
     requestType: { key: string };
   };
-  step: { area: { key: string; name: string } };
+  step: {
+    id: string;
+    version: number;
+    status: string;
+    area: { key: string; name: string };
+  };
 }
 
 interface ReviewQueuePage {
@@ -43,13 +49,14 @@ const CONFIDENTIAL: Answers = {
 /** Every queue item of the filtered view, across the server's pages. */
 const reviewerQueue = async (
   api: ApiClient,
-  filters: Record<string, string>
+  filters: Record<string, string>,
+  view = 'all'
 ): Promise<ReviewQueueItem[]> => {
   const size = 100;
   const items: ReviewQueueItem[] = [];
   for (let page = 0; ; page += 1) {
     const query = new URLSearchParams({
-      view: 'all',
+      view,
       size: String(size),
       page: String(page),
       ...filters,
@@ -130,6 +137,46 @@ test.describe('Reviewer queue visibility (API)', () => {
 
       const denied = await reviewer.raw('GET', `/api/requests/${outsideRequest.id}`);
       expect(denied.status()).toBe(404);
+    });
+  });
+
+  test('[test] the waiting, assigned and all views follow the reviewer taking a step', async ({
+    api,
+    as,
+    random,
+  }) => {
+    const submitted = await submitConfidential(api, random, 'api-review-queue-views');
+    const reviewer = await as('reviewerTech');
+
+    const waiting = await reviewerQueue(reviewer, { requestType: 'ai-initiative' }, 'waiting');
+    const entry = waiting.find((item) => item.request.id === submitted.id);
+    expect(entry, 'The unassigned step in the reviewer areas').toBeDefined();
+    expect(entry?.step.status).toBe('RECEIVED');
+    await test.step('Assert: before anyone takes it, the step is Waiting and not Assigned', async () => {
+      const assigned = await reviewerQueue(reviewer, { requestType: 'ai-initiative' }, 'assigned');
+      expect(waiting.map((item) => item.request.id)).toContain(submitted.id);
+      expect(assigned.map((item) => item.request.id)).not.toContain(submitted.id);
+    });
+
+    await reviewer.post(`/api/review-steps/${entry!.step.id}/assign-to-me`, {
+      data: { version: entry!.step.version },
+    });
+
+    await test.step('Assert: after Assign to me the step leaves Waiting and enters Assigned and All', async () => {
+      const waitingAfter = await reviewerQueue(
+        reviewer,
+        { requestType: 'ai-initiative' },
+        'waiting'
+      );
+      const assignedAfter = await reviewerQueue(
+        reviewer,
+        { requestType: 'ai-initiative' },
+        'assigned'
+      );
+      const all = await reviewerQueue(reviewer, { requestType: 'ai-initiative' }, 'all');
+      expect(waitingAfter.map((item) => item.request.id)).not.toContain(submitted.id);
+      expect(assignedAfter.map((item) => item.request.id)).toContain(submitted.id);
+      expect(all.map((item) => item.request.id)).toContain(submitted.id);
     });
   });
 });

@@ -349,6 +349,29 @@ test.describe('AI Initiative request form (UI, mocked)', () => {
     });
   });
 
+  test('[test] an edited draft is auto-saved after the interval', async ({
+    app,
+    form,
+    mocks,
+    page,
+    random,
+  }) => {
+    await page.clock.install();
+    const control = await mockAiInitiativeForm(mocks);
+    await app.open('/drafts/new?type=ai-initiative');
+
+    await form.fill('Request name', random.requestName('ui-autosave'));
+    await expect(form.saveState).toHaveText('Not saved yet');
+    expect(control.calls.create).toBe(0);
+
+    await test.step('Act: let the auto-save interval pass', async () => {
+      await page.clock.fastForward(30_000);
+      await expect.poll(() => control.calls.create).toBe(1);
+      await expect(form.saveState).toContainText('Last saved');
+      await expect(app.currentPage).toHaveURL(/\/drafts\/d0000000-/);
+    });
+  });
+
   test('[test] a save conflict tells the requester to reload', async ({ app, form, mocks }) => {
     await mockAiInitiativeForm(mocks);
     await app.open('/drafts/new?type=ai-initiative');

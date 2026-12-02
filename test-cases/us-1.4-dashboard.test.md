@@ -13,6 +13,9 @@ Automation:
 - `tests/api/us-1.4-dashboard.test.ts` — AC1/AC2 (the user's requests, newest update first, with every row field), AC3 (status, request type, business unit and date-range filters), AC5 (the portal notification and the queued email within five minutes).
 - `tests/ui/us-1.4-dashboard.test.ts` — AC2 (the table row and the phone card), AC3 (the filters wired to the list) and AC6 (Action needed and the Home banner).
 - `tests/ui/us-1.4-detail.test.ts` — AC4 (a row opens the detail with its history and its outstanding reply).
+- `tests/ui/my-requests-reply.test.ts` — AC6 (a waiting question is answered in place on My requests and its card leaves).
+- `tests/ui/notifications-bell.test.ts` — AC5 (the bell's unread count including 99+, the panel, Mark all as read, See all and Unread only).
+- `tests/ui/request-detail-tabs.test.ts` — AC4 (Details, Reviews, Information requests, Attachments and History by role, the Summary report only when allowed, and the question thread).
 
 Preconditions (common to all cases):
 
@@ -190,3 +193,85 @@ Requirement: `US 1.4 AC6`.
   *Expected*: A **Reply sent** confirmation is shown.
   *Expected*: The **Action needed** card disappears and the Home banner clears.
   *Expected*: The notification and the request's status/next step reflect the reply.
+
+<!-- test
+type: manual
+priority: critical
+tags: us-1.4, ac5, notifications, bell, smoke
+-->
+
+# The notifications bell and page carry unread state and open a request
+
+Status changes and questions reach the user in the portal, and the bell says what is unread (US 1.4 AC5; Spec 4.10).
+
+Requirement: `US 1.4 AC5`.
+
+## Steps
+
+- With at least one unread notification, open any signed-in page
+  *Expected*: The bell's name is **Notifications, N unread** and its badge shows N.
+  *Expected*: Above 99 the badge and name show **99+**.
+- Select the bell
+  *Expected*: The latest notifications show, newest first, each with its text, Request ID and time; unread ones say **New**.
+  *Expected*: From md up the panel is a popover; on a phone it is a full-screen dialog.
+- Select **Mark all as read**
+  *Expected*: Every item loses **New**, the count clears, and the bell's name becomes **Notifications**.
+- Select **See all**
+  *Expected*: The Notifications page opens.
+- Turn **Unread only** on, then off
+  *Expected*: The page asks the server for unread notifications only, then for all; the list follows.
+- Open a notification that links to a request
+  *Expected*: It is marked read and its request opens; a STEP-override ask opens the administrator's view.
+
+<!-- test
+type: manual
+priority: critical
+tags: us-1.4, ac6, reply, action-needed, smoke
+-->
+
+# A question waiting for the requester is answered in place
+
+When a reviewer asks for information, the requester answers from My requests without opening the request (US 1.4 AC6; Spec 4.5).
+
+Requirement: `US 1.4 AC6`.
+
+## Steps
+
+- As `reviewerTech`, request information on the requester's request
+  *Expected*: The request becomes **Information Requested** and the requester is notified.
+- As `requester1`, open _My requests_
+  *Expected*: **Action needed** shows a card **Security Architecture needs more information** with the question, **Asked <date>** and a **Your reply** box.
+- Type an answer and select **Send reply**
+  *Expected*: **Reply sent** is shown; the card leaves as the open questions are read again.
+- Reload _My requests_
+  *Expected*: The answered card stays gone; the request shows its new status and next step.
+
+<!-- test
+type: manual
+priority: critical
+tags: us-1.4, ac4, request-detail, tabs, role, smoke
+-->
+
+# Request detail shows its tabs and only the tabs the role allows
+
+Opening a request shows its content in tabs, with the role deciding which tabs and actions appear (US 1.4 AC4; Spec 4.6).
+
+Requirement: `US 1.4 AC4`.
+
+## Steps
+
+- As `requester1`, open one of your submitted requests
+  *Expected*: The tabs are **Details**, **Reviews**, **Information requests**, **Attachments** and **History**.
+  *Expected*: **Summary report** is absent.
+  *Expected*: The Actions panel offers only the actions you can take now (for example **Reply**, **Withdraw**, **Edit answers** or **Update and resubmit**), or says **Nothing to do here right now**.
+- Open **Information requests**
+  *Expected*: Each question shows its area, who asked, when, the question, and its reply or **Waiting for the requester's reply**.
+- Open **Attachments** and **History**
+  *Expected*: Attachments lists the files (or **No files**); History lists the audited actions with actor, action and reason.
+- As `reviewerTech` on the same request, open the tabs
+  *Expected*: **Reviews** shows the area, status, assignee, due date and comments; your step actions are offered.
+  *Expected*: **Summary report** appears when the request is Under review and the reviewer may read it.
+- As an Observer, open the same request
+  *Expected*: Only the Request Summary is shown; the tabs above and the full answers are not offered.
+- Below md, open the **Show** select
+  *Expected*: The same tabs are offered one at a time.
