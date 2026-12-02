@@ -23,6 +23,19 @@ export class AppShellPage extends BasePage {
     return this.page.getByRole('heading', { level: 1 });
   }
 
+  /** The top bar's search: a field from md up, an icon that opens the field below md. */
+  get searchInput(): Locator {
+    return this.page.getByRole('searchbox', { name: 'Search requests' });
+  }
+
+  /** Types into the search and presses Enter: a full Request ID opens the request, other text the results. */
+  async search(text: string): Promise<void> {
+    const open = this.page.getByRole('button', { name: 'Search', exact: true });
+    if (await open.isVisible().catch(() => false)) await open.click();
+    await this.searchInput.fill(text);
+    await this.searchInput.press('Enter');
+  }
+
   /**
    * Opens the app and waits for the shell, i.e. for `/api/me` and the first page to resolve. The top bar's title
    * is used, not the menu: below `md` the menu lives in a closed drawer, so it is not on the page until opened.

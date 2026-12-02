@@ -6,13 +6,23 @@ tags: us-1.1, ac1, regression
 
 Source: `requirements/mvp-requirements-2026-11-03.txt` (local snapshot), User Story 1.1 AC1: "The portal provides a single, bookmarkable URL as the entry point for all request types." Behavior: `../ai-intake/docs/app-behavior.md` sections 3, 4.1, 5.1, 5.9.
 
-Automation: `tests/e2e/us-1.1-access-intake-portal.test.ts`
+Automation — the suite now covers the whole user story:
 
-- Cases 1-3 -> `requester opens Home by direct navigation to the portal URL`
-- Cases 4-6 -> `requester starts every active request type from Home inside the portal`
-- Case 7 -> `requester opens a request-type URL inside the same portal`
+- **AC1** — `tests/e2e/us-1.1-access-intake-portal.test.ts`
+  - Case 1 -> `requester opens Home by direct navigation to the portal URL`
+  - Case 2 -> `requester sees the same Home when opening the portal URL in a new tab`
+  - Case 3 -> `the portal entry URL carries no user- or session-specific parts`
+  - Cases 4-6 -> `requester starts every active request type from Home inside the portal`
+  - Case 7 -> `requester opens a request-type URL inside the same portal`
+- **AC2** — `tests/ui/us-1.1-home.test.ts`, request types grouped by category with descriptions.
+- **AC3** — `tests/api/us-1.1-access.test.ts`; the deployed e2e case `a visitor without a session is redirected to the SSO sign-in` (skipped locally, where fake users sign in).
+- **AC4/AC5** — `tests/ui/us-1.1-home.test.ts` for the Home rows, and `tests/api/us-1.1-home.test.ts` for the user's own data and the waiting-on areas.
+- **AC6** — `tests/ui/us-1.1-home.test.ts`, at web, tablet and mobile widths (rail from md up, drawer below).
+- **AC7** — `tests/e2e/us-1.1-access-intake-portal.test.ts`, Home usable within three seconds.
+- **WCAG 2.1 AA** — the e2e Home accessibility test (axe).
+- **Availability (99.5%)** — operational; not asserted by the functional suite.
 
-Scope: AC1 only. AC2 (request-type presentation), AC3 (SSO redirect), AC4 and AC5 (own requests, stage, next action), AC6 (responsive), AC7 (load time) and the NFRs are out of scope and will be covered separately.
+The manual cases below remain the AC1 detail; the other acceptance criteria are covered by the automated files above.
 
 Bookmarking itself is a browser action. These cases test the app behavior that makes the URL bookmarkable: a stable, stateless address that can be opened directly and always lands on the portal Home.
 

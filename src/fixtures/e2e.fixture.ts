@@ -6,6 +6,7 @@ import { auth } from '@/auth';
 import { config, type Persona } from '@/config';
 import {
   AppShellPage,
+  DashboardsPage,
   HomePage,
   MyRequestsPage,
   RequestFormPage,
@@ -30,6 +31,8 @@ export interface E2EFixtures {
   app: AppShellPage;
   home: HomePage;
   myRequests: MyRequestsPage;
+  /** The dashboards (`/dashboards/*`): tabs, filters, charts and their tables. */
+  dashboards: DashboardsPage;
   userMenu: UserMenuWidget;
   /** The request form (`/drafts/new`, `/drafts/:id`). */
   form: RequestFormPage;
@@ -85,6 +88,10 @@ export const test = base.extend<E2EFixtures>({
 
   myRequests: async ({ page }, use) => {
     await use(new MyRequestsPage(page));
+  },
+
+  dashboards: async ({ page }, use) => {
+    await use(new DashboardsPage(page));
   },
 
   form: async ({ page }, use) => {

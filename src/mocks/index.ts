@@ -10,6 +10,11 @@ export { mockIdentity, mockIdentityForLocalUser } from './identities';
 export { localUserIdFromRequest } from './local-user';
 export {
   aiInitiativeForm,
+  dataAccessForm,
+  systemIntegrationForm,
+  technologyProcurementForm,
+  requestTypeForms,
+  stepSetFrom,
   baseSections,
   evaluation,
   plusSection,
@@ -22,4 +27,5 @@ export {
   type EvaluationStepSetShape,
   type FormShape,
   type OutstandingShape,
+  type RequestTypeKey,
 } from './forms';

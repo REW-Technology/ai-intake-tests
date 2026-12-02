@@ -16,6 +16,14 @@ The STEP sets in this release: **New AI solution** (always for this type), **New
 
 Out of scope: SSO redirect (US 1.1 AC3), full dashboard statuses (US 1.4), Request ID search (US 1.3 AC5), reviewer and approval actions, load time and accessibility NFRs. These are covered separately.
 
+Automation:
+
+- `tests/e2e/ai-initiative-request-creation.test.ts` — cases 1-6, 12, 13, 15-19 and 21 through the real app and backend at web, tablet and phone widths.
+- `tests/ui/ai-initiative-request-form.test.ts` — cases 3, 7-11 and 13-14 on the mocked UI (section states, vendor/external/Sensitive fields, money-range validation and the Unknown answer).
+- `tests/api/ai-initiative-completeness.test.ts` — cases 9-15 and 21 server-side (outstanding answers, STEP blocking, money/timeline validation, submit).
+- `tests/ui/us-1.2-help.test.ts` — case 20 (each field's configured help and section guidance).
+- `tests/api/us-2.1-step-triggering.test.ts` and `tests/api/request-types-completeness.test.ts` — case 12 and the zero-question New integration / High funding routing.
+
 Preconditions (common to all cases):
 
 - A signed-in user with the Requestor role, opened through the user menu: persona `requester1`. Every signed-in user is a Requestor.
@@ -73,14 +81,14 @@ Requirement: `US 1.2 AC1`.
 <!-- test
 type: manual
 priority: critical
-tags: us-1.2, ac1, ac2, ai-initiative
+tags: us-1.2, us-4.1, ac1, ac2, ai-initiative
 -->
 
 # Requester sees the AI Initiative sections in order with mandatory marks
 
-A guided form must collect the AI Initiative data in labelled sections and show which sections and fields are required (US 1.2 AC1, AC2).
+A guided form must collect the AI Initiative data in labelled sections and show which sections and fields are required (US 1.2 AC1, AC2; US 4.1 AC2).
 
-Requirement: `US 1.2 AC1`, `US 1.2 AC2`.
+Requirement: `US 1.2 AC1`, `US 1.2 AC2`, `US 4.1 AC2`.
 
 ## Steps
 
@@ -93,6 +101,9 @@ Requirement: `US 1.2 AC1`, `US 1.2 AC2`.
 - Open the **Problem Description** item
   *Expected*: **Business Problem**, **Current State**, **Desired Outcome** and **Business Unit Alignment** are marked required.
   *Expected*: No **Does this request include an AI capability?** field is shown.
+- Open the **KPI Definition** item
+  *Expected*: The **KPIs** group is visibly marked required (for example `KPIs *` or "KPIs (required)"), because at least one KPI must be added.
+  *Expected*: The required cue is not colour alone and is exposed to assistive technology.
 
 <!-- test
 type: manual
@@ -484,6 +495,30 @@ Requirement: `US 1.2 AC5`, `US 2.1 AC3`.
   *Expected*: Each listed item has an **Edit** link back to its section.
   *Expected*: Empty answers are shown as **Not answered**.
   *Expected*: The **New AI solution** set is listed with its reason.
+
+<!-- test
+type: manual
+priority: important
+tags: us-1.2, ac4, ai-initiative
+-->
+
+# Requester sees inline help and field-level guidance on the form
+
+Fields must explain how to answer them, so the requester does not have to guess (US 1.2 AC4). The live release-8 form configures guidance for the Request name and for two KPI fields. Section-level guidance renders when the form configuration carries it; `tests/ui/us-1.2-help.test.ts` proves that with a configured section.
+
+Requirement: `US 1.2 AC4`.
+
+## Steps
+
+- Start a new `${aiInitiativeType}` request and stay on the **Request name** item
+  *Expected*: Under the input, the guidance reads **A short name that you and the reviewers will recognize**.
+  *Expected*: The guidance stays visible while the requester types.
+- Open **KPI Definition** and select **Add KPI**
+  *Expected*: The **Measurement Method** field shows **How, how often, and from which data source** under it.
+  *Expected*: The **Metric Owner** field shows **The person responsible for measurement** under it.
+- Leave the **Request name** empty and leave the item (or open **Review and submit**)
+  *Expected*: The required error appears above the guidance.
+  *Expected*: The guidance remains visible below the error.
 
 <!-- test
 type: manual

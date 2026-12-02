@@ -1,6 +1,12 @@
 import type { Request } from '@playwright/test';
 
-import { aiInitiativeForm, evaluation, type EvaluationShape, type MockBackend } from '@/mocks';
+import {
+  aiInitiativeForm,
+  evaluation,
+  type EvaluationShape,
+  type FormShape,
+  type MockBackend,
+} from '@/mocks';
 
 export const DRAFT_ID = 'd0000000-0000-4000-8000-0000000000dd';
 export const BUSINESS_UNIT = {
@@ -27,6 +33,8 @@ export interface MockFormOptions {
   answers?: Answers;
   /** Override the submit answer (status defaults to 200 with a Request ID). */
   submit?: () => { status: number; body: unknown };
+  /** Extra fields on the served draft, such as the override flags an administrator sees. */
+  draftOverrides?: Record<string, unknown>;
 }
 
 export interface MockFormControl {
@@ -41,10 +49,17 @@ const bodyOf = (request: Request): { title?: string; answers?: Answers } => {
   }
 };
 
-const draftOf = (title: string, answers: Answers, view: EvaluationShape) => ({
+const draftOf = (
+  title: string,
+  answers: Answers,
+  view: EvaluationShape,
+  form: FormShape,
+  requestType: { key: string; name: string },
+  overrides: Record<string, unknown> = {}
+) => ({
   id: DRAFT_ID,
-  requestType: { key: 'ai-initiative', name: 'AI Initiative' },
-  releaseNumber: aiInitiativeForm.releaseNumber,
+  requestType,
+  releaseNumber: form.releaseNumber,
   status: 'DRAFT',
   title,
   answers,
@@ -57,23 +72,31 @@ const draftOf = (title: string, answers: Answers, view: EvaluationShape) => ({
   canAskStepOverrideAgain: false,
   canOverrideAndSubmit: false,
   evaluation: view,
+  ...overrides,
 });
 
-/**
- * Serves the captured AI Initiative form and the draft lifecycle from the mock backend. The default
- * evaluate answer is a complete request with nothing outstanding; tests override it per scenario.
- */
-export const mockAiInitiativeForm = async (
+export interface MockAnyFormOptions {
+  evaluate: EvaluateWith;
+  title?: string;
+  answers?: Answers;
+  submit?: () => { status: number; body: unknown };
+  draftOverrides?: Record<string, unknown>;
+}
+
+/** Serves any captured request-type form and the draft lifecycle from the mock backend. */
+export const mockRequestForm = async (
   mocks: MockBackend,
-  options: MockFormOptions = {}
+  form: FormShape,
+  requestType: { key: string; name: string },
+  options: MockAnyFormOptions
 ): Promise<MockFormControl> => {
   const control: MockFormControl = { calls: { evaluate: 0, create: 0, save: 0, submit: 0 } };
-  const evaluate = options.evaluate ?? (() => evaluation());
+  const evaluate = options.evaluate;
   const title = options.title ?? '[test] mocked request';
   const answers = options.answers ?? {};
   const view = evaluate(answers);
 
-  await mocks.json('GET', '/api/forms/ai-initiative', aiInitiativeForm);
+  await mocks.json('GET', `/api/forms/${requestType.key}`, form);
   await mocks.json('GET', '/api/notifications/unread-count', { count: 0 });
   await mocks.json('GET', '/api/business-units', {
     items: [BUSINESS_UNIT],
@@ -83,7 +106,7 @@ export const mockAiInitiativeForm = async (
   });
   await mocks.json('GET', '/api/users', { items: [USER] });
 
-  await mocks.on('POST', '/api/forms/ai-initiative/evaluate', ({ request }) => {
+  await mocks.on('POST', `/api/forms/${requestType.key}/evaluate`, ({ request }) => {
     control.calls.evaluate += 1;
     return { body: evaluate(bodyOf(request).answers ?? {}) };
   });
@@ -120,7 +143,7 @@ export const mockAiInitiativeForm = async (
   });
 
   await mocks.on('GET', '/api/drafts/:id', () => ({
-    body: draftOf(title, answers, view),
+    body: draftOf(title, answers, view, form, requestType, options.draftOverrides),
   }));
 
   await mocks.json('DELETE', '/api/drafts/:id', undefined, { status: 204 });
@@ -141,3 +164,24 @@ export const mockAiInitiativeForm = async (
 
   return control;
 };
+
+/**
+ * Serves the captured AI Initiative form and the draft lifecycle from the mock backend. The default
+ * evaluate answer is a complete request with nothing outstanding; tests override it per scenario.
+ */
+export const mockAiInitiativeForm = async (
+  mocks: MockBackend,
+  options: MockFormOptions = {}
+): Promise<MockFormControl> =>
+  mockRequestForm(
+    mocks,
+    aiInitiativeForm,
+    { key: 'ai-initiative', name: 'AI Initiative' },
+    {
+      evaluate: options.evaluate ?? (() => evaluation()),
+      ...(options.title !== undefined ? { title: options.title } : {}),
+      ...(options.answers !== undefined ? { answers: options.answers } : {}),
+      ...(options.submit !== undefined ? { submit: options.submit } : {}),
+      ...(options.draftOverrides !== undefined ? { draftOverrides: options.draftOverrides } : {}),
+    }
+  );

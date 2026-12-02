@@ -19,6 +19,24 @@ export class HomePage extends BasePage {
     return this.requestTypes.getByRole('link', { name });
   }
 
+  /** A category heading above its request-type cards. */
+  requestTypeGroup(name: string): Locator {
+    return this.requestTypes.getByText(name, { exact: true });
+  }
+
+  /** "Your requests": the requester's active requests, newest update first, with status and next action. */
+  get yourRequests(): Locator {
+    return this.page.getByRole('region', { name: 'Your requests' });
+  }
+
+  request(title: string): Locator {
+    return this.yourRequests.getByRole('listitem').filter({ hasText: title }).first();
+  }
+
+  get viewAllRequests(): Locator {
+    return this.yourRequests.getByRole('link', { name: 'View all' });
+  }
+
   async requestTypeHref(name: string | RegExp): Promise<string> {
     const href = await this.requestTypeCard(name).getAttribute('href');
     if (!href) throw new Error(`The request-type card "${String(name)}" has no link.`);

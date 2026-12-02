@@ -29,6 +29,12 @@ Basically, testing should be based on these requirements AND actual code (app). 
   journeys only**: start, save/reopen/delete, review, submit. Do not add field-level or conditional-set cases
   here when a UI or API test can prove them.
 
+### Test cases (manual)
+
+- **Always add the manual case with the automated test.** Every new or changed acceptance criterion gets a case in
+  `test-cases/*.test.md` (or extends the matching suite), in the existing `<!-- suite -->` / `<!-- test -->` format.
+  These files feed the TMS and the traceability matrix; keep each suite header's automated-test mapping current.
+
 ### Code quality
 
 - Follow best programming and automation practices: DRY, KISS, SOLID, YAGNI, etc.
@@ -93,3 +99,95 @@ AI Initiative request creation is green at every level and form factor:
 - E2E: `tests/e2e/ai-initiative-request-creation.test.ts`, 14 journeys x web/tablet/mobile, real backend.
 
 All follow the randomised-data rule above. New tests must randomise inputs the same way.
+
+Cross-cutting access, reason, audit and keyboard checks are green:
+
+- API: `tests/api/reason-required.test.ts` (blank/missing reason or comment refused across reviewer actions, manual
+  actions, Add reviewer, priority, role mappings, escalation users and override-submit); `tests/api/us-1.1-home.test.ts`
+  also proves another user's request is absent from the list and `404` by address.
+- UI: `tests/ui/us-5.2-rbac.test.ts` adds another user's **No access** and role-scoped request/button visibility;
+  `tests/ui/history-audit.test.ts` shows History's actor/what/reason/**Portal** and the Admin audit log's
+  actor/action/entity/Request ID/reason; `tests/ui/keyboard.test.ts` is the keyboard-only alternative for the menu,
+  account menu, request save and reviewer action dialog, x web/tablet/mobile, mocked backend.
+- Manual: `test-cases/us-5.2-rbac.test.md` (role visibility), `test-cases/us-3.3-manual-assignment.test.md`
+  (required reasons and History/audit display) and `test-cases/nfr-wcag-2.1-aa.test.md` (keyboard alternatives).
+
+US 2.1 dynamic STEP triggering and US 2.2 compliance information (Release 8) are green:
+
+- API: `tests/api/us-2.1-step-triggering.test.ts` (2 cases), `tests/api/us-2.2-compliance-information.test.ts`
+  (6 cases: stored STEP answers, report PDF, outstanding/ask/override/refusals, STEP field shapes).
+- UI: `tests/ui/us-2.1-step-triggering.test.ts` (3 cases), `tests/ui/us-2.2-compliance-information.test.ts`
+  (4 cases), each x web/tablet/mobile, mocked backend.
+- E2E: `tests/e2e/us-2.2-compliance-override-journey.test.ts` x web/tablet/mobile, real backend.
+- Manual: `test-cases/us-2.1-step-triggering.test.md`, `test-cases/us-2.2-compliance-information.test.md`.
+
+US 3 governance workflow contracts (Release 8) are green:
+
+- API: `tests/api/us-3.1-approval-routing.test.ts` (2 cases: parallel stage 10, waiting stage 20, matched rule keys,
+  administrator-readable release), `tests/api/us-3.2-architecture-review.test.ts` (5 cases: queue order/context,
+  comment-gated actions, Request Information/reply, Not recommend/Not Applicable, rounds/stages) and
+  `tests/api/us-3.3-manual-assignment.test.ts` (2 cases: add/reassign/delegate/escalate with reasons and notices;
+  permission and conflict refusals). `tests/api/review-queue-visibility.test.ts` covers area visibility.
+- E2E: `tests/e2e/us-3.2-reviewer-action-journey.test.ts` and `tests/e2e/us-3.3-manual-assignment-journey.test.ts`
+  x web/tablet/mobile, real backend: reviewer assign/ask/reply/recommend, and administrator add/reassign/delegate/
+  escalate with History reasons.
+- Manual: `test-cases/us-3.1-approval-routing.test.md`, `test-cases/us-3.2-architecture-review.test.md`,
+  `test-cases/us-3.3-manual-assignment.test.md`. AC2 release editing/publishing and AC4 no-rule manual assignment
+  are covered there and by backend tests outside this repo.
+
+US 4.1 business value and KPIs (Release 8) are green:
+
+- API: `tests/api/us-4.1-business-value.test.ts` (3 cases: mandatory value driver + one KPI on every request type,
+  driver field shapes and multi-driver union, reviewer view + Scope Summary Report with
+  two KPIs). `tests/api/request-types-completeness.test.ts` keeps the all-type field and KPI validation checks.
+- UI: `tests/ui/us-4.1-business-value.test.ts` (3 cases: every driver shows/hides its fields, KPI add/remove and
+  entry fields, missing KPI marks the section Incomplete and blocks Submit) x web/tablet/mobile, mocked backend.
+- E2E: `tests/e2e/us-4.1-business-value-journey.test.ts` x web/tablet/mobile, real backend: three value drivers and
+  two KPIs submitted, then read in the reviewer's Business Value and KPI Definition sections.
+- Manual: `test-cases/us-4.1-business-value.test.md` (C7: one six-option driver multi-select, conditional fields,
+  free-text Strategic Alignment, repeatable mandatory KPI group).
+
+US 5.1 identity integration and US 5.2 role-based access control (Release 8) are green:
+
+- API: `tests/api/us-5.1-identity-integration.test.ts` (5 cases: stable identity/environment, admin-readable
+  profile/grants, unknown-user refusal without account creation, sign-out, no local password endpoints) and
+  `tests/api/us-5.2-rbac.test.ts` (4 cases: multi-role resolution, mapping add/edit/remove with reason and next-call
+  effect, validation/stale-version/locked-standard refusals, server-side enforcement for all roles). The RBAC file is
+  serial and cleans its `test:rbac:` / `local-e2e-observer@example.com` mappings around each case.
+- UI: `tests/ui/us-5.1-identity-integration.test.ts` (2 cases) and `tests/ui/us-5.2-rbac.test.ts` (7 cases:
+  requester/reviewer/admin/observer/no-role routes and menus, another user's request No access, role-scoped request
+  and step buttons, admin mapping CRUD with reason, locked standard, server field error, phone notice) x
+  web/tablet/mobile, mocked backend.
+- E2E: `tests/e2e/us-5.1-identity-journey.test.ts` (2 cases) and `tests/e2e/us-5.2-rbac-journey.test.ts` (3 cases:
+  role page access, Observer summary-only, administrator grant/revoke with next-load effect) x web/tablet/mobile,
+  real backend. The grant/revoke case is local-only, uses `local-e2e-observer`, skips mobile and cleans through the
+  API.
+- Manual: `test-cases/us-5.1-identity-integration.test.md` and `test-cases/us-5.2-rbac.test.md`, including the
+  requirement gaps D-36 (platform SSO, no portal SAML/OIDC client), D-37 (no business unit/job title from DXM),
+  D-38 (email/attribute mappings, no Entra groups), D-39 (sign-in failures stay in DXM) and D-40 (Observer keeps
+  Requestor).
+
+Epic 6 reporting (US 6.1–6.5, Release 8) is green:
+
+- API: `tests/api/us-6.1-intake-volume.test.ts` (3 cases: figures + unique-unit exactness with a `consistent()` retry,
+  filters/validation incl. a 36-month cap, CSV export + audit), `tests/api/us-6.2-approval-aging.test.ts` (3 cases:
+  reviewer/stage aging, late-step page order/fields/area filter, export + audit, Administrators only),
+  `tests/api/us-6.3-request-inventory.test.ts` (3 cases: figures with the list's own filters, export + summaries,
+  Observer summary list) and `tests/api/us-6.4-scope-summary-report.test.ts` (3 cases: access matrix, first version &
+  sections, key-edit `ANSWERS_EDITED` vs non-key edit, PDF name/disposition, retry refusals). The inventory spec records
+  **Bug #6** as `test.fail`: a no-match filter without a date range answers 500 instead of empty figures. Reporting is
+  multi-query, so cases isolate writes with a fresh business unit (`freshBusinessUnit`).
+- UI: `tests/ui/us-6.1-intake-volume.test.ts` (7), `us-6.2-approval-aging.test.ts` (6), `us-6.3-request-inventory.test.ts`
+  (6), `us-6.4-scope-summary-report.test.ts` (6) and `us-6.5-visualisation-standards.test.ts` (4) x web/tablet/mobile,
+  mocked backend, through the `DashboardsPage` object (`src/ui/pages/dashboards.page.ts`). Charts are read by their
+  accessible table (line/bar) or legend (pie), never by the SVG. The filters drawer (below md) is opened/closed through
+  the page object, which waits for the drawer transition and `toBeHidden` so a click never lands on a moving paper.
+- E2E: `tests/e2e/us-6.1-intake-volume-journey.test.ts`, `us-6.2-approval-aging-journey.test.ts` (Administrator figures +
+  CSV download, Observer refusal), `us-6.3-request-inventory-journey.test.ts` (submit → status filter finds it → CSV) and
+  `us-6.4-scope-report-journey.test.ts` (submit → reviewer reads the real PDF; the requester has no tab) x
+  web/tablet/mobile, real backend. Dashboard CSVs use CRLF; normalise with `/\r?\n/` before comparing a header.
+- Manual: `test-cases/us-6.1-intake-volume.test.md`, `us-6.2-approval-aging.test.md`,
+  `us-6.3-request-inventory.test.md`, `us-6.4-scope-summary-report.test.md` and
+  `us-6.5-visualisation-standards.test.md`, including gaps D-42 (aging is Administrators only), D-43 (inventory has CSV,
+  no PDF), D-44 (report has no Contact Details) and D-45 (one "Data as of" per page). The aging late-step CSV is named
+  `open-steps-past-sla-<date>.csv`.

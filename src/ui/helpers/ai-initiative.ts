@@ -8,6 +8,15 @@ export interface AiInitiativeOptions {
   businessUnitQuery?: string;
   /** Mark Estimated annual cost as Unknown instead of entering a range. */
   moneyUnknown?: boolean;
+  /**
+   * Answer Confidential data and the Sensitive data STEP questions. The request then routes to the
+   * Security Architecture review area, which the local reviewerTech persona reviews.
+   */
+  sensitiveData?: boolean;
+  /** The Sensitive data justification, when `sensitiveData` is set. Defaults to a random sentence. */
+  sensitiveDataJustification?: string;
+  /** Choose Confidential but leave the Sensitive data STEP questions unanswered (for the administrator override). */
+  skipSensitiveAnswers?: boolean;
   /** Seeded random values. Defaults to a fresh source; pass the `random` fixture to replay a seed. */
   random?: RandomSource;
 }
@@ -49,6 +58,7 @@ export async function fillRequiredAiInitiative(
   await form.check('Primary Value Driver', 'Cost Reduction');
   await form.fillNumber('Estimated annual savings', rng.int(1, 500_000));
   await form.fill('Savings description', rng.sentence());
+  await form.fill('Strategic Alignment', rng.sentence());
 
   await form.openItem('KPI Definition');
   await form.addKpi();
@@ -71,11 +81,20 @@ export async function fillRequiredAiInitiative(
   await form.choose('None identified', 'Yes');
 
   await form.openItem('Risk Assessment');
-  await form.choose('Data Sensitivity Classification', 'Internal');
+  await form.choose(
+    'Data Sensitivity Classification',
+    options.sensitiveData ? 'Confidential' : 'Internal'
+  );
   await form.choose(/Will this solution involve external, third-party/, 'No');
   await form.choose('Third-Party Involvement', 'No');
   await form.check('Compliance Concerns', 'GDPR');
   await form.choose(/Will it inform decisions about people/, 'No');
+
+  if (options.sensitiveData && !options.skipSensitiveAnswers) {
+    await form.openItem('Sensitive data');
+    await form.choose('Security Impact Assessment', 'Low');
+    await form.fill('Justification', options.sensitiveDataJustification ?? rng.sentence());
+  }
 
   await form.openItem('Funding Information');
   await form.choose('Funding Source', rng.pick(FUNDING_SOURCE));

@@ -1,0 +1,1183 @@
+{
+  "releaseNumber": 8,
+  "requestType": {
+    "key": "data-access",
+    "name": "Data Access",
+    "category": null,
+    "description": null
+  },
+  "sections": [
+    {
+      "key": "problem-description",
+      "title": "Problem Description",
+      "help": null,
+      "mandatory": true,
+      "fields": [
+        {
+          "key": "business_problem",
+          "type": "LONG_TEXT",
+          "label": "Business Problem",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "current_state",
+          "type": "LONG_TEXT",
+          "label": "Current State",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "desired_outcome",
+          "type": "LONG_TEXT",
+          "label": "Desired Outcome",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "business_unit",
+          "type": "BUSINESS_UNIT",
+          "label": "Business Unit Alignment",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "has_ai",
+          "type": "YES_NO",
+          "label": "Does this request include an AI capability?",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "user_reach",
+          "type": "SELECT",
+          "label": "Who will use it?",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "ME",
+              "label": "Only me"
+            },
+            {
+              "value": "TEAM",
+              "label": "My team"
+            },
+            {
+              "value": "BUSINESS_UNIT",
+              "label": "My business unit"
+            },
+            {
+              "value": "DLR_WIDE",
+              "label": "Across DLR"
+            },
+            {
+              "value": "EXTERNAL",
+              "label": "Customers, partners or suppliers"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "user_count",
+          "type": "SELECT",
+          "label": "How many people will use it?",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "ONE",
+              "label": "1"
+            },
+            {
+              "value": "UP_TO_25",
+              "label": "2 to 25"
+            },
+            {
+              "value": "UP_TO_100",
+              "label": "26 to 100"
+            },
+            {
+              "value": "OVER_100",
+              "label": "More than 100"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "business-value",
+      "title": "Business Value",
+      "help": null,
+      "mandatory": true,
+      "fields": [
+        {
+          "key": "value_drivers",
+          "type": "MULTI_SELECT",
+          "label": "Primary Value Driver",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "REVENUE_GROWTH",
+              "label": "Revenue Growth"
+            },
+            {
+              "value": "PRODUCTIVITY_IMPACT",
+              "label": "Productivity Impact"
+            },
+            {
+              "value": "COST_REDUCTION",
+              "label": "Cost Reduction"
+            },
+            {
+              "value": "RISK_MITIGATION",
+              "label": "Risk Mitigation"
+            },
+            {
+              "value": "CUSTOMER_EXPERIENCE",
+              "label": "Customer Experience"
+            },
+            {
+              "value": "STRATEGIC_ALIGNMENT",
+              "label": "Strategic Alignment"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "revenue_impact",
+          "type": "SELECT",
+          "label": "Revenue Impact",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "INCREASE",
+              "label": "Increase"
+            },
+            {
+              "value": "PROTECT",
+              "label": "Protect"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "revenue_impact_value",
+          "type": "NUMBER",
+          "label": "Estimated revenue value",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": "$",
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "productivity_impact_level",
+          "type": "SELECT",
+          "label": "Productivity Impact Level",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "HIGH",
+              "label": "High"
+            },
+            {
+              "value": "MEDIUM",
+              "label": "Medium"
+            },
+            {
+              "value": "LOW",
+              "label": "Low"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "fte_hours_saved",
+          "type": "NUMBER",
+          "label": "FTE hours saved estimate",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": "hours",
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "annual_savings",
+          "type": "NUMBER",
+          "label": "Estimated annual savings",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": "$",
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "annual_savings_description",
+          "type": "LONG_TEXT",
+          "label": "Savings description",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "risk_mitigation_level",
+          "type": "SELECT",
+          "label": "Risk Mitigation Level",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "HIGH",
+              "label": "High"
+            },
+            {
+              "value": "MEDIUM",
+              "label": "Medium"
+            },
+            {
+              "value": "LOW",
+              "label": "Low"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "risk_mitigation_description",
+          "type": "LONG_TEXT",
+          "label": "Risk mitigation description",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "customer_impact_direction",
+          "type": "SELECT",
+          "label": "Customer Impact Direction",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "POSITIVE",
+              "label": "Positive"
+            },
+            {
+              "value": "NEGATIVE",
+              "label": "Negative"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "customer_impact_description",
+          "type": "LONG_TEXT",
+          "label": "Customer impact description",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "strategic_alignment",
+          "type": "LONG_TEXT",
+          "label": "Strategic Alignment",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "kpi-definition",
+      "title": "KPI Definition",
+      "help": null,
+      "mandatory": true,
+      "fields": [
+        {
+          "key": "kpis",
+          "type": "REPEATABLE_GROUP",
+          "label": "KPIs",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [
+            {
+              "key": "kpi_metric_name",
+              "type": "SHORT_TEXT",
+              "label": "Metric Name",
+              "help": null,
+              "required": true,
+              "options": [],
+              "unit": null,
+              "allowUnknown": false,
+              "fields": [],
+              "currencies": null,
+              "addLabel": null
+            },
+            {
+              "key": "kpi_baseline",
+              "type": "NUMBER",
+              "label": "Baseline Value",
+              "help": null,
+              "required": true,
+              "options": [],
+              "unit": null,
+              "allowUnknown": false,
+              "fields": [],
+              "currencies": null,
+              "addLabel": null
+            },
+            {
+              "key": "kpi_target",
+              "type": "NUMBER",
+              "label": "Target Value",
+              "help": null,
+              "required": true,
+              "options": [],
+              "unit": null,
+              "allowUnknown": false,
+              "fields": [],
+              "currencies": null,
+              "addLabel": null
+            },
+            {
+              "key": "kpi_unit",
+              "type": "SHORT_TEXT",
+              "label": "Unit",
+              "help": null,
+              "required": true,
+              "options": [],
+              "unit": null,
+              "allowUnknown": false,
+              "fields": [],
+              "currencies": null,
+              "addLabel": null
+            },
+            {
+              "key": "kpi_target_date",
+              "type": "DATE",
+              "label": "Target Date",
+              "help": null,
+              "required": true,
+              "options": [],
+              "unit": null,
+              "allowUnknown": false,
+              "fields": [],
+              "currencies": null,
+              "addLabel": null
+            },
+            {
+              "key": "kpi_method",
+              "type": "LONG_TEXT",
+              "label": "Measurement Method",
+              "help": "How, how often, and from which data source",
+              "required": true,
+              "options": [],
+              "unit": null,
+              "allowUnknown": false,
+              "fields": [],
+              "currencies": null,
+              "addLabel": null
+            },
+            {
+              "key": "kpi_owner",
+              "type": "USER_LOOKUP",
+              "label": "Metric Owner",
+              "help": "The person responsible for measurement",
+              "required": true,
+              "options": [],
+              "unit": null,
+              "allowUnknown": false,
+              "fields": [],
+              "currencies": null,
+              "addLabel": null
+            }
+          ],
+          "currencies": null,
+          "addLabel": "Add KPI"
+        }
+      ]
+    },
+    {
+      "key": "feasibility",
+      "title": "Feasibility",
+      "help": null,
+      "mandatory": true,
+      "fields": [
+        {
+          "key": "own_hosting",
+          "type": "YES_NO",
+          "label": "Will it use its own hosting, model API keys or accounts outside DLR\u2019s approved platforms?",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "central_engineering",
+          "type": "SELECT",
+          "label": "Will it need the central engineering team to build or run it?",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "NO",
+              "label": "No"
+            },
+            {
+              "value": "PARTLY",
+              "label": "Partly"
+            },
+            {
+              "value": "FULLY",
+              "label": "Fully"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "systems-involved",
+      "title": "Systems Involved",
+      "help": null,
+      "mandatory": false,
+      "fields": [
+        {
+          "key": "systems_involved",
+          "type": "LONG_TEXT",
+          "label": "Systems Involved",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "new_integration_needed",
+          "type": "YES_NO_NOT_SURE",
+          "label": "Will it connect to other systems, or create or change records in them?",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "data-dependencies",
+      "title": "Data Dependencies",
+      "help": null,
+      "mandatory": true,
+      "fields": [
+        {
+          "key": "data_dependencies",
+          "type": "LONG_TEXT",
+          "label": "Data Dependencies",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "existing-reuse-check",
+      "title": "Existing Reuse Check",
+      "help": null,
+      "mandatory": true,
+      "fields": [
+        {
+          "key": "reuse_none_identified",
+          "type": "YES_NO",
+          "label": "None identified",
+          "help": null,
+          "required": false,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "reuse_opportunities",
+          "type": "LONG_TEXT",
+          "label": "Existing Reuse Opportunities",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "risk-assessment",
+      "title": "Risk Assessment",
+      "help": null,
+      "mandatory": true,
+      "fields": [
+        {
+          "key": "data_sensitivity",
+          "type": "SELECT",
+          "label": "Data Sensitivity Classification",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "PUBLIC",
+              "label": "Public"
+            },
+            {
+              "value": "INTERNAL",
+              "label": "Internal"
+            },
+            {
+              "value": "CONFIDENTIAL",
+              "label": "Confidential"
+            },
+            {
+              "value": "RESTRICTED",
+              "label": "Restricted"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "external_data_transfer",
+          "type": "YES_NO",
+          "label": "Will this solution involve external, third-party, or cross-border data transfer?",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "transfer_countries",
+          "type": "LONG_TEXT",
+          "label": "Countries involved",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "transfer_third_parties",
+          "type": "LONG_TEXT",
+          "label": "Third parties involved",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "transfer_data_residency",
+          "type": "LONG_TEXT",
+          "label": "Data residency requirements",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "third_party",
+          "type": "YES_NO",
+          "label": "Third-Party Involvement",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "compliance_concerns",
+          "type": "MULTI_SELECT",
+          "label": "Compliance Concerns",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "GDPR",
+              "label": "GDPR"
+            },
+            {
+              "value": "PCI_DSS",
+              "label": "PCI-DSS"
+            },
+            {
+              "value": "HIPAA",
+              "label": "HIPAA"
+            },
+            {
+              "value": "SOX",
+              "label": "SOX"
+            },
+            {
+              "value": "OTHER",
+              "label": "Other"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "informs_sensitive_decisions",
+          "type": "YES_NO",
+          "label": "Will it inform decisions about people or other sensitive areas (for example hiring, performance, pay, legal, safety)?",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "funding-information",
+      "title": "Funding Information",
+      "help": null,
+      "mandatory": false,
+      "fields": [
+        {
+          "key": "funding_source",
+          "type": "SELECT",
+          "label": "Funding Source",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "CAPEX",
+              "label": "CapEx"
+            },
+            {
+              "value": "OPEX",
+              "label": "OpEx"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "funded_by",
+          "type": "SELECT",
+          "label": "Who funds it?",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "TEAM",
+              "label": "Team budget"
+            },
+            {
+              "value": "BU",
+              "label": "BU budget"
+            },
+            {
+              "value": "CENTRAL",
+              "label": "Central"
+            },
+            {
+              "value": "NOT_ALLOCATED",
+              "label": "Not yet allocated"
+            },
+            {
+              "value": "SPLIT",
+              "label": "Split across business units"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "cost_center",
+          "type": "SHORT_TEXT",
+          "label": "Cost center",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "estimated_cost",
+          "type": "MONEY_RANGE",
+          "label": "Estimated annual cost",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": true,
+          "fields": [],
+          "currencies": ["USD"],
+          "addLabel": null
+        },
+        {
+          "key": "cost_capped",
+          "type": "SELECT",
+          "label": "Is the cost capped (a fixed plan or seat count), or does it grow with use?",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "CAPPED",
+              "label": "Capped"
+            },
+            {
+              "value": "GROWS",
+              "label": "Grows with use"
+            },
+            {
+              "value": "NOT_SURE",
+              "label": "Not sure"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "delivery_timeline",
+          "type": "DATE_RANGE",
+          "label": "Requested Delivery Timeline",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "vendor-information",
+      "title": "Vendor Information",
+      "help": null,
+      "mandatory": true,
+      "fields": [
+        {
+          "key": "vendor_name",
+          "type": "SHORT_TEXT",
+          "label": "Vendor name",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "vendor_already_approved",
+          "type": "YES_NO_NOT_SURE",
+          "label": "Is this vendor already approved at DLR, and covered by an existing contract?",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "step-questionnaire",
+      "title": "STEP Questionnaire",
+      "help": null,
+      "mandatory": true,
+      "fields": []
+    }
+  ],
+  "stepSets": [
+    {
+      "key": "external-data-transfer",
+      "title": "External data transfer",
+      "afterSection": "step-questionnaire",
+      "reasonText": "Because this involves external, third-party or cross-border data transfer, the following questions are required.",
+      "fields": [
+        {
+          "key": "geographic_scope",
+          "type": "LONG_TEXT",
+          "label": "Geographic Scope",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "data_residency_required",
+          "type": "YES_NO",
+          "label": "Data Residency Requirements",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "data_residency_jurisdiction",
+          "type": "SHORT_TEXT",
+          "label": "Jurisdiction",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "compliance_frameworks",
+          "type": "MULTI_SELECT",
+          "label": "Compliance Frameworks Applicable",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "GDPR",
+              "label": "GDPR"
+            },
+            {
+              "value": "PCI_DSS",
+              "label": "PCI-DSS"
+            },
+            {
+              "value": "HIPAA",
+              "label": "HIPAA"
+            },
+            {
+              "value": "SOX",
+              "label": "SOX"
+            },
+            {
+              "value": "INTERNAL_POLICY",
+              "label": "Internal Policy"
+            },
+            {
+              "value": "OTHER",
+              "label": "Other"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "high-funding",
+      "title": "High funding request",
+      "afterSection": "step-questionnaire",
+      "reasonText": "Because the estimated annual cost is above the funding threshold, or the cost grows with use, the following questions are required.",
+      "fields": []
+    },
+    {
+      "key": "new-ai-solution",
+      "title": "New AI solution",
+      "afterSection": "step-questionnaire",
+      "reasonText": "Because this includes an AI solution, the following questions are required.",
+      "fields": [
+        {
+          "key": "ai_usage_description",
+          "type": "LONG_TEXT",
+          "label": "AI Usage Description",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "ai_type",
+          "type": "SELECT",
+          "label": "AI type",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "GENERATIVE",
+              "label": "Generative"
+            },
+            {
+              "value": "PREDICTIVE",
+              "label": "Predictive"
+            },
+            {
+              "value": "DECISION_AUTOMATION",
+              "label": "Decision automation (acts without a person approving each step)"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "new-integration",
+      "title": "New integration",
+      "afterSection": "step-questionnaire",
+      "reasonText": "Because this needs a new integration between systems, the following questions are required.",
+      "fields": []
+    },
+    {
+      "key": "new-vendor",
+      "title": "New vendor",
+      "afterSection": "step-questionnaire",
+      "reasonText": "Because you identified a new vendor, the following compliance questions are required.",
+      "fields": [
+        {
+          "key": "vendor_contract_status",
+          "type": "SHORT_TEXT",
+          "label": "Contract status",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "vendor_procurement_stage",
+          "type": "SHORT_TEXT",
+          "label": "Procurement stage",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    },
+    {
+      "key": "sensitive-data",
+      "title": "Sensitive data",
+      "afterSection": "step-questionnaire",
+      "reasonText": "Because this involves confidential or restricted data, the following questions are required.",
+      "fields": [
+        {
+          "key": "security_impact",
+          "type": "SELECT",
+          "label": "Security Impact Assessment",
+          "help": null,
+          "required": true,
+          "options": [
+            {
+              "value": "NONE",
+              "label": "None"
+            },
+            {
+              "value": "LOW",
+              "label": "Low"
+            },
+            {
+              "value": "MEDIUM",
+              "label": "Medium"
+            },
+            {
+              "value": "HIGH",
+              "label": "High"
+            }
+          ],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        },
+        {
+          "key": "security_impact_justification",
+          "type": "LONG_TEXT",
+          "label": "Justification",
+          "help": null,
+          "required": true,
+          "options": [],
+          "unit": null,
+          "allowUnknown": false,
+          "fields": [],
+          "currencies": null,
+          "addLabel": null
+        }
+      ]
+    }
+  ]
+}

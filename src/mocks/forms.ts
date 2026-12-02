@@ -61,11 +61,22 @@ export interface EvaluationShape {
   droppedFiles: unknown[];
 }
 
-const formJson = JSON.parse(
-  readFileSync(new URL('./data/ai-initiative-form.json', import.meta.url), 'utf8')
-) as unknown;
+const readForm = (file: string): FormShape =>
+  JSON.parse(readFileSync(new URL(`./data/${file}`, import.meta.url), 'utf8')) as FormShape;
 
-export const aiInitiativeForm = formJson as FormShape;
+export const aiInitiativeForm = readForm('ai-initiative-form.json');
+export const dataAccessForm = readForm('data-access-form.json');
+export const systemIntegrationForm = readForm('system-integration-form.json');
+export const technologyProcurementForm = readForm('technology-procurement-form.json');
+
+export const requestTypeForms = {
+  'ai-initiative': aiInitiativeForm,
+  'data-access': dataAccessForm,
+  'system-integration': systemIntegrationForm,
+  'technology-procurement': technologyProcurementForm,
+} as const;
+
+export type RequestTypeKey = keyof typeof requestTypeForms;
 
 /** The fields a normal AI Initiative shows before any conditional answer. */
 const BASE_FIELDS: Record<string, string[]> = {
@@ -108,9 +119,13 @@ const section = (
   fields,
 });
 
-/** A STEP set view from the captured definition, with all its fields unless given. */
-export const stepSet = (key: string, fields?: string[]): EvaluationStepSetShape => {
-  const definition = aiInitiativeForm.stepSets.find((set) => set.key === key);
+/** A STEP set view from a captured definition, with all its fields unless given. */
+export const stepSetFrom = (
+  form: FormShape,
+  key: string,
+  fields?: string[]
+): EvaluationStepSetShape => {
+  const definition = form.stepSets.find((set) => set.key === key);
   if (!definition) throw new Error(`No STEP set "${key}" in the captured form.`);
   return {
     key,
@@ -119,6 +134,9 @@ export const stepSet = (key: string, fields?: string[]): EvaluationStepSetShape 
     fields: fields ?? definition.fields.map((field) => field.key),
   };
 };
+
+export const stepSet = (key: string, fields?: string[]): EvaluationStepSetShape =>
+  stepSetFrom(aiInitiativeForm, key, fields);
 
 /** The base visible parts: the mandatory sections and the always-on New AI solution set. */
 export const baseSections = (): EvaluationSectionShape[] =>

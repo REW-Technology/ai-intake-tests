@@ -100,6 +100,26 @@ test.describe('AI Initiative request form (UI, mocked)', () => {
     });
   });
 
+  test('[test] a required repeatable group shows a required mark (Bug #5)', async ({
+    app,
+    form,
+    mocks,
+    page,
+  }) => {
+    test.fail(true, 'Bug #5: KPI Definition shows the required KPI group without a required mark.');
+    await mockAiInitiativeForm(mocks);
+    await app.open('/drafts/new?type=ai-initiative');
+    await form.openItem('KPI Definition');
+
+    const group = page.getByRole('group', { name: /KPIs/ });
+    await expect(group).toBeVisible();
+    const labelId = await group.getAttribute('aria-labelledby');
+    if (!labelId) throw new Error('The KPI group has no label.');
+    const label = page.locator(`[id="${labelId}"]`);
+    await expect(label).toContainText(/(\*|required)/i);
+    await expect(group).toHaveAccessibleName(/(\*|required)/i);
+  });
+
   test('[test] server-driven fields from the evaluation are the only ones shown', async ({
     app,
     form,

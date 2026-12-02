@@ -2,6 +2,13 @@ import { expect, type Locator, type Page } from '@playwright/test';
 
 import { BasePage } from './base.page';
 
+/** A file picked in the browser, as Playwright sets it on the hidden input. */
+export interface UploadFile {
+  name: string;
+  mimeType: string;
+  buffer: Buffer;
+}
+
 /**
  * The request form (`/drafts/new?type=<key>` and `/drafts/:id`). Exposes the stepper, the field controls by their
  * accessible names, and the page actions Save draft / Delete draft / Go to review. Assertions stay in the tests.
@@ -102,7 +109,11 @@ export class RequestFormPage extends BasePage {
     const item = this.stepperItem(name);
     const jump = this.page.getByRole('button', { name: 'Go to section' });
 
-    if ((await item.count()) === 0 || !(await item.first().isVisible())) {
+    if (
+      (await jump.count()) > 0 ||
+      (await item.count()) === 0 ||
+      !(await item.first().isVisible())
+    ) {
       // Compact stepper: the items live in a jump menu. A save or an evaluation can re-render its items while
       // it is open, detaching the one we are about to click, so reopen and retry rather than click a stale node.
       for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -240,6 +251,34 @@ export class RequestFormPage extends BasePage {
     const option = this.page.getByRole('option').first();
     await expect(option).toBeVisible();
     await option.click();
+  }
+
+  // --- attachments ------------------------------------------------------------------------------------------
+
+  get attachmentUpload(): Locator {
+    return this.page.getByTestId('attachment-upload');
+  }
+
+  /** The hidden file picker behind "Attach a file". */
+  get attachmentInput(): Locator {
+    return this.page.getByTestId('attachment-upload-input');
+  }
+
+  /** The file chips already attached, each with its download link, size and Remove button. */
+  get attachedFiles(): Locator {
+    return this.attachmentUpload.getByRole('listitem');
+  }
+
+  attachmentDownload(fileName: string): Locator {
+    return this.page.getByRole('link', { name: `Download ${fileName}`, exact: true });
+  }
+
+  attachmentRemove(fileName: string): Locator {
+    return this.page.getByRole('button', { name: `Remove ${fileName}`, exact: true });
+  }
+
+  async attachFiles(files: UploadFile | UploadFile[]): Promise<void> {
+    await this.attachmentInput.setInputFiles(files);
   }
 
   // --- repeatable group (KPIs) ------------------------------------------------------------------------------

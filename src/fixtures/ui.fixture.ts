@@ -8,7 +8,11 @@ import {
 } from '@/mocks';
 import {
   AppShellPage,
+  DashboardsPage,
   HomePage,
+  MyRequestsPage,
+  NotificationsPage,
+  RequestDetailPage,
   RequestFormPage,
   ReviewSubmitPage,
   SubmittedPage,
@@ -32,6 +36,14 @@ export interface UiFixtures {
   review: ReviewSubmitPage;
   /** The Submitted page (`/requests/:id/submitted`). */
   submitted: SubmittedPage;
+  /** My requests (`/my-requests`): the list, its tabs and its filters. */
+  myRequests: MyRequestsPage;
+  /** The dashboards (`/dashboards/*`): tabs, filters, charts and their tables. */
+  dashboards: DashboardsPage;
+  /** A submitted request's detail (`/requests/:id`). */
+  requestDetail: RequestDetailPage;
+  /** Notifications (`/notifications`). */
+  notifications: NotificationsPage;
 }
 
 /**
@@ -111,6 +123,22 @@ export const test = base.extend<UiFixtures>({
 
   submitted: async ({ page }, use) => {
     await use(new SubmittedPage(page));
+  },
+
+  myRequests: async ({ page }, use) => {
+    await use(new MyRequestsPage(page));
+  },
+
+  dashboards: async ({ page }, use) => {
+    await use(new DashboardsPage(page));
+  },
+
+  requestDetail: async ({ page }, use) => {
+    await use(new RequestDetailPage(page));
+  },
+
+  notifications: async ({ page }, use) => {
+    await use(new NotificationsPage(page));
   },
 });
 
