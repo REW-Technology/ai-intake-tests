@@ -9,7 +9,43 @@ related:
   - /drafts/9e3520d8-08b3-4d8b-8271-854b5c61e1dd?section=title
   - /requests/3583934a-58a0-4e17-9308-2ccd0185e276
   - /search?q=DIB-1226
+  - /drafts/new?type=data-access
+  - /drafts/f41efc5a-087c-42f9-adef-7eaef9989f1b?section=title
 ---
+## FLOW: save a Data Access draft and return Home to verify it in Your requests
+
+* Click the Data Access card in the "What do you need?" section to open the request form
+
+```js
+I.click('Data Access', '.MuiCard-root:has-text("What do you need?")')
+```
+
+> The card sits inside a `.MuiCard-root` containing the "What do you need?" heading; clicking it opens the Data Access request form with an empty Request name field.
+
+* Fill the Request name field to enable saving
+
+```js
+I.fillField('Request name', 'Data Access Draft PilotSave UsualPleasantGreen602')
+```
+
+> Entering a name marks the Request name section complete and enables the Save draft button.
+
+* Click Save draft to persist the draft
+
+```js
+I.click({"role":"button","text":"Save draft"})
+```
+
+> The save fires `POST /api/drafts` returning 201 and the URL changes to `/drafts/<id>`, confirming the draft is stored server-side.
+
+* Navigate back to Home to see the saved draft in Your requests
+
+```js
+I.click({"role":"link","text":"Home"})
+```
+
+> The Home page's "Your requests" list should now include the draft with a Draft status chip and "No ID yet · Data Access" metadata, indicating it was saved but not submitted.
+
 ## FLOW: search from the header with a partial request ID to open a results list
 
 * Click the header search box to focus it
