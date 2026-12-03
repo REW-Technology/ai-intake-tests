@@ -24,3 +24,7 @@ envs/*.env
 # Logs
 *.log
 log/
+
+# Explorbot
+
+output/
