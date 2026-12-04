@@ -20,7 +20,7 @@ const URLS: Record<Environment, EnvironmentUrls> = {
     api: '',
   },
   uat: {
-    app: '',
+    app: 'https://ai-intake-portal-dev.easydeploy.digitalrealty.com/',
     api: '',
   },
   prod: {
