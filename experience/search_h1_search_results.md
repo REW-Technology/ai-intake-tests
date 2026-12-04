@@ -8,7 +8,35 @@ related:
   - /search?q=zzq-no-match-qa-7731
   - /search?q=zzq-%3C%3E%26%25*%3F!%27%22%40%23
   - /search?q=zzq-%E6%97%A5%E6%9C%AC%E8%AA%9E-%F0%9F%98%80-%C3%BCn%C3%AFcode
+  - /search?q=re
+  - /requests/7334071c-1ea5-4e33-9ded-a8a628535667
 ---
+## FLOW: find a real request id by prefix, then search the full id to open its detail view
+
+* Type a short prefix into the global search box to discover real request IDs.
+```js
+I.fillField({ "role": "searchbox", "text": "Search requests" }, 're')
+```
+> The results list surfaces actual requests with real IDs such as `TSA-1226-00005`.
+
+* Submit the search query to render results.
+```js
+I.pressKey("Enter")
+```
+
+* Select all and clear the search box, then type the full request ID found in the results.
+```js
+I.pressKey(['CommandOrControl', 'a']);
+I.pressKey('Backspace');
+I.type('TSA-1226-00005')
+```
+
+* Submit the full-ID search.
+```js
+I.pressKey("Enter")
+```
+> The app navigates to `/requests/<uuid>` and the detail page displays the matching Request ID (e.g. `TSA-1226-00005`) together with its request title.
+
 ## FLOW: search with a unicode or emoji query and confirm an empty results view without errors
 
 * Focus the global search box on the search page.
