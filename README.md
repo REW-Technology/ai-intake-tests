@@ -40,8 +40,9 @@ npm run test:uat
 
 ## Users
 
-Local uses the backend's fake users and the app's user switcher. Dev/UAT have no switcher (UAT cannot
-switch at all), so each persona is a saved SSO session captured once:
+Local uses the backend's fake users and the app's user switcher. UAT is `https://ai-intake-portal-dev.easydeploy.digitalrealty.com/`. Dev/UAT have no switcher, so to switch between users manually open a separate window with its own browser context (for example a private/incognito window) per user. The test users' password lives in `.env` (`TEST_USER_PASSWORD`).
+
+Each persona is a saved SSO session captured once:
 
 ```bash
 npm run auth:capture -- --env=uat --persona=reviewerTech

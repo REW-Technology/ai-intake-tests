@@ -16,6 +16,32 @@ related:
   - /search?q=DIB
   - /search?q=%25%26%3F
 ---
+## FLOW: switch the acting local user to Local Admin from the account menu
+
+* Open the account popover to switch the acting user
+
+```js
+I.click({"role":"button","text":"Your account"})
+```
+
+> The popover lists local role options as `menuitemradio` entries, including Local Requester, Local Reviewer, Local Admin, and Local Observer.
+
+* Select Local Admin
+
+```js
+I.click({"role":"menuitemradio","text":"Local Admin"})
+```
+
+> The page reloads into the Admin view; navigation links such as Review queue, AI Council, All requests, Dashboards, and Admin appear.
+
+* Close the popover to inspect the Home dashboard
+
+```js
+I.pressKey("Escape")
+```
+
+> The Home dashboard remains in the Local Admin view and displays the admin-specific "Needs attention" section and request type tiles.
+
 ## FLOW: search using a special-character query in the header search box
 
 * Click the header search box to focus it
