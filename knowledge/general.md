@@ -11,6 +11,13 @@ title: 'AI Intake Portal - environment, accounts and page map'
 
 # Switching accounts (do this to reach role-gated pages)
 
+**Exploration procedure — follow it during the run:**
+1. To reach a page only another role can see, open the account menu: click the icon button **"Your account"** at the top right (test id `user-menu`).
+2. The popover is a dialog named **"Your account"**. Scroll to the **"Local user"** heading; below it is a list of `menuitemradio` items.
+3. Click the menu item whose visible text is the role you need (e.g. **"Local Admin"**, **"Local Reviewer"**, **"Local Observer"**, **"Local Requester"**). The app reloads and signs you in as that user.
+4. Re-open "Your account" and confirm the name at the top of the dialog matches the chosen user before continuing.
+5. Explore the pages listed for that role below, then switch to the next role. Visit every page for every role at least once.
+
 The menu lists exactly these five users. Switch to the right user BEFORE opening a page that needs that role, otherwise you get **No access**:
 
 | Switcher name   | Roles                                                     | Use it to test |

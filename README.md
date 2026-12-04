@@ -16,6 +16,7 @@ Run the app locally (frontend `http://127.0.0.1:5173`, backend `http://127.0.0.1
 npm run test:api                 # backend only, no browser
 npm run test:ui                  # mocked backend, web + tablet + mobile
 npm run test:e2e                 # real app + backend
+npm run test:e2e:config          # upload → publish a release → Home (local only, run alone)
 npm run test:ui:mobile           # one form factor
 
 npm run seed                     # push demo requests into the running local app

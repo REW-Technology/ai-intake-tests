@@ -1,6 +1,7 @@
 import type { BrowserContext, Page } from '@playwright/test';
 
 import { ApiClient } from '@/api/api-client';
+import { ConfigReleasesApi } from '@/api/config-releases';
 import { RequestTypesApi } from '@/api/request-types';
 import { auth } from '@/auth';
 import { config, type Persona } from '@/config';
@@ -44,6 +45,8 @@ export interface E2EFixtures {
   portalUrl: URL;
   /** Reads the active request types from the API, for expected test data. */
   requestTypes: RequestTypesApi;
+  /** Admin configuration releases: download, upload, validate, publish and restore the live release. */
+  configReleases: ConfigReleasesApi;
   /**
    * A second (or third) signed-in browser for a multi-user scenario, e.g. a requester and a reviewer at the
    * same time. Local switches fake users per context; a deployed environment loads the persona's saved SSO
@@ -112,6 +115,10 @@ export const test = base.extend<E2EFixtures>({
 
   requestTypes: async ({ page }, use) => {
     await use(new RequestTypesApi(new ApiClient(page.request)));
+  },
+
+  configReleases: async ({ page }, use) => {
+    await use(new ConfigReleasesApi(new ApiClient(page.request)));
   },
 
   openAs: async ({ browser }, use) => {

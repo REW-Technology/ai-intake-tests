@@ -2,9 +2,17 @@ import type { APIRequestContext, APIResponse } from '@playwright/test';
 
 import { ApiError, isProblemDetail } from './problem';
 
+export interface MultipartFile {
+  name: string;
+  mimeType: string;
+  buffer: Buffer;
+}
+
 export interface RequestOptions {
   /** JSON body (or a string/Buffer for raw endpoints). */
   data?: unknown;
+  /** One or more file parts, as multipart/form-data. */
+  multipart?: Record<string, MultipartFile>;
   headers?: Record<string, string>;
 }
 
@@ -76,8 +84,8 @@ export class ApiClient {
     return this.request.fetch(path, {
       method,
       headers,
-      data: options.data,
       failOnStatusCode: false,
+      ...(options.multipart ? { multipart: options.multipart } : { data: options.data }),
     });
   }
 

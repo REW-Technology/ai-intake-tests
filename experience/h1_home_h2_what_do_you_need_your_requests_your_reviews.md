@@ -3,7 +3,26 @@ url: /
 title: Home - Intake Portal
 related:
   - /requests/3583934a-58a0-4e17-9308-2ccd0185e276
+  - /requests/24382422-b222-4136-84ff-9a1494af8516
 ---
+## FLOW: mark a notification as read and open its related request from the notifications popover
+
+* Open the notifications popover from the top app bar
+
+```js
+I.click({"role":"button","text":"Notifications, 99+ unread"}, ".MuiAppBar-root")
+```
+
+> The popover opens with a “Mark all as read” button and notification rows; the bell badge shows “99+ unread”.
+
+* Click the first unread notification row to mark it read and open its related request content
+
+```js
+I.click({"role":"button","text":"New request in the AI Council queue: \"[test] review-areas-e2e-mobile 285377-688\" New TSA-1226-00345 · Dec 2, 2026, 4:43 PM"}, ".MuiPopover-root")
+```
+
+> Clicking the TSA-1226-00345 row sends POST /read (204) and navigates to the request detail showing that request’s key/title.
+
 ## FLOW: switch perspectives to Local Requester and open an in-flight request from your requests
 
 * Open the account menu in the header to reveal the perspective-switch options

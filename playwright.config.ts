@@ -127,5 +127,25 @@ export default defineConfig({
       use: { ...sharedUse, ...mobile, ...baseUrl(appBaseUrl) },
       metadata: { level: 'e2e', formFactor: 'mobile', backend: 'real' },
     },
+
+    // (d) Release changes: uploads and publishes a configuration release, so its live-release writes must not
+    // overlap another project's reads. Dependencies order it after every other project in a full run; the
+    // `test:e2e:config` command runs it alone with --no-deps. Local only (data is disposable).
+    {
+      name: 'config-e2e',
+      testDir: './tests/config-e2e',
+      timeout: 180_000,
+      dependencies: [
+        'api',
+        'ui-web',
+        'ui-tablet',
+        'ui-mobile',
+        'e2e-web',
+        'e2e-tablet',
+        'e2e-mobile',
+      ],
+      use: { ...sharedUse, ...web, ...baseUrl(appBaseUrl) },
+      metadata: { level: 'e2e', formFactor: 'web', backend: 'real', mutatesLiveRelease: true },
+    },
   ],
 });

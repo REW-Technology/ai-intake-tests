@@ -26,8 +26,13 @@ Automation:
   history and four item tabs; a setting, an SLA policy and a review area saved through their dialogs; the scoring
   model's edit dialog; Validate and Dry run results; Publish with a required note and manual-assignment confirmation;
   Discard; and a Requester's **No access**.
+- `tests/config-e2e/config-upload-request-type.test.ts` — the real app and backend on disposable local data: the live
+  release is downloaded, a request type is added to it, the release is uploaded, validated and published, and Home
+  offers the new type and opens its form. It deactivates the type again so the active list stays as before. Publishing
+  replaces the live release, so this project runs after every other project in a full run and alone through
+  `npm run test:e2e:config`.
 
-The real publish and the workbook upload change the live release, so they stay manual; the automated API and UI tests
+The remaining publish and workbook-upload paths change the live release, so they stay manual; the API and UI tests
 assert the refusals and the dialogs without publishing.
 
 Preconditions (common to all cases):
@@ -159,3 +164,38 @@ Requirement: `US 2.1 AC5`; upload and republish rules in `../ai-intake/docs/app-
   *Expected*: It is refused with `RELEASE_IS_LIVE`; only an earlier release can be republished.
 - Publish the republish draft
   *Expected*: The earlier content becomes the next live release; the release history keeps every release.
+
+<!-- test
+type: manual
+priority: normal
+tags: test, admin, configuration, upload, request-type, publish
+-->
+
+# An uploaded release adds a request type to the portal
+
+An Administrator adds a request type through an uploaded release and publishes it; the new type appears on Home and
+opens its form. Because a published request type cannot be removed, the case deactivates it again at the end.
+
+Requirement: `US 2.1 AC5`, `US 5.2 (an administrator configures without a deployment)`.
+
+## Steps
+
+- On disposable local data with no draft, open **Admin → Configuration** and choose **Download live release**
+  *Expected*: `release-<n>.zip` is saved, holding the `release-<n>/` folder the workbook tool reads.
+- Add a request type to the downloaded release with the workbook tool or by editing `request-types.json`, then make the
+  upload zip from that folder against the live release
+  *Expected*: The upload zip holds `base.json` naming the live release and the `release-<n>/` folder with the new type.
+- Choose **Upload release as draft** and pick the zip
+  *Expected*: The draft is created as "Uploaded, made from release N" and its start is recorded.
+- Open the draft, choose **Validate**, then **Dry run**
+  *Expected*: Validation reports no blocking problem; the dry run runs against recent requests without publishing.
+- Choose **Publish**, enter a note, confirm any manual assignment the draft names, and publish
+  *Expected*: The draft becomes the next live release.
+- As a requester, open **Home**
+  *Expected*: The "What do you need?" region lists the new request type.
+- Open the new request type's card
+  *Expected*: The request form opens for that type with an empty **Request name** field.
+- Restore the environment: upload a release with the new request type set to **inactive** and publish it, or run
+  `ai-intake/scripts/demo-reset.sh` on disposable local data
+  *Expected*: The type no longer appears on Home. A published request type cannot be removed in the app (request-type
+  editors are still planned), only deactivated through a release.

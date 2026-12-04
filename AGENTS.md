@@ -83,8 +83,8 @@ disposable; no real/confidential data. Prod is not open for testing.
 
 ### Commands
 
-`npm run test:api`, `test:ui`, `test:e2e`, `test:ui:mobile`, `test:local`, `test:dev`, `test:uat`,
-`seed`, `typecheck`, `lint`, `format`, `auth:capture`.
+`npm run test:api`, `test:ui`, `test:e2e`, `test:e2e:config`, `test:ui:mobile`, `test:local`, `test:dev`,
+`test:uat`, `seed`, `typecheck`, `lint`, `format`, `auth:capture`.
 
 `npm run seed` (local only, non-destructive) creates demo requests through the API: a draft, requests
 ending Approved, Rejected and Under review, and the AI Council's scored requests so the Review areas dashboard
@@ -177,6 +177,10 @@ for 4 December and is not logged as missing):
 - UI: `tests/ui/admin-configuration.test.ts` (12 cases: Releases and Draft screens, four item tabs, setting/SLA/review
   area saves, scoring dialog, Validate/Dry run, Publish/Discard, Requester No access) x web/tablet/mobile, mocked
   backend. Below md the item tables render as a list; `AdminDraftPage.row()` matches a grid row or a list card.
+- E2E: `tests/config-e2e/config-upload-request-type.test.ts` (local only, project `config-e2e`): downloads the live
+  release, adds a request type, uploads, validates and publishes it, then sees the type on Home and opens its form. It
+  deactivates the type again, and runs after every other project (dependencies) or alone with `test:e2e:config`, so a
+  publish never overlaps another test.
 - Manual: `test-cases/visual-update.test.md`, `test-cases/admin-configuration.test.md`. Request types, sections, STEP
   questions, routing rules and stages are still to come (planned 4 December, scope being finalized).
 

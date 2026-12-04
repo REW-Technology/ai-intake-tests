@@ -1,12 +1,17 @@
 # Test architecture
 
-Three levels, one Playwright install, one set of personas and environments.
+Three levels plus one release-changing project, one Playwright install, one set of personas and environments.
 
-| Level | Folder      | Project names                         | Backend | Purpose                                               |
-| ----- | ----------- | ------------------------------------- | ------- | ----------------------------------------------------- |
-| API   | `tests/api` | `api`                                 | Real    | Logic, auth, roles, validation, CSRF. No browser.     |
-| UI    | `tests/ui`  | `ui-web`, `ui-tablet`, `ui-mobile`    | Mocked  | Screens, states, responsive layouts. Stable and fast. |
-| E2E   | `tests/e2e` | `e2e-web`, `e2e-tablet`, `e2e-mobile` | Real    | User journeys before release.                         |
+| Level  | Folder             | Project names                         | Backend | Purpose                                               |
+| ------ | ------------------ | ------------------------------------- | ------- | ----------------------------------------------------- |
+| API    | `tests/api`        | `api`                                 | Real    | Logic, auth, roles, validation, CSRF. No browser.     |
+| UI     | `tests/ui`         | `ui-web`, `ui-tablet`, `ui-mobile`    | Mocked  | Screens, states, responsive layouts. Stable and fast. |
+| E2E    | `tests/e2e`        | `e2e-web`, `e2e-tablet`, `e2e-mobile` | Real    | User journeys before release.                         |
+| Config | `tests/config-e2e` | `config-e2e`                          | Real    | Release upload → publish → requester UI, local only.  |
+
+`config-e2e` publishes a configuration release, which changes the live release for every other test. It therefore
+depends on every other project (so a full run schedules it last) and is run alone with `npm run test:e2e:config`
+(`--no-deps`). Its requests only publish on local disposable data; on Dev/UAT/Prod it skips.
 
 A test file imports **only its level's fixture**. That is what keeps the levels apart:
 
