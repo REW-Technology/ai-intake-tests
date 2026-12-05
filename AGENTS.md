@@ -15,7 +15,16 @@ When creating test items, always put `test` or `[test]` (if available) into titl
 Main source of requirements: `../ai-intake/docs/requirements`.
 Basically, testing should be based on these requirements AND actual code (app). Thus, we need to prove that everything built is working as expected.
 
+In requirements docs (`requirements/actual/...`), put every UI element in double quotes or markdown so it stands out
+from prose: buttons and actions, titles, tabs, fields, status labels, and user-facing messages. For example "Not recommend",
+"Under Review", "Rejected", "On Hold". This applies everywhere in the text — headings, bullets, paragraphs and tables.
+
 `ai-intake-portal-tests/qa-docs/.sources/20261015 - AI Gov Project Compendium 4` is AI slop and is not relevant.
+
+## Bug reports
+
+Report application bugs at https://github.com/DLR-easydeploy/ai-intake-portal/issues (label `bug`). Search for an
+existing issue first; include steps to reproduce and expected vs actual.
 
 ## Test project (Playwright)
 

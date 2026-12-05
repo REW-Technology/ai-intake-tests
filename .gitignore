@@ -8,6 +8,7 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+.playwright-cache/
 results.json
 
 # Auth sessions (per environment and persona) - never commit
