@@ -6,34 +6,20 @@ related:
   - /admin/access
   - /admin/access?tab=users
   - /admin/access?tab=escalation
+  - /admin/business-units
+  - /admin/business-units?tab=calendar
+  - /admin/audit-log
+  - /admin/email-outbox
 ---
-## FLOW: open the access admin area from the admin hub and check the users and escalation users tabs
+## FLOW: open the email outbox admin area from the Admin hub
 
-* Click the Access card on the Admin hub to navigate to the Access admin area
-
-```js
-I.click({"role":"link","text":"Access Role mappings, users and escalation users"})
-```
-
-> The Access card lands on /admin/access, which renders a tablist with Role mappings, Users and Escalation users. Each tab has a stable unique id, so navigate tabs by id rather than by visible label.
-
-* Click the Users tab to render the users list
+* Click the Email outbox card on the Admin hub
 
 ```js
-I.click('#access-tab-users')
+I.click({"role":"link","text":"Email outbox Emails sent, waiting, held or suppressed"})
 ```
 
-> The Users tab shows user rows (e.g. Local Admin, Local Reviewer) with their roles and email addresses; the URL gains ?tab=users.
-
-* Click the Escalation users tab to confirm its content loads
-
-```js
-I.click('#access-tab-escalation')
-```
-
-> The Escalation users tab renders a list of review-area rows (14 in this run) rather than named users.
-
----
+> Lands on /admin/email-outbox with the heading 'Email outbox' and an Email outbox grid listing queued emails with columns Created, Email, Request ID, To, Status (waiting), Attempts, Last error and Sent.
 
 ## FLOW: open the configuration admin area from the admin hub
 

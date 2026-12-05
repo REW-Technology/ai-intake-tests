@@ -18,7 +18,91 @@ related:
   - >-
     /search?q=caf%C3%A9%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%E4%B8%AD%E6%96%87%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20%D7%A2%D7%91%D7%A8%D7%99%D7%AA%20%F0%9F%9A%80%F0%9F%94%8D%20%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%E2%98%95
   - /search?q=DIB
+  - /review-queue?view=all
+  - /requests?attention=MANUAL_ASSIGNMENT
+  - /review-queue
+  - /search?q=Data%20Access
 ---
+## FLOW: search for a request type from the Home header search box
+
+* Click the header search box on the Home page to focus it before typing the query
+
+```js
+I.click({"role":"searchbox","text":"Search requests"}, ".MuiToolbar-root")
+```
+
+> The search box lives in the `.MuiToolbar-root` header bar; clicking it focuses the input so the next step types into it rather than requiring a separate locator.
+
+* Type the query "Data Access" into the focused header search box
+
+```js
+I.type("Data Access")
+```
+
+> Types into the currently focused element, so the prior click-to-focus is what makes this work.
+
+* Submit the search query to navigate to the results page
+
+```js
+I.pressKey("Enter")
+```
+
+> Lands on `/search?q=Data%20Access` with the heading `Results for "Data Access"` and a results grid showing matching requests or the empty state "No requests match". Note: the toolbar searchbox on the results page stays empty — the query is only echoed in the heading, so don't assert the searchbox value there.
+
+## FLOW: open the review queue in the all-in-my-areas view
+
+* Open the Review queue from the Home navigation
+
+```js
+I.click({"role":"link","text":"Review queue"})
+```
+
+> Lands on `/review-queue` with the "Waiting in my areas" tab selected by default; the Home "Your reviews" card offers no "All in my areas" shortcut link, so the view must be picked on the queue page itself.
+
+* Select the "All in my areas" tab in the queue tablist
+
+```js
+I.click({"role":"tab","text":"All in my areas"}, '[role="tablist"]')
+```
+
+> The tab becomes `aria-selected` and the URL switches to `/review-queue?view=all`; the grid below lists review request rows (Request IDs like TSA-...), or shows a clear empty state when the reviewer's areas have none.
+
+## FLOW: switch the acting user to Local Reviewer 2 and open the waiting review queue
+
+* Open the account menu to access the acting-user switcher
+
+```js
+I.click({"role":"button","text":"Your account"})
+```
+
+> The account menu lists the role switch options, including Local Reviewer 2, and marks the current acting user.
+
+* Select Local Reviewer 2 as the acting user
+
+```js
+I.click({"role":"menuitemradio","text":"Local Reviewer 2"})
+```
+
+> The acting user changes; reopening the account popover confirms Local Reviewer 2 and the reviewer’s areas (e.g. Legal).
+
+* Close the account popover
+
+```js
+I.pressKey("Escape")
+```
+
+> Returns to Home with the Your reviews section reflecting the newly selected reviewer.
+
+* Open the waiting review queue from the Your reviews shortcut
+
+```js
+I.click('a[href*="view=waiting"]')
+```
+
+> Opens `/review-queue?view=waiting` with the "Waiting in my areas" tab selected; the results region is scoped to the acting reviewer’s areas and may show an empty state when no requests are waiting.
+
+---
+
 ## FLOW: open the waiting-in-your-areas review queue from the Home shortcut
 
 * Click the "Waiting in your areas" shortcut link in the Your reviews card on Home

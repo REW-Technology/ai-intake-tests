@@ -5,6 +5,34 @@ related:
   - /requests/3583934a-58a0-4e17-9308-2ccd0185e276
   - /requests/24382422-b222-4136-84ff-9a1494af8516
 ---
+## FLOW: switch the acting local user to Local Requester and return to Home
+
+* Open the account popover to access the acting-user switcher
+
+```js
+I.click({"role":"button","text":"Your account"})
+```
+
+> The menu lists the local user options and marks the current acting user.
+
+* Select Local Requester as the acting user
+
+```js
+I.click({"role":"menuitemradio","text":"Local Requester"})
+```
+
+> The acting user changes; the Home dashboard category links for starting a request are shown (AI Initiative, Data Access, System Integration, Technology Procurement).
+
+* Close the account popover to return to Home
+
+```js
+I.pressKey("Escape")
+```
+
+> Returns to the Home dashboard with the request type links visible.
+
+---
+
 ## FLOW: mark a notification as read and open its related request from the notifications popover
 
 * Open the notifications popover from the top app bar
