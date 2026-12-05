@@ -20,7 +20,7 @@ import {
 } from '@/ui/pages';
 import type { UserMenuWidget } from '@/ui/pages';
 
-import { expect, test as base } from './base.fixture';
+import { expect, test as base } from './cache.fixture';
 
 export interface UiFixtures {
   /** Auto fixture: applies the test's persona to the local browser context. */
@@ -70,13 +70,16 @@ export const test = base.extend<UiFixtures>({
   ],
 
   mocks: [
-    async ({ page, persona }, use) => {
+    async ({ page, persona, cache }, use) => {
       if (!config.isLocal) {
         throw new Error(
           'UI (mocked) tests are local-only: they need the Vite dev server and a mocked API. ' +
             'For deployed environments use the e2e level (real backend).'
         );
       }
+      // Register the static-resource cache before any mock route: mocks are matched last, so `/api/**`
+      // still wins while stylesheets, scripts, images and fonts are served from the cache when enabled.
+      await cache.enable(page);
       // Functional UI tests do not depend on motion; disabling transitions keeps MUI's jump menu stable while
       // an evaluation re-renders its items.
       await page

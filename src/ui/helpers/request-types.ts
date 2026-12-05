@@ -58,6 +58,7 @@ export async function fillRequiredRequest(
   await form.check('Primary Value Driver', 'Cost Reduction');
   await form.fillNumber('Estimated annual savings', rng.int(1, 500_000));
   await form.fill('Savings description', rng.sentence());
+  await form.fill('Strategic Alignment', rng.sentence());
 
   await form.openItem('KPI Definition');
   await form.addKpi();

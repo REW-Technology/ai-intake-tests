@@ -243,12 +243,14 @@ export class RequestFormPage extends BasePage {
     await this.page.keyboard.type(`${month}${day}${year}`);
   }
 
-  /** A lookup (business unit or person): type a query and pick the first offered option. */
+  /** A lookup (business unit or person): type a query and pick the first option that matches it. */
   async pickFirstOption(label: string | RegExp, query: string): Promise<void> {
     const combo = this.page.getByRole('combobox', { name: label });
     await combo.click();
     await combo.fill(query);
-    const option = this.page.getByRole('option').first();
+    // The lookup is server-driven and debounced: the list still shows the unfiltered first page right after
+    // typing. Wait for an option that matches the query instead of clicking whatever happens to be first.
+    const option = this.page.getByRole('option').filter({ hasText: query }).first();
     await expect(option).toBeVisible();
     await option.click();
   }

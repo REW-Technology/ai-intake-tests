@@ -16,7 +16,7 @@ import {
   UserMenuWidget,
 } from '@/ui/pages';
 
-import { expect, test as base } from './base.fixture';
+import { expect, test as base } from './cache.fixture';
 
 export interface OpenedSession {
   context: BrowserContext;
@@ -80,8 +80,9 @@ export const test = base.extend<E2EFixtures>({
     await use(new UserMenuWidget(page));
   },
 
-  app: async ({ page }, use) => {
+  app: async ({ page, cache }, use) => {
     config.requireAppUrl();
+    await cache.enable(page);
     await use(new AppShellPage(page));
   },
 
@@ -121,7 +122,7 @@ export const test = base.extend<E2EFixtures>({
     await use(new ConfigReleasesApi(new ApiClient(page.request)));
   },
 
-  openAs: async ({ browser }, use) => {
+  openAs: async ({ browser, cache }, use) => {
     const contexts: BrowserContext[] = [];
     const projectUse = test.info().project.use;
 
@@ -141,6 +142,7 @@ export const test = base.extend<E2EFixtures>({
       });
       contexts.push(context);
       const page = await context.newPage();
+      await cache.enable(page);
       const userMenu = new UserMenuWidget(page);
       return {
         context,

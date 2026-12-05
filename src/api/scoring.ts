@@ -153,9 +153,14 @@ export interface AreaDashboard {
   matrixZones: MatrixZone[];
 }
 
-/** The areas with an active scoring model the user may see (Administrators: all). */
-export const scoringAreas = (api: ApiClient): Promise<ScoringArea[]> =>
-  api.get<ScoringArea[]>('/api/scoring/areas');
+/**
+ * The areas with an active scoring model the user may see (Administrators: all). Slice 10c, C5: the one place that
+ * decides this is `/api/me` (`scoringAreas`); there is no separate areas list endpoint.
+ */
+export const scoringAreas = async (api: ApiClient): Promise<{ key: string; name: string }[]> => {
+  const me = await api.get<{ scoringAreas?: { key: string; name: string }[] }>('/api/me');
+  return me.scoringAreas ?? [];
+};
 
 export const scoresView = (
   api: ApiClient,
