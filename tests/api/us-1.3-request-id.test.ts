@@ -5,6 +5,7 @@ import type { RandomSource } from '@/test-data';
 import { baseAnswers, createDraft, seed, submit } from './support/ai-initiative';
 import {
   auditLogFor,
+  eventually,
   notifications,
   requestInformation,
   SECURITY_AREA,
@@ -141,15 +142,14 @@ test.describe('US 1.3 AC4 — Request ID on notifications', () => {
     const reviewer = await as('reviewerTech');
     await requestInformation(reviewer, submitted.id, random.sentence());
 
-    const items = await notifications(api);
-    const notice = items.find(
-      (item: Notification) =>
-        item.request.id === submitted.id &&
-        (item.type === 'INFORMATION_REQUESTED' || item.type === 'STATUS_CHANGED')
+    const notice = await eventually(async () =>
+      (await notifications(api)).find(
+        (item: Notification) =>
+          item.request.id === submitted.id &&
+          (item.type === 'INFORMATION_REQUESTED' || item.type === 'STATUS_CHANGED')
+      )
     );
-
-    expect(notice, 'The requester was notified of the change').toBeDefined();
-    expect(notice?.request.requestNo).toBe(submitted.requestNo);
+    expect(notice.request.requestNo).toBe(submitted.requestNo);
   });
 });
 

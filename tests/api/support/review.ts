@@ -394,6 +394,25 @@ export const allPages = async <T>(api: ApiClient, path: string, size = 100): Pro
   }
 };
 
+/**
+ * Repeats `find` until it returns a value. In-portal notifications and queued emails are produced off the write, so
+ * a single read right after the triggering call races them (flaky under a loaded parallel run). The requirement is
+ * "within five minutes"; this waits a bounded moment instead of reading once.
+ */
+export const eventually = async <T>(
+  find: () => Promise<T | undefined>,
+  timeoutMs = 15_000,
+  intervalMs = 250
+): Promise<T> => {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    const value = await find();
+    if (value !== undefined) return value;
+    if (Date.now() >= deadline) throw new Error('Timed out waiting for the expected result.');
+    await new Promise((resolve) => setTimeout(resolve, intervalMs));
+  }
+};
+
 export const notifications = (api: ApiClient): Promise<Notification[]> =>
   allPages<Notification>(api, '/api/notifications');
 

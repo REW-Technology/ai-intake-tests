@@ -7,6 +7,7 @@ import {
   auditLogFor,
   delegateStep,
   escalateStep,
+  eventually,
   historyOf,
   me,
   notifications,
@@ -80,10 +81,12 @@ test.describe('US 3.3 manual assignment (API)', () => {
       legalStep = assigned.step;
       expect(legalStep.assignee?.id).toBe(techMe.id);
       expect(legalStep.status).toBe('UNDER_REVIEW');
-      const notice = (await notifications(tech)).find(
-        (item) => item.request.id === submitted.id && item.type === 'STEP_ASSIGNED'
+      const notice = await eventually(async () =>
+        (await notifications(tech)).find(
+          (item) => item.request.id === submitted.id && item.type === 'STEP_ASSIGNED'
+        )
       );
-      expect(notice, 'The new assignee is notified').toBeDefined();
+      expect(notice).toBeDefined();
     });
 
     await test.step('Act: delegate the review to Local Reviewer 2', async () => {
@@ -92,14 +95,18 @@ test.describe('US 3.3 manual assignment (API)', () => {
       expect(legalStep.assignee?.id).toBe(legalMe.id);
       expect(legalStep.delegatedFrom?.id).toBe(techMe.id);
 
-      const to = (await notifications(legal)).find(
-        (item) => item.request.id === submitted.id && item.type === 'REVIEW_DELEGATED_TO'
+      const to = await eventually(async () =>
+        (await notifications(legal)).find(
+          (item) => item.request.id === submitted.id && item.type === 'REVIEW_DELEGATED_TO'
+        )
       );
-      expect(to, 'The new reviewer is told').toBeDefined();
-      const from = (await notifications(tech)).find(
-        (item) => item.request.id === submitted.id && item.type === 'REVIEW_DELEGATED_FROM'
+      expect(to).toBeDefined();
+      const from = await eventually(async () =>
+        (await notifications(tech)).find(
+          (item) => item.request.id === submitted.id && item.type === 'REVIEW_DELEGATED_FROM'
+        )
       );
-      expect(from, 'The original reviewer is told').toBeDefined();
+      expect(from).toBeDefined();
     });
 
     await test.step('Assert: the second Legal reviewer sees the delegated step and can act on it', async () => {
@@ -122,10 +129,12 @@ test.describe('US 3.3 manual assignment (API)', () => {
       expect(legalStep.escalatedAt).toBeTruthy();
       const header = await requestOf(admin, submitted.id);
       expect(header.priority).toBe('HIGH');
-      const notice = (await notifications(tech)).find(
-        (item) => item.request.id === submitted.id && item.type === 'REQUEST_ESCALATED'
+      const notice = await eventually(async () =>
+        (await notifications(tech)).find(
+          (item) => item.request.id === submitted.id && item.type === 'REQUEST_ESCALATED'
+        )
       );
-      expect(notice, 'The Legal escalation contact is told').toBeDefined();
+      expect(notice).toBeDefined();
     });
 
     await test.step('Assert: History carries each action, its actor and its reason', async () => {

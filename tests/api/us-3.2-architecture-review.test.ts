@@ -7,6 +7,7 @@ import {
   actOnStepRaw,
   assignToMe,
   confidentialAnswers,
+  eventually,
   historyOf,
   me,
   notifications,
@@ -174,11 +175,13 @@ test.describe('US 3.2 architecture review (API)', () => {
     });
 
     await test.step('Assert: the requester is notified in-portal', async () => {
-      const notice = (await notifications(api)).find(
-        (item) => item.request.id === submitted.id && item.type === 'INFORMATION_REQUESTED'
+      const notice = await eventually(async () =>
+        (await notifications(api)).find(
+          (item) => item.request.id === submitted.id && item.type === 'INFORMATION_REQUESTED'
+        )
       );
-      expect(notice, 'InFORMATION_REQUESTED notification').toBeDefined();
-      expect(notice?.request.requestNo).toBe(submitted.requestNo);
+      expect(notice).toBeDefined();
+      expect(notice.request.requestNo).toBe(submitted.requestNo);
     });
 
     const informationId = openStep.informationRequests![0]!.id;
@@ -201,10 +204,12 @@ test.describe('US 3.2 architecture review (API)', () => {
     });
 
     await test.step('Assert: the reviewer is notified that the requester replied', async () => {
-      const notice = (await notifications(reviewer)).find(
-        (item) => item.request.id === submitted.id && item.type === 'INFORMATION_PROVIDED'
+      const notice = await eventually(async () =>
+        (await notifications(reviewer)).find(
+          (item) => item.request.id === submitted.id && item.type === 'INFORMATION_PROVIDED'
+        )
       );
-      expect(notice, 'INFORMATION_PROVIDED notification').toBeDefined();
+      expect(notice).toBeDefined();
     });
 
     await test.step('Assert: all four action buttons are offered on the resumed step', async () => {

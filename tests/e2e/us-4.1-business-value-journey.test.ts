@@ -97,8 +97,8 @@ test.describe('Business value journey', () => {
         ).toBeVisible();
         await expect(reviewer.page.getByText('Entry 1', { exact: true })).toBeVisible();
         await expect(reviewer.page.getByText('Entry 2', { exact: true })).toBeVisible();
-        await expect(reviewer.page.getByText(secondMetric)).toBeVisible();
-        await expect(reviewer.page.getByText(secondMethod)).toBeVisible();
+        await expect(reviewer.page.getByText(secondMetric, { exact: true })).toBeVisible();
+        await expect(reviewer.page.getByText(secondMethod, { exact: true })).toBeVisible();
         await expect(reviewer.page.getByText(secondUnit, { exact: true }).first()).toBeVisible();
         await expect(reviewer.page.getByText('Metric Owner').first()).toBeVisible();
       });

@@ -9,6 +9,7 @@ import {
 } from './support/request-types';
 import {
   emailOutbox,
+  eventually,
   me,
   notifications,
   requestInformation,
@@ -212,24 +213,26 @@ test.describe('US 1.4 AC5 — Status changes notify in-portal and by email', () 
     const withinFiveMinutes = (at: string): boolean => Date.now() - Date.parse(at) < 5 * 60_000;
 
     await test.step('Assert: the in-portal notification is there, with the ID', async () => {
-      const notice = (await notifications(api)).find(
-        (item) =>
-          item.request.id === submitted.id &&
-          (item.type === 'INFORMATION_REQUESTED' || item.type === 'STATUS_CHANGED')
+      const notice = await eventually(async () =>
+        (await notifications(api)).find(
+          (item) =>
+            item.request.id === submitted.id &&
+            (item.type === 'INFORMATION_REQUESTED' || item.type === 'STATUS_CHANGED')
+        )
       );
-      expect(notice).toBeDefined();
-      expect(notice?.request.requestNo).toBe(submitted.requestNo);
-      expect(withinFiveMinutes(notice!.createdAt)).toBe(true);
+      expect(notice.request.requestNo).toBe(submitted.requestNo);
+      expect(withinFiveMinutes(notice.createdAt)).toBe(true);
     });
 
     await test.step('Assert: an email to the requester is queued for the request', async () => {
       const admin = await as('admin');
-      const email = (await emailOutbox(admin)).find(
-        (entry) => entry.requestNo === submitted.requestNo && entry.toUserId === requester.id
+      const email = await eventually(async () =>
+        (await emailOutbox(admin)).find(
+          (entry) => entry.requestNo === submitted.requestNo && entry.toUserId === requester.id
+        )
       );
-      expect(email, 'An email is queued for the requester').toBeDefined();
-      expect(email?.status).toBe('PENDING');
-      expect(withinFiveMinutes(email!.createdAt)).toBe(true);
+      expect(email.status).toBe('PENDING');
+      expect(withinFiveMinutes(email.createdAt)).toBe(true);
     });
   });
 });
