@@ -29,5 +29,5 @@ behaviour against the mock backend. The captured release-8 form and evaluation b
   the compact jump menu, so the same tests run on web, tablet and mobile.
 - The UI fixture disables CSS transitions: the compact jump menu re-renders while it is open, and an
   animated item can detach between Playwright's stability checks.
-- Bug #3 (Unknown cost marks Funding Information Incomplete) is a `test.fail` regression here. Remove the
-  marker when the UI fix lands; it then becomes a normal guard.
+- Bug #3 (Unknown cost marks Funding Information Incomplete) and Bug #5 (required KPI group missing its mark)
+  are fixed (issues #3 and #5 closed), so their cases are now normal regression guards, not `test.fail`.

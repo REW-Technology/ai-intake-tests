@@ -188,7 +188,7 @@ test.describe('US 6.2 approval aging dashboard', () => {
     }) => {
       test.fail(
         true,
-        'Known defect: months without open requests break the Pending aging line, so single months read as scatter dots.'
+        'GitHub #12: months without open requests break the Pending aging line, so single months read as scatter dots.'
       );
       const pending = [
         { month: '2026-01', workingDays: 5, requests: 2 },

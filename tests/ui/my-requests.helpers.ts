@@ -204,6 +204,8 @@ export interface RequestDetail {
   availableActions: string[];
   reviewActionsBlocked: boolean;
   canViewScopeReport: boolean;
+  /** Scored areas the request names (slice 10c): empty keeps the Scores tab away. */
+  scoringAreas?: { key: string; name: string }[];
 }
 
 export const mockRequestDetail = async (
@@ -213,7 +215,7 @@ export const mockRequestDetail = async (
 ): Promise<void> => {
   const history = options.history ?? [];
   await mocks.json('GET', '/api/notifications/unread-count', { count: 0 });
-  await mocks.json('GET', `/api/requests/${request.id}`, request);
+  await mocks.json('GET', `/api/requests/${request.id}`, { scoringAreas: [], ...request });
   await mocks.json('GET', `/api/requests/${request.id}/history`, {
     items: history,
     page: 0,

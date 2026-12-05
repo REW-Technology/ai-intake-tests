@@ -193,7 +193,8 @@ test.describe('Review areas dashboard', () => {
       });
 
       await test.step('Assert: an unscored request and a waiting one say so', async () => {
-        await expect(backlog.getByText('Not scored')).toBeVisible();
+        // Both the unscored and the not-yet-started waiting request read "Not scored" in the Class cell.
+        await expect(backlog.getByText('Not scored').first()).toBeVisible();
         await expect(backlog.getByText('Waiting for earlier reviews')).toBeVisible();
       });
 
@@ -203,9 +204,9 @@ test.describe('Review areas dashboard', () => {
           await expect(backlog.getByText('Cleared', { exact: true }).first()).toBeVisible();
         });
 
-        await test.step('Assert: the Request ID opens the request', async () => {
+        await test.step('Assert: the request name opens the request (the ID is a mouse-only link)', async () => {
           await expect(
-            backlog.getByRole('link', { name: quick.requestNo, exact: true })
+            backlog.getByRole('link', { name: `${quick.title}, ${quick.requestNo}` })
           ).toHaveAttribute('href', `/requests/${quick.requestId}`);
         });
 
@@ -324,9 +325,8 @@ test.describe('Review areas dashboard', () => {
   test.describe('as a Reviewer of a scoring area', () => {
     test.use({ persona: 'reviewerTech' });
 
-    test('[test] the area reviewer gets Review areas as the only tab, with Dashboards in the menu', async ({
+    test('[test] the area reviewer gets the area page, not the dashboard tabs, and the area in the menu', async ({
       app,
-      dashboards,
       mocks,
       page,
     }) => {
@@ -334,14 +334,16 @@ test.describe('Review areas dashboard', () => {
       await mockReviewAreas(mocks, { areas: [councilArea()] });
       await app.open('/dashboards/review-areas');
 
-      await expect(dashboards.tab(/Review areas/)).toHaveAttribute('aria-selected', 'true');
-      for (const name of [/Intake volume/, /Approval aging/, /Request inventory/]) {
-        await expect(dashboards.tab(name)).toHaveCount(0);
-      }
+      // Slice 10c, C32: a Reviewer who is neither Administrator nor Observer has the area's own page instead.
+      await expect(page).toHaveURL(/\/review-areas\/ai-council$/);
+      await expect(page.getByRole('heading', { name: 'AI Council', level: 1 })).toBeVisible();
+      await expect(page.getByRole('tab')).toHaveCount(0);
       await expect(page.getByRole('region', { name: 'Decisions for this session' })).toBeVisible();
 
+      // The menu names the scoring-area item after the area, and there is no figure "Dashboards" item.
       await app.openMenu();
-      await expect(app.mainMenu.getByRole('link', { name: 'Dashboards' })).toBeVisible();
+      await expect(app.mainMenu.getByRole('link', { name: 'AI Council' })).toBeVisible();
+      await expect(app.mainMenu.getByRole('link', { name: 'Dashboards' })).toHaveCount(0);
     });
 
     test('[test] a model with one output has no matrix, only the mix and the backlog', async ({

@@ -149,7 +149,7 @@ test.describe('US 4.1 business value (UI, mocked)', () => {
   }) => {
     test.fail(
       true,
-      'Known defect: deselecting a value driver keeps its hidden answer, so the old value reappears when the driver is reselected.'
+      'GitHub #11: deselecting a value driver keeps its hidden answer, so the old value reappears when the driver is reselected.'
     );
     await mockAiInitiativeForm(mocks, {
       evaluate: (answers) =>

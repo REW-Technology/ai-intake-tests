@@ -122,7 +122,7 @@ test.describe('US 6.3 request inventory dashboard (API)', () => {
   }) => {
     test.fail(
       true,
-      'Bug #6: request inventory answers 500 when a filter matches no requests and no date range is given.'
+      'GitHub #10: request inventory answers 500 when a filter matches no requests and no date range is given.'
     );
     const requester = await as('requester1');
     const unit = await freshBusinessUnit(api, random);

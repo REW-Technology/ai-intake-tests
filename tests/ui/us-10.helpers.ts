@@ -1,4 +1,4 @@
-import type { MockBackend } from '@/mocks';
+import { localUserIdFromRequest, mockIdentityForLocalUser, type MockBackend } from '@/mocks';
 
 import { DATA_AS_OF, type Problem } from './us-6.helpers';
 
@@ -21,6 +21,8 @@ export interface ScoringArea {
   sessions: boolean;
   scaleMin: number;
   scaleMax: number;
+  /** The delivery paths a reviewer picks from; empty leaves the backlog's Delivery path column out (choice 7). */
+  deliveryPaths: string[];
 }
 
 export interface AreaRow {
@@ -31,17 +33,20 @@ export interface AreaRow {
   businessUnitCode: string;
   businessUnitName: string;
   disposition: 'IN_REVIEW' | 'APPROVED' | 'REJECTED' | 'WITHDRAWN';
-  stepStatus:
+  stepDisposition:
+    | 'READY'
+    | 'IN_REVIEW'
+    | 'ON_HOLD'
     | 'WAITING'
-    | 'RECEIVED'
-    | 'UNDER_REVIEW'
-    | 'ADDITIONAL_INFO_NEEDED'
     | 'RECOMMENDED'
     | 'NOT_RECOMMENDED'
     | 'NOT_APPLICABLE'
-    | 'ON_HOLD'
     | 'OVERRIDDEN'
     | 'CANCELLED';
+  /** The AI draft's state (C39): READY/RUNNING shows an AI mark; NONE/FAILED shows "Not scored". */
+  draftState: 'NONE' | 'RUNNING' | 'READY' | 'FAILED';
+  /** The other areas still to confirm their scores on it (slice 9a, 5j); empty when none. */
+  scoringBy: { key: string; name: string }[];
   outputs: Record<string, number>;
   raisedBy: string[];
   rank: number;
@@ -102,6 +107,7 @@ export const councilArea = (overrides: Partial<ScoringArea> = {}): ScoringArea =
   sessions: true,
   scaleMin: 0,
   scaleMax: 4,
+  deliveryPaths: [],
   ...overrides,
 });
 
@@ -113,7 +119,9 @@ export const areaRow = (overrides: Partial<AreaRow> = {}): AreaRow => ({
   businessUnitCode: 'TSA',
   businessUnitName: 'Test Unit Alpha',
   disposition: 'IN_REVIEW',
-  stepStatus: 'UNDER_REVIEW',
+  stepDisposition: 'IN_REVIEW',
+  draftState: 'NONE',
+  scoringBy: [],
   outputs: {},
   raisedBy: [],
   rank: 1,
@@ -132,6 +140,7 @@ export const quickWinRow = (overrides: Partial<AreaRow> = {}): AreaRow =>
     classKey: 'quick_win',
     classLabel: 'Quick win',
     ready: true,
+    stepDisposition: 'READY',
     decisionAsked: 'Fund a pilot',
     raisedBy: ['Legal'],
     deliveryPath: 'Buy',
@@ -149,7 +158,7 @@ export const heldRow = (overrides: Partial<AreaRow> = {}): AreaRow =>
     classKey: 'moonshot',
     classLabel: 'Moonshot',
     onHold: true,
-    stepStatus: 'ON_HOLD',
+    stepDisposition: 'ON_HOLD',
     rank: 2,
     ...overrides,
   });
@@ -169,7 +178,7 @@ export const waitingRow = (overrides: Partial<AreaRow> = {}): AreaRow =>
     requestNo: 'TSA-1126-00005',
     title: 'Ticket triage',
     waiting: true,
-    stepStatus: 'WAITING',
+    stepDisposition: 'WAITING',
     rank: 4,
     ...overrides,
   });
@@ -279,6 +288,15 @@ export const mockReviewAreas = async (
   const calls: ReviewAreaCalls = { dashboard: [], sessions: [] };
   const areas = options.areas ?? [councilArea()];
   const fallback = options.dashboards?.[areas[0]?.key ?? ''] ?? areaDashboard();
+
+  // Slice 10c, C5: the visible scoring areas come from `/api/me`, not a separate list endpoint. Keep the signed-in
+  // identity (roles, name, scope) and replace only the scoring feature flag and the areas the test offers.
+  const scoringAreas = areas.map(({ key, name }) => ({ key, name }));
+  await mocks.on('GET', '/api/me', ({ request }) => {
+    const base = mockIdentityForLocalUser(localUserIdFromRequest(request) ?? '');
+    if (!base) throw new Error('No mocked identity for the current local user.');
+    return { body: { ...base, features: { scoring: true }, scoringAreas } };
+  });
 
   await mocks.json('GET', '/api/scoring/areas', areas);
   await mocks.on('GET', '/api/scoring/areas/:area/dashboard', ({ url, params }) => {

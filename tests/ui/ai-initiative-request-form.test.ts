@@ -80,10 +80,6 @@ test.describe('AI Initiative request form (UI, mocked)', () => {
     form,
     mocks,
   }) => {
-    test.fail(
-      true,
-      'Bug #3: Funding Information shows Incomplete for an Unknown cost even though the question is answered.'
-    );
     await mockAiInitiativeForm(mocks, {
       evaluate: () =>
         evaluation({
@@ -106,7 +102,6 @@ test.describe('AI Initiative request form (UI, mocked)', () => {
     mocks,
     page,
   }) => {
-    test.fail(true, 'Bug #5: KPI Definition shows the required KPI group without a required mark.');
     await mockAiInitiativeForm(mocks);
     await app.open('/drafts/new?type=ai-initiative');
     await form.openItem('KPI Definition');
