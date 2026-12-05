@@ -1,0 +1,33 @@
+title: In-portal notifications
+code:
+  - frontend/src/app/shell/TopBar.tsx
+  - frontend/src/features/notifications/components/NotificationsBell.tsx
+  - frontend/src/features/notifications/components/NotificationsPanel.tsx
+  - frontend/src/features/notifications/components/NotificationList.tsx
+  - frontend/src/features/notifications/api/queries.ts
+  - frontend/src/features/notifications/api/mutations.ts
+  - frontend/src/features/notifications/notificationText.ts
+  - frontend/src/pages/NotificationsPage/NotificationsPage.tsx
+  - frontend/src/components/NotificationItem/NotificationItem.tsx
+  - frontend/src/i18n/en/notifications.json
+  - backend/src/main/java/com/dlr/intake/notification/internal/NotificationsController.java
+  - backend/src/main/java/com/dlr/intake/notification/internal/NotificationInbox.java
+  - backend/src/main/java/com/dlr/intake/notification/internal/NotificationRepository.java
+  - backend/src/main/java/com/dlr/intake/notification/internal/NotificationListeners.java
+  - backend/src/main/java/com/dlr/intake/notification/internal/NotificationWriter.java
+  - backend/src/main/java/com/dlr/intake/notification/internal/NotificationRecipients.java
+  - backend/src/main/java/com/dlr/intake/notification/internal/NotificationType.java
+  - backend/src/main/resources/db/migration/V10__notification.sql
+  - backend/src/main/resources/db/migration/V20__notification_sla_types.sql
+  - backend/src/main/resources/db/migration/V23__manual_review_steps.sql
+tests:
+  - frontend/src/features/notifications/components/__tests__/NotificationsPanel.test.tsx
+  - frontend/src/pages/NotificationsPage/__tests__/NotificationsPage.test.tsx
+  - frontend/src/components/NotificationItem/__tests__/NotificationItem.test.tsx
+  - frontend/src/features/notifications/__tests__/queries.test.ts
+  - frontend/src/features/notifications/__tests__/notificationText.test.ts
+  - backend/src/test/java/com/dlr/intake/notification/NotificationsIT.java
+  - backend/src/test/java/com/dlr/intake/notification/internal/NotificationRecipientsTest.java
+  - backend/src/test/java/com/dlr/intake/notification/internal/NotificationWriterIT.java
+  - backend/src/test/java/com/dlr/intake/notification/NotificationListenersIT.java
+  - backend/src/test/java/com/dlr/intake/notification/NotificationSchemaIT.java

@@ -1,0 +1,19 @@
+title: Edit answers
+code:
+  - frontend/src/pages/SubmittedFormPage/SubmittedFormPage.tsx
+  - frontend/src/features/request-form/hooks/useSubmittedForm.ts
+  - frontend/src/features/request-form/form/FormItemView.tsx
+  - frontend/src/features/requests/api/queries.ts
+  - frontend/src/features/requests/api/mutations.ts
+  - frontend/src/features/requests/requestDisplay.ts
+  - backend/src/main/java/com/dlr/intake/intake/internal/SubmittedAnswersController.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/SubmittedAnswers.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/AnswerReplacement.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/LockedFields.java
+tests:
+  - frontend/src/pages/SubmittedFormPage/__tests__/SubmittedFormPage.test.tsx
+  - frontend/src/features/request-form/hooks/__tests__/useSubmittedForm.test.tsx
+  - backend/src/test/java/com/dlr/intake/workflow/EditAnswersIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/SubmittedEvaluateIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/FileAnswerLockedAfterSubmitIT.java
+  - backend/src/test/java/com/dlr/intake/intake/internal/LockedFieldsTest.java

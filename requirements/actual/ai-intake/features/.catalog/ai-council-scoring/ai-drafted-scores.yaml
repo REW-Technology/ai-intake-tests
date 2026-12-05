@@ -1,0 +1,30 @@
+title: AI-drafted scores
+code:
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoresController.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoreDrafts.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoreDraftRepository.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/RubricScorer.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/RubricAnswer.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/DraftValue.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ModelGateway.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/DraftPromptController.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/DraftPrompts.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/PromptView.java
+  - backend/src/main/resources/prompts/score-v5.txt
+  - frontend/src/pages/RequestDetailPage/scores/DraftState.tsx
+  - frontend/src/pages/RequestDetailPage/scores/DraftedValue.tsx
+  - frontend/src/pages/RequestDetailPage/scores/CriterionCard.tsx
+  - frontend/src/pages/RequestDetailPage/scores/ViewPromptDialog.tsx
+  - frontend/src/features/scoring/components/PromptView.tsx
+  - frontend/src/features/scoring/api/queries.ts
+  - frontend/src/features/scoring/api/mutations.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/scoring/internal/ScoreDraftingIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/ScoreDraftsFeatureTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/RubricScorerTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/RubricAnswerTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/DraftRunsTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/SuspectedInstructionTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/DraftPromptIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/ScoringDraftsSchemaIT.java
+  - frontend/src/pages/RequestDetailPage/__tests__/ScoresView.test.tsx

@@ -1,0 +1,16 @@
+title: Session, expiry and reload
+code:
+  - frontend/src/api/sessionExpiry.ts
+  - frontend/src/api/client.ts
+  - frontend/src/features/auth/hooks/useSessionExpired.ts
+  - frontend/src/pages/SessionExpiredPage/SessionExpiredPage.tsx
+  - frontend/src/app/AppLayout.tsx
+  - backend/src/main/java/com/dlr/intake/identity/internal/PlatformSessions.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/SignedInUserService.java
+tests:
+  - frontend/src/api/__tests__/sessionExpiry.test.ts
+  - frontend/src/app/__tests__/SessionExpired.test.tsx
+  - frontend/src/app/__tests__/SessionReload.test.tsx
+  - frontend/src/app/__tests__/SessionReloadOnPageRead.test.tsx
+  - backend/src/test/java/com/dlr/intake/identity/SessionCacheIT.java
+  - backend/src/test/java/com/dlr/intake/identity/internal/PlatformSessionsTest.java

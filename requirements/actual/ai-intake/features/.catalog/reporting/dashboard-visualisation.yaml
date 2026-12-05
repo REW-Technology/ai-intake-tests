@@ -1,0 +1,25 @@
+title: Dashboard visualisation standards
+code:
+  - frontend/src/features/dashboards/chartColors.ts
+  - frontend/src/features/dashboards/slices.ts
+  - frontend/src/features/dashboards/monthLabel.ts
+  - frontend/src/features/dashboards/useMonthAxis.ts
+  - frontend/src/features/dashboards/workingDaysText.ts
+  - frontend/src/features/dashboards/components/ChartCard.tsx
+  - frontend/src/features/dashboards/components/ChartGrid.tsx
+  - frontend/src/features/dashboards/components/PieCard.tsx
+  - frontend/src/features/dashboards/components/PieLegend.tsx
+  - frontend/src/pages/DashboardsPage/TabFrame.tsx
+  - frontend/src/pages/DashboardsPage/DashboardTable.tsx
+  - frontend/src/pages/DashboardsPage/DashboardFiltersBar.tsx
+  - frontend/src/components/ExportButton/ExportButton.tsx
+  - frontend/src/components/FiltersBar/FiltersBar.tsx
+  - frontend/src/theme/palette/index.ts
+  - frontend/src/theme/components/charts.ts
+  - frontend/src/i18n/en/dashboards.json
+tests:
+  - frontend/src/features/dashboards/__tests__/chartColors.test.ts
+  - frontend/src/features/dashboards/__tests__/monthLabel.test.ts
+  - frontend/src/features/dashboards/components/__tests__/ChartCard.test.tsx
+  - frontend/src/pages/DashboardsPage/__tests__/DashboardsPage.test.tsx
+  - frontend/e2e/dashboards.spec.ts

@@ -1,0 +1,14 @@
+title: Submitted confirmation
+code:
+  - frontend/src/pages/SubmittedPage/SubmittedPage.tsx
+  - frontend/src/pages/ReviewSubmitPage/ReviewSubmitPage.tsx
+  - frontend/src/features/requests/requestDisplay.ts
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestDraftService.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestDraftResponses.java
+  - backend/src/main/java/com/dlr/intake/intake/RequestSubmitted.java
+  - backend/src/main/java/com/dlr/intake/shared/RequestNo.java
+tests:
+  - frontend/src/pages/SubmittedPage/__tests__/SubmittedPage.test.tsx
+  - backend/src/test/java/com/dlr/intake/intake/SubmitDraftIT.java
+  - backend/src/test/java/com/dlr/intake/intake/RequestImmutableIT.java
+  - frontend/e2e/submit-request.spec.ts

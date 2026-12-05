@@ -1,0 +1,25 @@
+title: Observer request summary
+code:
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestSummariesController.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestSummaries.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestSummariesRepository.java
+  - backend/src/main/java/com/dlr/intake/intake/DecisionStatus.java
+  - backend/src/main/java/com/dlr/intake/identity/ObserverScope.java
+  - backend/src/main/java/com/dlr/intake/identity/Action.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/pages/AllRequestsPage/AllRequestsPage.tsx
+  - frontend/src/pages/AllRequestsPage/RequestSummaryList.tsx
+  - frontend/src/pages/AllRequestsPage/ObserverFiltersBar.tsx
+  - frontend/src/pages/AllRequestsPage/observerFilters.ts
+  - frontend/src/features/requests/components/summaryColumns.tsx
+  - frontend/src/features/requests/components/RequestSummaryView.tsx
+  - frontend/src/features/requests/api/queries.ts
+  - frontend/src/pages/RequestDetailPage/RequestDetailPage.tsx
+  - frontend/src/app/navigation.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/intake/RequestSummariesIT.java
+  - backend/src/test/java/com/dlr/intake/intake/RequestSummaryIT.java
+  - backend/src/test/java/com/dlr/intake/intake/internal/RequestSummaryShapeTest.java
+  - frontend/src/pages/AllRequestsPage/__tests__/AllRequestsPage.test.tsx
+  - frontend/src/pages/RequestDetailPage/__tests__/RequestDetailPage.test.tsx
+  - frontend/e2e/observer.spec.ts

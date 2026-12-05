@@ -1,0 +1,29 @@
+title: Access role mappings
+code:
+  - frontend/src/pages/AccessPage/AccessPage.tsx
+  - frontend/src/pages/AccessPage/RoleMappingsTab.tsx
+  - frontend/src/pages/AccessPage/MappingDialog.tsx
+  - frontend/src/features/admin/components/AdminReasonDialog.tsx
+  - frontend/src/features/admin/api/queries.ts
+  - frontend/src/features/admin/api/mutations.ts
+  - frontend/src/features/admin/errors.ts
+  - frontend/src/features/admin/scope.ts
+  - frontend/src/i18n/en/admin.json
+  - backend/src/main/java/com/dlr/intake/admin/internal/RoleMappingsController.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/RoleMappingResponse.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/RoleMappingPageResponse.java
+  - backend/src/main/java/com/dlr/intake/identity/RoleMappings.java
+  - backend/src/main/java/com/dlr/intake/identity/RoleMapping.java
+  - backend/src/main/java/com/dlr/intake/identity/RoleMappingValues.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleMappingService.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleMappingRepository.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/MappingValues.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/StandardMappings.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/StandardRoleMappings.java
+tests:
+  - backend/src/test/java/com/dlr/intake/admin/RoleMappingsEndpointIT.java
+  - backend/src/test/java/com/dlr/intake/admin/RoleMappingsIT.java
+  - backend/src/test/java/com/dlr/intake/admin/RoleMappingTakesEffectIT.java
+  - frontend/src/pages/AccessPage/__tests__/RoleMappingsTab.test.tsx
+  - frontend/src/pages/AccessPage/__tests__/AccessPage.test.tsx
+  - frontend/e2e/admin-screens.spec.ts

@@ -1,0 +1,28 @@
+title: Attachments and file fields
+code:
+  - frontend/src/components/FileUpload/FileUpload.tsx
+  - frontend/src/features/requests/components/RequestFileUpload.tsx
+  - frontend/src/features/request-form/attachments/AttachmentUpload.tsx
+  - frontend/src/features/request-form/attachments/draftFiles.ts
+  - frontend/src/features/request-form/fields/FileAnswer.tsx
+  - frontend/src/features/requests/uploadRefusal.ts
+  - frontend/src/features/requests/api/queries.ts
+  - frontend/src/features/requests/api/mutations.ts
+  - backend/src/main/java/com/dlr/intake/intake/internal/AttachmentsController.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/AttachmentService.java
+  - backend/src/main/java/com/dlr/intake/files/AttachmentRules.java
+  - backend/src/main/java/com/dlr/intake/files/internal/AttachmentRulesController.java
+  - backend/src/main/java/com/dlr/intake/files/FilesSettings.java
+  - backend/src/main/resources/application.yml
+tests:
+  - frontend/src/features/request-form/attachments/__tests__/AttachmentUpload.test.tsx
+  - frontend/src/features/request-form/fields/__tests__/FileAnswer.test.tsx
+  - frontend/src/features/request-form/fields/__tests__/RequestField.test.tsx
+  - backend/src/test/java/com/dlr/intake/intake/AttachmentIT.java
+  - backend/src/test/java/com/dlr/intake/intake/AttachmentLimitIT.java
+  - backend/src/test/java/com/dlr/intake/intake/AttachmentContentsIT.java
+  - backend/src/test/java/com/dlr/intake/intake/RemoveFileAnswerIT.java
+  - backend/src/test/java/com/dlr/intake/intake/internal/AttachmentServiceTest.java
+  - backend/src/test/java/com/dlr/intake/intake/internal/FileAnswersTest.java
+  - backend/src/test/java/com/dlr/intake/workflow/PendingAttachmentsIT.java
+  - frontend/e2e/attachment.spec.ts

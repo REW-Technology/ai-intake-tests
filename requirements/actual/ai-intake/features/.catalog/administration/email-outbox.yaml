@@ -1,0 +1,15 @@
+title: Email outbox
+code:
+  - frontend/src/pages/EmailOutboxPage/EmailOutboxPage.tsx
+  - frontend/src/features/admin/api/queries.ts
+  - frontend/src/i18n/en/admin.json
+  - backend/src/main/java/com/dlr/intake/admin/internal/EmailOutboxController.java
+  - backend/src/main/java/com/dlr/intake/notification/EmailOutbox.java
+  - backend/src/main/java/com/dlr/intake/notification/internal/EmailOutboxList.java
+  - backend/src/main/java/com/dlr/intake/notification/internal/EmailOutboxRepository.java
+  - backend/src/main/java/com/dlr/intake/notification/internal/EmailOutboxSender.java
+  - backend/src/main/resources/application.yml
+tests:
+  - backend/src/test/java/com/dlr/intake/admin/EmailOutboxEndpointIT.java
+  - frontend/src/pages/EmailOutboxPage/__tests__/EmailOutboxPage.test.tsx
+  - frontend/e2e/admin-screens.spec.ts

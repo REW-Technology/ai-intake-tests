@@ -1,0 +1,9 @@
+title: Admin landing page
+code:
+  - frontend/src/pages/AdminPage/AdminPage.tsx
+  - frontend/src/features/admin/components/AdminScreen.tsx
+  - frontend/src/app/routes.tsx
+  - frontend/src/i18n/en/admin.json
+tests:
+  - frontend/src/pages/AdminPage/__tests__/AdminPage.test.tsx
+  - frontend/e2e/admin-screens.spec.ts

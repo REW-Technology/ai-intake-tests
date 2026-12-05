@@ -1,0 +1,26 @@
+title: System pages
+code:
+  - frontend/src/pages/NotFoundPage/NotFoundPage.tsx
+  - frontend/src/pages/ServiceUnavailablePage/ServiceUnavailablePage.tsx
+  - frontend/src/pages/SessionExpiredPage/SessionExpiredPage.tsx
+  - frontend/src/pages/RouteErrorPage/RouteErrorPage.tsx
+  - frontend/src/pages/NoPortalAccessPage/NoPortalAccessPage.tsx
+  - frontend/src/pages/ComingSoonPage/ComingSoonPage.tsx
+  - frontend/src/components/SystemMessage/SystemMessage.tsx
+  - frontend/src/components/states/EmptyState.tsx
+  - frontend/src/components/states/NoAccessState.tsx
+  - frontend/src/app/AppLayout.tsx
+  - frontend/src/app/routes.tsx
+  - frontend/src/api/sessionExpiry.ts
+  - frontend/src/i18n/en/system.json
+tests:
+  - frontend/src/pages/RouteErrorPage/__tests__/RouteErrorPage.test.tsx
+  - frontend/src/pages/NoPortalAccessPage/__tests__/NoPortalAccessPage.test.tsx
+  - frontend/src/app/__tests__/AppLayout.test.tsx
+  - frontend/src/app/__tests__/RouteAccess.test.tsx
+  - frontend/src/app/__tests__/NoPortalAccess.test.tsx
+  - frontend/src/app/__tests__/SessionExpired.test.tsx
+  - frontend/src/app/__tests__/SessionReload.test.tsx
+  - frontend/src/app/__tests__/SessionReloadOnPageRead.test.tsx
+  - frontend/e2e/shell.spec.ts
+  - frontend/e2e/smoke.spec.ts

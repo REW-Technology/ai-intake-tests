@@ -1,0 +1,25 @@
+title: Reviewer step actions
+code:
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewStepsController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/WorkflowService.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewStepRules.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ActionType.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/AvailableActions.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/UserActions.java
+  - backend/src/main/java/com/dlr/intake/workflow/ScoresToConfirm.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/features/review/components/StepActions.tsx
+  - frontend/src/features/review/components/StepActionDialog.tsx
+  - frontend/src/features/review/components/stepActionText.ts
+  - frontend/src/features/review/api/mutations.ts
+  - frontend/src/features/review/errors.ts
+  - frontend/src/features/review/reviewRounds.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/workflow/ReviewActionsIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/ConcurrentReviewIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/RejectionIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/internal/ReviewStepRulesTest.java
+  - backend/src/test/java/com/dlr/intake/workflow/internal/AvailableActionsTest.java
+  - frontend/src/pages/RequestDetailPage/__tests__/RequestDetailActions.test.tsx
+  - frontend/src/features/review/__tests__/errors.test.ts
+  - frontend/e2e/review-approve.spec.ts

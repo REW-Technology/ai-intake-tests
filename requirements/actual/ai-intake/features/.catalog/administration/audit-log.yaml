@@ -1,0 +1,28 @@
+title: Audit log
+code:
+  - frontend/src/pages/AuditLogPage/AuditLogPage.tsx
+  - frontend/src/pages/AuditLogPage/AuditLogFiltersBar.tsx
+  - frontend/src/pages/AuditLogPage/AuditEntryPanel.tsx
+  - frontend/src/pages/AuditLogPage/auditText.ts
+  - frontend/src/pages/AuditLogPage/RequestLink.tsx
+  - frontend/src/features/admin/api/queries.ts
+  - frontend/src/features/admin/errors.ts
+  - frontend/src/components/ExportButton/ExportButton.tsx
+  - frontend/src/i18n/en/admin.json
+  - backend/src/main/java/com/dlr/intake/admin/internal/AuditLogController.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/AuditLogCsv.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/AuditLogExport.java
+  - backend/src/main/java/com/dlr/intake/audit/AuditQueries.java
+  - backend/src/main/java/com/dlr/intake/audit/AuditLog.java
+  - backend/src/main/java/com/dlr/intake/audit/AuditEntry.java
+  - backend/src/main/java/com/dlr/intake/shared/Csv.java
+  - backend/src/main/resources/application.yml
+tests:
+  - backend/src/test/java/com/dlr/intake/admin/AuditLogEndpointIT.java
+  - backend/src/test/java/com/dlr/intake/admin/internal/AuditLogExportTest.java
+  - backend/src/test/java/com/dlr/intake/audit/AuditLogIT.java
+  - backend/src/test/java/com/dlr/intake/audit/AuditLogLineIT.java
+  - backend/src/test/java/com/dlr/intake/audit/AuditEventImmutableIT.java
+  - backend/src/test/java/com/dlr/intake/audit/AuditActionLabelsTest.java
+  - frontend/src/pages/AuditLogPage/__tests__/AuditLogPage.test.tsx
+  - frontend/e2e/admin-screens.spec.ts

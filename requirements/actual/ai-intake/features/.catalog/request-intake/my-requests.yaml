@@ -1,0 +1,24 @@
+title: My requests
+code:
+  - frontend/src/pages/MyRequestsPage/MyRequestsPage.tsx
+  - frontend/src/pages/MyRequestsPage/MyRequestsTabs.tsx
+  - frontend/src/pages/MyRequestsPage/MyRequestsList.tsx
+  - frontend/src/pages/MyRequestsPage/MyRequestsFiltersBar.tsx
+  - frontend/src/pages/MyRequestsPage/myRequestsFilters.ts
+  - frontend/src/pages/MyRequestsPage/ActionNeeded.tsx
+  - frontend/src/features/requests/components/ReplyCard.tsx
+  - frontend/src/features/requests/requestDisplay.ts
+  - frontend/src/features/requests/submittedRange.ts
+  - frontend/src/features/requests/api/queries.ts
+  - frontend/src/features/requests/api/mutations.ts
+  - backend/src/main/java/com/dlr/intake/intake/internal/MyRequestsController.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/MyRequestsService.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/MyRequestsFilter.java
+tests:
+  - frontend/src/pages/MyRequestsPage/__tests__/MyRequestsPage.test.tsx
+  - frontend/src/pages/MyRequestsPage/__tests__/MyRequestsPageSlice5.test.tsx
+  - frontend/src/pages/MyRequestsPage/__tests__/myRequestsFilters.test.ts
+  - frontend/src/features/requests/components/__tests__/ReplyCard.test.tsx
+  - backend/src/test/java/com/dlr/intake/intake/MyRequestsIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/MyInformationRequestsIT.java
+  - frontend/e2e/information-request.spec.ts

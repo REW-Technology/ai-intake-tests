@@ -1,0 +1,16 @@
+title: Background job health
+code:
+  - frontend/src/features/admin/components/JobHealthWarning.tsx
+  - frontend/src/features/admin/api/queries.ts
+  - frontend/src/pages/HomePage/HomePage.tsx
+  - frontend/src/i18n/en/home.json
+  - backend/src/main/java/com/dlr/intake/admin/internal/JobHealthController.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/JobHealth.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/JobWatchdog.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/HealthReport.java
+  - backend/src/main/resources/application.yml
+tests:
+  - backend/src/test/java/com/dlr/intake/admin/JobHealthEndpointIT.java
+  - backend/src/test/java/com/dlr/intake/admin/internal/JobHealthTest.java
+  - backend/src/test/java/com/dlr/intake/admin/internal/JobWatchdogIT.java
+  - frontend/src/features/admin/components/__tests__/JobHealthWarning.test.tsx

@@ -1,0 +1,22 @@
+title: Information requests and replies
+code:
+  - backend/src/main/java/com/dlr/intake/workflow/internal/InformationRequestsController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/WorkflowService.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/InformationRequestRepository.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/RequestReads.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewStepRules.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/StepClock.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/pages/RequestDetailPage/InformationRequestsTab.tsx
+  - frontend/src/pages/RequestDetailPage/ActionPanel.tsx
+  - frontend/src/features/requests/components/ReplyCard.tsx
+  - frontend/src/features/requests/api/mutations.ts
+  - frontend/src/features/review/api/queries.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/workflow/InformationRequestIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/InformationReplyIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/MyInformationRequestsIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/PendingAttachmentsIT.java
+  - frontend/src/pages/RequestDetailPage/__tests__/RequestDetailPage.test.tsx
+  - frontend/src/features/requests/components/__tests__/ReplyCard.test.tsx
+  - frontend/e2e/information-request.spec.ts

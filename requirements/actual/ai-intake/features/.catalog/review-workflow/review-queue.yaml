@@ -1,0 +1,27 @@
+title: Review queue
+code:
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewQueueController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewQueue.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewAreasController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/UserActions.java
+  - backend/src/main/java/com/dlr/intake/identity/Action.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/pages/ReviewQueuePage/ReviewQueuePage.tsx
+  - frontend/src/pages/ReviewQueuePage/ReviewQueueTabs.tsx
+  - frontend/src/pages/ReviewQueuePage/ReviewQueueList.tsx
+  - frontend/src/pages/ReviewQueuePage/ReviewQueueFiltersBar.tsx
+  - frontend/src/pages/ReviewQueuePage/reviewQueueFilters.ts
+  - frontend/src/features/review/api/queries.ts
+  - frontend/src/features/review/components/YourReviews.tsx
+  - frontend/src/features/review/components/StepMarks.tsx
+  - frontend/src/features/review/queueText.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/workflow/ReviewQueueIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/internal/ReviewQueueTest.java
+  - backend/src/test/java/com/dlr/intake/workflow/internal/ReviewQueueAssignedIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/ReviewAreasIT.java
+  - frontend/src/pages/ReviewQueuePage/__tests__/ReviewQueuePage.test.tsx
+  - frontend/src/pages/ReviewQueuePage/__tests__/reviewQueueFilters.test.ts
+  - frontend/src/features/review/__tests__/queueText.test.ts
+  - frontend/src/features/review/components/__tests__/StepMarks.test.tsx
+  - frontend/e2e/review.spec.ts

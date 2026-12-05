@@ -1,0 +1,15 @@
+title: Scoring session and Ready for decision
+code:
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoresController.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoreSheets.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoringSessions.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoringAreasController.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoringAccess.java
+  - frontend/src/pages/RequestDetailPage/scores/ReadySwitch.tsx
+  - frontend/src/pages/RequestDetailPage/scores/ScoresView.tsx
+  - frontend/src/features/scoring/api/mutations.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/scoring/ScoringSessionIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/ScoreSheetIT.java
+  - frontend/src/pages/RequestDetailPage/__tests__/ScoresView.test.tsx
+  - frontend/e2e/scoring.spec.ts

@@ -1,0 +1,38 @@
+title: Approval aging dashboard
+code:
+  - backend/src/main/java/com/dlr/intake/reporting/internal/DashboardsController.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/DashboardService.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/DashboardExports.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ApprovalAging.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ApprovalAgingQueries.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/StepAging.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/OverdueStep.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/Months.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/SubmittedRange.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/DashboardScope.java
+  - frontend/src/pages/DashboardsPage/DashboardsPage.tsx
+  - frontend/src/pages/DashboardsPage/ApprovalAgingCharts.tsx
+  - frontend/src/pages/DashboardsPage/PendingAgingChart.tsx
+  - frontend/src/pages/DashboardsPage/OverdueStepsTable.tsx
+  - frontend/src/pages/DashboardsPage/DashboardTable.tsx
+  - frontend/src/pages/DashboardsPage/TabFrame.tsx
+  - frontend/src/pages/DashboardsPage/DashboardFiltersBar.tsx
+  - frontend/src/pages/DashboardsPage/dashboardFilters.ts
+  - frontend/src/pages/DashboardsPage/pendingText.ts
+  - frontend/src/features/dashboards/workingDaysText.ts
+  - frontend/src/features/dashboards/useMonthAxis.ts
+  - frontend/src/features/dashboards/monthLabel.ts
+  - frontend/src/features/dashboards/chartColors.ts
+  - frontend/src/features/dashboards/api/queries.ts
+  - frontend/src/components/StatusChip/StatusChip.tsx
+  - frontend/src/i18n/en/dashboards.json
+tests:
+  - backend/src/test/java/com/dlr/intake/reporting/ApprovalAgingIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/DashboardExportIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/DashboardRangeIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/StepAgingTest.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/OverdueWorkingDaysTest.java
+  - frontend/src/pages/DashboardsPage/__tests__/ApprovalAgingTab.test.tsx
+  - frontend/src/pages/DashboardsPage/__tests__/pendingText.test.ts
+  - frontend/src/pages/DashboardsPage/__tests__/DashboardsPage.test.tsx
+  - frontend/e2e/dashboards.spec.ts

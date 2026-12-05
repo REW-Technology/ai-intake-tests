@@ -1,0 +1,22 @@
+title: Review and submit
+code:
+  - frontend/src/pages/ReviewSubmitPage/ReviewSubmitPage.tsx
+  - frontend/src/features/request-form/review/OutstandingList.tsx
+  - frontend/src/features/request-form/review/ReviewItem.tsx
+  - frontend/src/features/request-form/review/AnswerSummary.tsx
+  - frontend/src/features/request-form/form/formItems.ts
+  - frontend/src/features/requests/api/queries.ts
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestDraftsController.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestDraftService.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestEvaluations.java
+  - backend/src/main/java/com/dlr/intake/forms/internal/FormEvaluation.java
+  - backend/src/main/java/com/dlr/intake/intake/ReviewPlanning.java
+tests:
+  - frontend/src/pages/ReviewSubmitPage/__tests__/ReviewSubmitPage.test.tsx
+  - frontend/src/pages/ReviewSubmitPage/__tests__/ReviewSubmitPageSlice6b2.test.tsx
+  - frontend/src/features/request-form/review/__tests__/AnswerSummary.test.tsx
+  - backend/src/test/java/com/dlr/intake/intake/SubmitDraftIT.java
+  - backend/src/test/java/com/dlr/intake/intake/OverrideSubmitIT.java
+  - backend/src/test/java/com/dlr/intake/intake/StepOverrideAskIT.java
+  - frontend/e2e/submit-blocked.spec.ts
+  - frontend/e2e/submit-request.spec.ts

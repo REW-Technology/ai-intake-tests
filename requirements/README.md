@@ -1,4 +1,11 @@
-# Requirements snapshot
+# Requirements
+
+## Actual behavior built from code
+
+- [`actual/ai-intake/`](actual/ai-intake/README.md) — how the DLR Intake Portal works now, built from the
+  `../ai-intake` source at commit `581b0b7c` (one page per feature, plus code-vs-claims mismatches).
+
+## Requirements snapshot
 
 Local, read-only copy of the authoritative requirements used by the test cases. It exists so coverage and the
 traceability matrix do not depend on the application repository being checked out.

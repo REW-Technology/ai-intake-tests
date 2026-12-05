@@ -1,0 +1,42 @@
+title: Scope Summary Report
+code:
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportController.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReports.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportAccess.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportQueue.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportJobs.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportRenderer.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportListeners.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportModel.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportPdf.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportFiles.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportInputs.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportSettings.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportConfiguration.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/ScopeReportProblems.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/FirstReports.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/KeyFields.java
+  - backend/src/main/resources/report/scope-report.html
+  - backend/src/main/resources/report/scope-report-parts.html
+  - backend/src/main/resources/report/scope-report.properties
+  - frontend/src/pages/RequestDetailPage/ScopeReportTab.tsx
+  - frontend/src/pages/RequestDetailPage/RequestDetailPage.tsx
+  - frontend/src/features/requests/api/queries.ts
+  - frontend/src/features/requests/api/mutations.ts
+  - frontend/src/i18n/en/requests.json
+tests:
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportReadsIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/ScopeReportSchemaIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportRenderIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportStartupIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportJobsIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportListenersIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportPdfTest.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportTemplateTest.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportFileNameTest.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportModelTest.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/ScopeReportLabelsTest.java
+  - backend/src/test/java/com/dlr/intake/reporting/internal/KeyFieldsTest.java
+  - frontend/src/pages/RequestDetailPage/__tests__/ScopeReportTab.test.tsx
+  - frontend/e2e/scope-report.spec.ts

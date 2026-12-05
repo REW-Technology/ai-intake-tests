@@ -1,0 +1,31 @@
+title: Request form and draft saving
+code:
+  - frontend/src/pages/RequestFormPage/RequestFormPage.tsx
+  - frontend/src/features/request-form/hooks/useDraftForm.ts
+  - frontend/src/features/request-form/hooks/formCore.ts
+  - frontend/src/features/request-form/form/formItems.ts
+  - frontend/src/features/request-form/form/useFormView.ts
+  - frontend/src/features/request-form/form/FormItemView.tsx
+  - frontend/src/features/request-form/form/FormLayout.tsx
+  - frontend/src/features/request-form/form/FormStepper.tsx
+  - frontend/src/features/request-form/fields/RequestField.tsx
+  - frontend/src/features/request-form/fields/RepeatableGroupAnswer.tsx
+  - frontend/src/features/request-form/fields/MoneyRangeAnswer.tsx
+  - frontend/src/features/requests/api/queries.ts
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestDraftsController.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestDraftService.java
+  - backend/src/main/java/com/dlr/intake/forms/internal/FormEvaluation.java
+  - backend/src/main/java/com/dlr/intake/forms/internal/AnswerShapes.java
+  - backend/src/main/java/com/dlr/intake/forms/internal/FormsController.java
+tests:
+  - frontend/src/pages/RequestFormPage/__tests__/RequestFormPage.test.tsx
+  - frontend/src/features/request-form/hooks/__tests__/useDraftForm.test.tsx
+  - frontend/src/features/request-form/form/__tests__/FormLayout.test.tsx
+  - frontend/src/features/request-form/form/__tests__/formItems.test.ts
+  - frontend/src/features/request-form/fields/__tests__/RequestField.test.tsx
+  - backend/src/test/java/com/dlr/intake/intake/DraftIT.java
+  - backend/src/test/java/com/dlr/intake/intake/internal/RequestDraftServiceTest.java
+  - backend/src/test/java/com/dlr/intake/forms/FormsEndpointIT.java
+  - backend/src/test/java/com/dlr/intake/forms/internal/FormEvaluatorTest.java
+  - frontend/e2e/draft-save.spec.ts
+  - frontend/e2e/delete-draft.spec.ts

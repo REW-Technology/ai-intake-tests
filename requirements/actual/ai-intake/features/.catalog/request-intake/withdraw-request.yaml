@@ -1,0 +1,15 @@
+title: Withdraw a request
+code:
+  - frontend/src/features/requests/api/mutations.ts
+  - frontend/src/pages/RequestDetailPage/ActionPanel.tsx
+  - backend/src/main/java/com/dlr/intake/workflow/internal/RequestsController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/WorkflowService.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestsService.java
+  - backend/src/main/java/com/dlr/intake/intake/Requests.java
+  - backend/src/main/java/com/dlr/intake/intake/RequestStatus.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewStepResponses.java
+tests:
+  - backend/src/test/java/com/dlr/intake/workflow/WithdrawIT.java
+  - frontend/src/pages/RequestDetailPage/__tests__/RequestDetailActions.test.tsx
+  - frontend/src/pages/RequestDetailPage/__tests__/ManualRequestActions.test.tsx
+  - frontend/e2e/withdraw.spec.ts

@@ -1,0 +1,37 @@
+title: Request inventory dashboard
+code:
+  - backend/src/main/java/com/dlr/intake/reporting/internal/DashboardsController.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/DashboardService.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/RequestQueries.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/RequestInventory.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/InventoryPriority.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/Months.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/SubmittedRange.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/DashboardScope.java
+  - frontend/src/pages/DashboardsPage/DashboardsPage.tsx
+  - frontend/src/pages/DashboardsPage/RequestInventoryCharts.tsx
+  - frontend/src/pages/DashboardsPage/InventoryRequestsTable.tsx
+  - frontend/src/pages/DashboardsPage/DashboardTable.tsx
+  - frontend/src/pages/DashboardsPage/TabFrame.tsx
+  - frontend/src/pages/DashboardsPage/DashboardFiltersBar.tsx
+  - frontend/src/pages/DashboardsPage/dashboardFilters.ts
+  - frontend/src/features/dashboards/slices.ts
+  - frontend/src/features/dashboards/chartColors.ts
+  - frontend/src/features/dashboards/useMonthAxis.ts
+  - frontend/src/features/dashboards/monthLabel.ts
+  - frontend/src/features/dashboards/components/PieCard.tsx
+  - frontend/src/features/dashboards/components/PieLegend.tsx
+  - frontend/src/features/dashboards/components/ChartCard.tsx
+  - frontend/src/features/dashboards/components/ChartGrid.tsx
+  - frontend/src/features/requests/components/requestColumns.tsx
+  - frontend/src/features/requests/components/summaryColumns.tsx
+  - frontend/src/features/requests/api/queries.ts
+  - frontend/src/features/requests/api/mutations.ts
+  - frontend/src/i18n/en/dashboards.json
+tests:
+  - backend/src/test/java/com/dlr/intake/reporting/RequestInventoryIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/DashboardRangeIT.java
+  - frontend/src/pages/DashboardsPage/__tests__/RequestInventoryTab.test.tsx
+  - frontend/src/pages/DashboardsPage/__tests__/DashboardsPage.test.tsx
+  - frontend/e2e/dashboards.spec.ts
+  - frontend/e2e/observer.spec.ts

@@ -1,0 +1,17 @@
+title: Escalation users
+code:
+  - frontend/src/pages/AccessPage/AccessPage.tsx
+  - frontend/src/pages/AccessPage/EscalationUsersTab.tsx
+  - frontend/src/features/admin/components/AdminReasonDialog.tsx
+  - frontend/src/features/admin/api/queries.ts
+  - frontend/src/features/admin/api/mutations.ts
+  - frontend/src/features/admin/errors.ts
+  - frontend/src/i18n/en/admin.json
+  - backend/src/main/java/com/dlr/intake/admin/internal/EscalationUsersController.java
+  - backend/src/main/java/com/dlr/intake/identity/EscalationUsers.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/EscalationUserService.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/EscalationUserRepository.java
+tests:
+  - backend/src/test/java/com/dlr/intake/admin/EscalationUsersIT.java
+  - frontend/src/pages/AccessPage/__tests__/EscalationUsersTab.test.tsx
+  - frontend/e2e/admin-screens.spec.ts

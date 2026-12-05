@@ -1,0 +1,32 @@
+title: Manual assignment
+code:
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewStepsController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/RequestsController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/WorkflowService.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ManualSteps.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewStepRules.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/Escalations.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/AvailableActions.java
+  - backend/src/main/java/com/dlr/intake/identity/Users.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/AppUserDirectory.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/features/review/components/AddReviewersDialog.tsx
+  - frontend/src/features/review/components/HandOverDialog.tsx
+  - frontend/src/features/review/components/EscalateDialog.tsx
+  - frontend/src/features/review/components/ManualActionDialog.tsx
+  - frontend/src/features/review/components/StepActions.tsx
+  - frontend/src/pages/RequestDetailPage/ActionPanel.tsx
+  - frontend/src/features/review/api/mutations.ts
+  - frontend/src/features/review/api/queries.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/workflow/AddReviewStepsIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/ReassignIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/DelegateIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/EscalateIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/ManualActionsAuditIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/internal/ManualStepsTest.java
+  - backend/src/test/java/com/dlr/intake/identity/ReviewerDirectoryIT.java
+  - frontend/src/pages/RequestDetailPage/__tests__/AddReviewersDialog.test.tsx
+  - frontend/src/pages/RequestDetailPage/__tests__/HandOverDialog.test.tsx
+  - frontend/src/pages/RequestDetailPage/__tests__/ManualRequestActions.test.tsx
+  - frontend/e2e/manual-actions.spec.ts

@@ -1,0 +1,19 @@
+title: Override a Not recommended
+code:
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewStepsController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/WorkflowService.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewStepRules.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ActionType.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/ReviewActionRepository.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/AvailableActions.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/features/review/components/StepActions.tsx
+  - frontend/src/features/review/components/StepActionDialog.tsx
+  - frontend/src/features/review/api/mutations.ts
+  - frontend/src/features/review/errors.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/workflow/OverrideIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/RejectionIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/internal/ReviewStepRulesTest.java
+  - frontend/src/pages/RequestDetailPage/__tests__/RequestDetailActions.test.tsx
+  - frontend/e2e/relaunch.spec.ts

@@ -1,0 +1,35 @@
+title: Score sheet
+code:
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoresController.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoreSheets.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoreCalculator.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/Scorecard.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoreContext.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/CriterionHolder.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/CriterionWrite.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/CriterionInput.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoringAccess.java
+  - backend/src/main/java/com/dlr/intake/config/ScoringModel.java
+  - frontend/src/pages/RequestDetailPage/ScoresTab.tsx
+  - frontend/src/pages/RequestDetailPage/scores/ScoresView.tsx
+  - frontend/src/pages/RequestDetailPage/scores/CriterionCard.tsx
+  - frontend/src/pages/RequestDetailPage/scores/ReasonDialog.tsx
+  - frontend/src/pages/RequestDetailPage/scores/Scorecard.tsx
+  - frontend/src/pages/RequestDetailPage/scores/ScoreContext.tsx
+  - frontend/src/features/scoring/api/queries.ts
+  - frontend/src/features/scoring/api/mutations.ts
+  - frontend/src/features/scoring/components/OutputsAndClass.tsx
+  - frontend/src/features/scoring/components/RiskScreenLine.tsx
+tests:
+  - backend/src/test/java/com/dlr/intake/scoring/internal/ScoreSheetIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/ScoreSheetKeepsModelIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/ScoreCalculatorTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/ScorecardTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/ScorecardIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/ScoreContextIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/CriterionHolderTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/CriterionWriteTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/ScoringAccessIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/ScoresGateIT.java
+  - frontend/src/pages/RequestDetailPage/__tests__/ScoresView.test.tsx
+  - frontend/e2e/scoring.spec.ts

@@ -1,0 +1,21 @@
+title: STEP compliance questions
+code:
+  - frontend/src/features/request-form/form/formItems.ts
+  - frontend/src/features/request-form/form/useFormView.ts
+  - frontend/src/features/request-form/form/FormItemView.tsx
+  - frontend/src/pages/RequestFormPage/RequestFormPage.tsx
+  - frontend/src/pages/ReviewSubmitPage/ReviewSubmitPage.tsx
+  - backend/src/main/java/com/dlr/intake/forms/internal/FormEvaluation.java
+  - backend/src/main/java/com/dlr/intake/forms/internal/AnswerShapes.java
+  - backend/src/main/java/com/dlr/intake/forms/Evaluation.java
+  - backend/src/main/java/com/dlr/intake/forms/EvaluationView.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestDraftService.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestDraftsController.java
+tests:
+  - backend/src/test/java/com/dlr/intake/forms/FormEvaluateIT.java
+  - backend/src/test/java/com/dlr/intake/forms/internal/FormEvaluatorTest.java
+  - backend/src/test/java/com/dlr/intake/intake/StepOverrideAskIT.java
+  - backend/src/test/java/com/dlr/intake/intake/OverrideSubmitIT.java
+  - frontend/src/features/request-form/form/__tests__/formItems.test.ts
+  - frontend/src/pages/RequestFormPage/__tests__/RequestFormPage.test.tsx
+  - frontend/src/pages/ReviewSubmitPage/__tests__/ReviewSubmitPage.test.tsx

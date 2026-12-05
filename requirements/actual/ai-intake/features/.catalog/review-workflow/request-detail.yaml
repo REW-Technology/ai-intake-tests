@@ -1,0 +1,25 @@
+title: Request detail
+code:
+  - backend/src/main/java/com/dlr/intake/workflow/internal/RequestsController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/RequestReads.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/AssignedOwner.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/WorkflowAccessGuard.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/pages/RequestDetailPage/RequestDetailPage.tsx
+  - frontend/src/pages/RequestDetailPage/RequestHeader.tsx
+  - frontend/src/pages/RequestDetailPage/ActionPanel.tsx
+  - frontend/src/pages/RequestDetailPage/ReviewsTab.tsx
+  - frontend/src/pages/RequestDetailPage/InformationRequestsTab.tsx
+  - frontend/src/pages/RequestDetailPage/DetailsTab.tsx
+  - frontend/src/pages/RequestDetailPage/AttachmentsTab.tsx
+  - frontend/src/pages/RequestDetailPage/HistoryTab.tsx
+  - frontend/src/features/requests/requestDisplay.ts
+  - frontend/src/features/review/reviewRounds.ts
+  - frontend/src/features/review/components/StepMarks.tsx
+tests:
+  - backend/src/test/java/com/dlr/intake/workflow/RequestViewIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/RequestHistoryIT.java
+  - backend/src/test/java/com/dlr/intake/workflow/internal/AssignedOwnerTest.java
+  - frontend/src/pages/RequestDetailPage/__tests__/RequestDetailPage.test.tsx
+  - frontend/src/pages/RequestDetailPage/__tests__/reviewText.test.ts
+  - frontend/src/features/requests/__tests__/requestDisplay.test.ts

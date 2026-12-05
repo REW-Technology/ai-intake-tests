@@ -1,0 +1,35 @@
+title: Accessibility and keyboard
+code:
+  - frontend/src/app/shell/SideMenu.tsx
+  - frontend/src/app/shell/MobileDrawer.tsx
+  - frontend/src/app/shell/NavList.tsx
+  - frontend/src/app/shell/TopBar.tsx
+  - frontend/src/app/AppLayout.tsx
+  - frontend/src/features/auth/components/UserMenu.tsx
+  - frontend/src/features/notifications/components/NotificationsBell.tsx
+  - frontend/src/features/notifications/components/NotificationsPanel.tsx
+  - frontend/src/features/requests/components/SearchField.tsx
+  - frontend/src/components/states/LoadingState.tsx
+  - frontend/src/components/states/ErrorState.tsx
+  - frontend/src/components/states/EmptyState.tsx
+  - frontend/src/components/states/NoticeState.tsx
+  - frontend/src/components/StatusChip/StatusChip.tsx
+  - frontend/src/components/ActionDialog/ActionDialog.tsx
+  - frontend/src/components/ConfirmDialog/ConfirmDialog.tsx
+  - frontend/src/components/SystemMessage/SystemMessage.tsx
+  - frontend/src/lib/usePageTitle.ts
+  - frontend/src/i18n/en/shell.json
+  - frontend/src/i18n/en/search.json
+  - frontend/src/i18n/en/notifications.json
+tests:
+  - frontend/src/app/shell/__tests__/TopBar.test.tsx
+  - frontend/src/app/__tests__/AppShell.test.tsx
+  - frontend/src/components/states/__tests__/states.test.tsx
+  - frontend/src/components/StatusChip/__tests__/StatusChip.test.tsx
+  - frontend/src/components/ActionDialog/__tests__/ActionDialog.test.tsx
+  - frontend/src/components/ConfirmDialog/__tests__/ConfirmDialog.test.tsx
+  - frontend/src/features/auth/components/__tests__/UserMenu.test.tsx
+  - frontend/src/features/notifications/components/__tests__/NotificationsPanel.test.tsx
+  - frontend/e2e/smoke.spec.ts
+  - frontend/e2e/shell.spec.ts
+  - frontend/e2e/visual-rules.spec.ts

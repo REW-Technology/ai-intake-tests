@@ -1,0 +1,16 @@
+title: No portal access
+code:
+  - frontend/src/pages/NoPortalAccessPage/NoPortalAccessPage.tsx
+  - frontend/src/pages/ComingSoonPage/ComingSoonPage.tsx
+  - frontend/src/app/AppLayout.tsx
+  - frontend/src/features/auth/components/SignOutButton.tsx
+  - backend/src/main/java/com/dlr/intake/identity/internal/PortalAccess.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/SignedInUserService.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - backend/src/main/resources/application.yml
+  - backend/src/main/resources/application-local.yml
+tests:
+  - frontend/src/app/__tests__/NoPortalAccess.test.tsx
+  - frontend/src/app/__tests__/RouteAccess.test.tsx
+  - backend/src/test/java/com/dlr/intake/identity/PortalClosedIT.java
+  - backend/src/test/java/com/dlr/intake/identity/RequestorSettingIT.java

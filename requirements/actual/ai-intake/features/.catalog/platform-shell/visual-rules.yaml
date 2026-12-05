@@ -1,0 +1,36 @@
+title: Visual rules and theme
+code:
+  - frontend/src/theme/index.ts
+  - frontend/src/theme/palette/index.ts
+  - frontend/src/theme/typography/index.ts
+  - frontend/src/theme/AppThemeProvider.tsx
+  - frontend/src/theme/selectMenu.ts
+  - frontend/src/theme/useSelectMenuProps.ts
+  - frontend/src/theme/components/button.ts
+  - frontend/src/theme/components/chip.ts
+  - frontend/src/theme/components/link.ts
+  - frontend/src/theme/components/tab.ts
+  - frontend/src/theme/components/card.ts
+  - frontend/src/theme/components/dialog.ts
+  - frontend/src/theme/components/drawer.ts
+  - frontend/src/theme/components/formText.ts
+  - frontend/src/index.css
+  - frontend/src/components/StatusChip/StatusChip.tsx
+  - frontend/src/components/ExportButton/ExportButton.tsx
+  - frontend/src/components/PageActions/PageActions.tsx
+  - frontend/src/components/DataTable/DataTable.tsx
+  - frontend/src/components/ResponsiveList/ResponsiveList.tsx
+  - frontend/src/components/ActionDialog/ActionDialog.tsx
+  - frontend/src/components/ConfirmDialog/ConfirmDialog.tsx
+tests:
+  - frontend/src/theme/__tests__/theme.test.tsx
+  - frontend/src/theme/__tests__/palette.test.ts
+  - frontend/src/components/StatusChip/__tests__/StatusChip.test.tsx
+  - frontend/src/components/ExportButton/__tests__/ExportButton.test.tsx
+  - frontend/src/components/DataTable/__tests__/DataTable.test.tsx
+  - frontend/src/components/ResponsiveList/__tests__/ResponsiveList.test.tsx
+  - frontend/src/components/PageActions/__tests__/PageActions.test.tsx
+  - frontend/src/components/ActionDialog/__tests__/ActionDialog.test.tsx
+  - frontend/src/components/ConfirmDialog/__tests__/ConfirmDialog.test.tsx
+  - frontend/e2e/visual-rules.spec.ts
+  - frontend/e2e/menu-position.spec.ts

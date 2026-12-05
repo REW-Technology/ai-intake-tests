@@ -1,0 +1,43 @@
+title: Draft configuration editing
+code:
+  - frontend/src/pages/ConfigDraftPage/ConfigDraftPage.tsx
+  - frontend/src/pages/ConfigDraftPage/DraftItemTabs.tsx
+  - frontend/src/pages/ConfigDraftPage/ScoringModelsTab.tsx
+  - frontend/src/pages/ConfigDraftPage/PreviewPromptDialog.tsx
+  - frontend/src/pages/ConfigDraftPage/numberText.ts
+  - frontend/src/features/admin/components/AdminFormDialog.tsx
+  - frontend/src/features/admin/components/AdminReasonDialog.tsx
+  - frontend/src/features/admin/components/ProblemList.tsx
+  - frontend/src/features/admin/components/ConflictReload.tsx
+  - frontend/src/features/admin/configErrors.ts
+  - frontend/src/features/admin/configPaths.ts
+  - frontend/src/features/admin/api/configQueries.ts
+  - frontend/src/features/admin/api/configMutations.ts
+  - frontend/src/i18n/en/admin.json
+  - backend/src/main/java/com/dlr/intake/admin/internal/ConfigurationController.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/ScoringModelConfigurationController.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/ConfigurationResponses.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/DraftForms.java
+  - backend/src/main/java/com/dlr/intake/admin/internal/DryRun.java
+  - backend/src/main/java/com/dlr/intake/config/ConfigReleases.java
+  - backend/src/main/java/com/dlr/intake/config/PublishProblem.java
+  - backend/src/main/java/com/dlr/intake/config/PublishCheckFailedException.java
+  - backend/src/main/java/com/dlr/intake/config/ScoringModelChange.java
+  - backend/src/main/java/com/dlr/intake/config/internal/ConfigReleaseService.java
+  - backend/src/main/java/com/dlr/intake/config/internal/PublishChecks.java
+  - backend/src/main/java/com/dlr/intake/config/internal/ScoringModelChecks.java
+  - backend/src/main/java/com/dlr/intake/config/internal/ScoringModelEdit.java
+  - backend/src/main/java/com/dlr/intake/config/internal/ReleaseReader.java
+  - backend/src/main/java/com/dlr/intake/config/internal/ConfigItem.java
+tests:
+  - backend/src/test/java/com/dlr/intake/admin/ConfigurationEndpointsIT.java
+  - backend/src/test/java/com/dlr/intake/admin/ConfigChangeInFlightIT.java
+  - backend/src/test/java/com/dlr/intake/admin/internal/DryRunIT.java
+  - backend/src/test/java/com/dlr/intake/config/DraftAndPublishIT.java
+  - backend/src/test/java/com/dlr/intake/config/DraftItemChangesIT.java
+  - backend/src/test/java/com/dlr/intake/config/internal/PublishChecksTest.java
+  - backend/src/test/java/com/dlr/intake/config/internal/ScoringModelCheckTest.java
+  - backend/src/test/java/com/dlr/intake/config/internal/ScoringModelEditTest.java
+  - frontend/src/pages/ConfigDraftPage/__tests__/ConfigDraftPage.test.tsx
+  - frontend/src/pages/ConfigDraftPage/__tests__/ScoringModelsTab.test.tsx
+  - frontend/e2e/admin-configuration.spec.ts

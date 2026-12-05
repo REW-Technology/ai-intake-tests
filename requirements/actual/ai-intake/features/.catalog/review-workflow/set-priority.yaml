@@ -1,0 +1,16 @@
+title: Set priority
+code:
+  - backend/src/main/java/com/dlr/intake/workflow/internal/RequestsController.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/WorkflowService.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/Priority.java
+  - backend/src/main/java/com/dlr/intake/workflow/internal/AvailableActions.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/features/review/components/SetPriorityDialog.tsx
+  - frontend/src/features/review/components/ManualActionDialog.tsx
+  - frontend/src/features/review/api/mutations.ts
+  - frontend/src/features/review/api/queries.ts
+  - frontend/src/pages/RequestDetailPage/ActionPanel.tsx
+tests:
+  - backend/src/test/java/com/dlr/intake/workflow/SetPriorityIT.java
+  - frontend/src/pages/RequestDetailPage/__tests__/ManualRequestActions.test.tsx
+  - frontend/e2e/manual-actions.spec.ts

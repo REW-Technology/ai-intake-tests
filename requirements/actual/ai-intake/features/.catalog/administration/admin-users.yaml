@@ -1,0 +1,15 @@
+title: Admin user list
+code:
+  - frontend/src/pages/AccessPage/AccessPage.tsx
+  - frontend/src/pages/AccessPage/UsersTab.tsx
+  - frontend/src/features/admin/api/queries.ts
+  - frontend/src/features/admin/scope.ts
+  - frontend/src/i18n/en/admin.json
+  - backend/src/main/java/com/dlr/intake/admin/internal/AdminUsersController.java
+  - backend/src/main/java/com/dlr/intake/identity/AdminUsers.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/AdminUserDirectory.java
+tests:
+  - backend/src/test/java/com/dlr/intake/admin/AdminUsersIT.java
+  - frontend/src/pages/AccessPage/__tests__/UsersTab.test.tsx
+  - frontend/src/pages/AccessPage/__tests__/AccessPage.test.tsx
+  - frontend/e2e/admin-screens.spec.ts

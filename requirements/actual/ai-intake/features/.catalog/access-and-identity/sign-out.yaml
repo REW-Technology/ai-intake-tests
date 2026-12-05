@@ -1,0 +1,18 @@
+title: Sign out
+code:
+  - backend/src/main/java/com/dlr/intake/identity/internal/SessionSignOutController.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/SignOutAddress.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/SessionForgetting.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/PlatformSessions.java
+  - frontend/src/features/auth/hooks/useSignOut.ts
+  - frontend/src/features/auth/components/SignOutButton.tsx
+  - frontend/src/features/auth/components/UserMenu.tsx
+  - frontend/src/pages/NoPortalAccessPage/NoPortalAccessPage.tsx
+  - backend/src/main/resources/application.yml
+  - backend/src/main/resources/application-local.yml
+tests:
+  - backend/src/test/java/com/dlr/intake/identity/SessionSignOutIT.java
+  - backend/src/test/java/com/dlr/intake/identity/SessionSignOutLocalIT.java
+  - backend/src/test/java/com/dlr/intake/identity/internal/SignOutAddressTest.java
+  - frontend/src/features/auth/components/__tests__/UserMenu.test.tsx
+  - frontend/e2e/sign-out.spec.ts

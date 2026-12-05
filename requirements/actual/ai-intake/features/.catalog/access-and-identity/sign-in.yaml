@@ -1,0 +1,24 @@
+title: Sign in and first visit
+code:
+  - backend/src/main/java/com/dlr/intake/identity/internal/PlatformMeClient.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/PlatformSessionFilter.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/PlatformSessions.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/ProfileAuthentication.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/SignedInUserService.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/LocalUserAuthenticationFilter.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/LocalUsers.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/LocalProfileGuard.java
+  - frontend/src/app/AppProviders.tsx
+  - frontend/src/app/AppLayout.tsx
+  - frontend/src/features/auth/hooks/useMe.ts
+  - frontend/src/pages/ServiceUnavailablePage/ServiceUnavailablePage.tsx
+  - backend/src/main/resources/application.yml
+  - backend/src/main/resources/application-local.yml
+tests:
+  - backend/src/test/java/com/dlr/intake/identity/SessionSignInIT.java
+  - backend/src/test/java/com/dlr/intake/identity/SessionCacheIT.java
+  - backend/src/test/java/com/dlr/intake/identity/LocalUserIgnoredOutsideLocalIT.java
+  - backend/src/test/java/com/dlr/intake/identity/MeEndpointIT.java
+  - backend/src/test/java/com/dlr/intake/identity/RequiredSignInSettingsIT.java
+  - backend/src/test/java/com/dlr/intake/identity/internal/PlatformMeClientTest.java
+  - backend/src/test/java/com/dlr/intake/identity/internal/PlatformSessionsTest.java

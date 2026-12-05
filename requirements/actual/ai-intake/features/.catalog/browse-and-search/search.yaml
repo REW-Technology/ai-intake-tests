@@ -1,0 +1,25 @@
+title: Search
+code:
+  - backend/src/main/java/com/dlr/intake/intake/internal/SearchController.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestSearch.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/SearchQuery.java
+  - backend/src/main/java/com/dlr/intake/identity/VisibleRequests.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedVisibleRequests.java
+  - backend/src/main/java/com/dlr/intake/identity/ObserverScope.java
+  - backend/src/main/java/com/dlr/intake/identity/Action.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/pages/SearchPage/SearchPage.tsx
+  - frontend/src/features/requests/components/SearchField.tsx
+  - frontend/src/features/requests/components/requestColumns.tsx
+  - frontend/src/features/requests/components/RequestParts.tsx
+  - frontend/src/features/requests/api/queries.ts
+  - frontend/src/features/requests/requestDisplay.ts
+  - frontend/src/app/shell/TopBar.tsx
+tests:
+  - backend/src/test/java/com/dlr/intake/intake/SearchIT.java
+  - backend/src/test/java/com/dlr/intake/intake/internal/SearchQueryTest.java
+  - frontend/src/pages/SearchPage/__tests__/SearchPage.test.tsx
+  - frontend/src/app/shell/__tests__/TopBar.test.tsx
+  - frontend/e2e/search.spec.ts
+  - frontend/e2e/observer.spec.ts
+  - frontend/e2e/request-links.spec.ts

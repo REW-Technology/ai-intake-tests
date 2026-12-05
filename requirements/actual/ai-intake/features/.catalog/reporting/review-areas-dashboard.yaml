@@ -1,0 +1,29 @@
+title: Review areas dashboard
+code:
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoringAreasController.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/AreaDashboard.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/AreaDashboardResponses.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoringSessions.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/ScoreRanking.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/MatrixZones.java
+  - frontend/src/pages/DashboardsPage/DashboardsPage.tsx
+  - frontend/src/pages/DashboardsPage/ReviewAreasTab.tsx
+  - frontend/src/pages/DashboardsPage/ReviewAreaDecisions.tsx
+  - frontend/src/pages/DashboardsPage/ReviewAreaMatrix.tsx
+  - frontend/src/pages/DashboardsPage/ReviewAreaMix.tsx
+  - frontend/src/pages/DashboardsPage/ReviewAreaBacklog.tsx
+  - frontend/src/pages/DashboardsPage/SessionDateDialog.tsx
+  - frontend/src/pages/DashboardsPage/matrixSpots.ts
+  - frontend/src/pages/DashboardsPage/TabFrame.tsx
+  - frontend/src/features/scoring/api/queries.ts
+  - frontend/src/features/scoring/scoreText.ts
+  - frontend/src/features/scoring/components/RiskScreenLine.tsx
+  - frontend/src/i18n/en/dashboards.json
+tests:
+  - backend/src/test/java/com/dlr/intake/scoring/internal/AreaDashboardIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/ScoreRankingTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/MatrixZonesTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/ScoringSessionIT.java
+  - frontend/src/pages/DashboardsPage/__tests__/ReviewAreas.test.tsx
+  - frontend/src/pages/DashboardsPage/__tests__/matrixSpots.test.ts
+  - frontend/e2e/scoring.spec.ts

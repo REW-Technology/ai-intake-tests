@@ -1,0 +1,28 @@
+title: Roles resolved from mappings
+code:
+  - backend/src/main/java/com/dlr/intake/identity/Role.java
+  - backend/src/main/java/com/dlr/intake/identity/RoleMapping.java
+  - backend/src/main/java/com/dlr/intake/identity/SourceType.java
+  - backend/src/main/java/com/dlr/intake/identity/AccessPolicy.java
+  - backend/src/main/java/com/dlr/intake/identity/Action.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleResolver.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/SignedInUserService.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/PortalAccess.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/StandardRoleMappings.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/StandardMappings.java
+  - frontend/src/app/navigation.ts
+  - frontend/src/app/AppLayout.tsx
+  - frontend/src/features/auth/dashboardRoles.ts
+  - backend/src/main/resources/application.yml
+tests:
+  - backend/src/test/java/com/dlr/intake/identity/internal/RoleResolverTest.java
+  - backend/src/test/java/com/dlr/intake/identity/internal/AccessPolicyTest.java
+  - backend/src/test/java/com/dlr/intake/identity/internal/StandardMappingRulesTest.java
+  - backend/src/test/java/com/dlr/intake/identity/internal/StandardRoleMappingsIT.java
+  - backend/src/test/java/com/dlr/intake/identity/PortalClosedIT.java
+  - backend/src/test/java/com/dlr/intake/identity/RequestorSettingIT.java
+  - backend/src/test/java/com/dlr/intake/identity/MeEndpointIT.java
+  - frontend/src/app/__tests__/RouteAccess.test.tsx
+  - frontend/src/app/__tests__/NoPortalAccess.test.tsx
+  - frontend/e2e/shell.spec.ts

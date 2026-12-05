@@ -1,0 +1,10 @@
+title: User menu and profile
+code:
+  - frontend/src/features/auth/components/UserMenu.tsx
+  - frontend/src/features/auth/components/SignOutButton.tsx
+  - frontend/src/features/auth/hooks/useRoleNames.ts
+  - frontend/src/features/auth/localUsers.ts
+  - frontend/src/app/shell/TopBar.tsx
+tests:
+  - frontend/src/features/auth/components/__tests__/UserMenu.test.tsx
+  - frontend/e2e/shell.spec.ts

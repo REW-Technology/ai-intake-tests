@@ -1,0 +1,28 @@
+title: All requests
+code:
+  - backend/src/main/java/com/dlr/intake/intake/internal/AllRequestsController.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/AllRequestsService.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/AllRequestsRepository.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/AllRequestsFilter.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/AllRequestsCsv.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestAttention.java
+  - backend/src/main/java/com/dlr/intake/intake/internal/RequestPriority.java
+  - backend/src/main/java/com/dlr/intake/identity/Action.java
+  - backend/src/main/java/com/dlr/intake/identity/internal/RoleBasedAccessPolicy.java
+  - frontend/src/pages/AllRequestsPage/AllRequestsPage.tsx
+  - frontend/src/pages/AllRequestsPage/AllRequestsList.tsx
+  - frontend/src/pages/AllRequestsPage/AllRequestsFiltersBar.tsx
+  - frontend/src/pages/AllRequestsPage/allRequestsFilters.ts
+  - frontend/src/features/requests/api/queries.ts
+  - frontend/src/features/requests/components/requestColumns.tsx
+  - frontend/src/features/requests/components/RequestParts.tsx
+  - frontend/src/features/requests/requestDisplay.ts
+  - frontend/src/features/requests/submittedRange.ts
+  - frontend/src/features/requests/components/filtersBarLabels.ts
+  - frontend/src/app/navigation.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/intake/AllRequestsIT.java
+  - backend/src/test/java/com/dlr/intake/intake/RequestsExportIT.java
+  - backend/src/test/java/com/dlr/intake/intake/internal/AllRequestsServiceTest.java
+  - frontend/src/pages/AllRequestsPage/__tests__/AllRequestsPage.test.tsx
+  - frontend/e2e/request-links.spec.ts

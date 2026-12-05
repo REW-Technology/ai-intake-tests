@@ -1,0 +1,24 @@
+title: Council brief
+code:
+  - backend/src/main/java/com/dlr/intake/scoring/internal/CouncilBriefs.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/CouncilBriefRepository.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/BriefChecks.java
+  - backend/src/main/java/com/dlr/intake/scoring/internal/QuoteCheck.java
+  - backend/src/main/java/com/dlr/intake/scoring/CouncilBriefText.java
+  - backend/src/main/java/com/dlr/intake/scoring/BriefStatus.java
+  - backend/src/main/java/com/dlr/intake/scoring/CompleteSheets.java
+  - backend/src/main/java/com/dlr/intake/scoring/CompleteSheet.java
+  - backend/src/main/java/com/dlr/intake/reporting/internal/CouncilBriefController.java
+  - backend/src/main/resources/prompts/score-v5-brief.txt
+  - frontend/src/pages/CouncilBriefPage/CouncilBriefPage.tsx
+  - frontend/src/pages/CouncilBriefPage/BriefText.tsx
+  - frontend/src/pages/CouncilBriefPage/BriefSection.tsx
+  - frontend/src/features/scoring/api/queries.ts
+  - frontend/src/features/scoring/api/mutations.ts
+tests:
+  - backend/src/test/java/com/dlr/intake/scoring/internal/CouncilBriefDraftIT.java
+  - backend/src/test/java/com/dlr/intake/reporting/CouncilBriefIT.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/BriefNumberCheckTest.java
+  - backend/src/test/java/com/dlr/intake/scoring/internal/QuoteCheckTest.java
+  - frontend/src/pages/CouncilBriefPage/__tests__/CouncilBriefPage.test.tsx
+  - frontend/e2e/scoring.spec.ts
