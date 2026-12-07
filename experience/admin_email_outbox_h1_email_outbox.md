@@ -9,6 +9,48 @@ related:
   - /admin/email-outbox?status=PENDING
   - /admin/email-outbox?status=SENT
 ---
+## FLOW: reset the email outbox status filter to All and verify the full listing
+
+* Open the Status filter combobox in the Email outbox filter card.
+
+```js
+I.click({"role":"combobox","text":"Status"}, "main")
+```
+
+> A Status listbox appears with options including All, Waiting, Sent, Failed, Expired, and Suppressed.
+
+* Select the Waiting option to reproduce a filtered outbox state.
+
+```js
+I.click({"role":"option","text":"Waiting"})
+```
+
+> The grid is now filtered to Waiting emails, which is the state to reset from.
+
+* Select the All option to reset the status filter.
+
+```js
+I.click({"role":"option","text":"All"})
+```
+
+> The Status combobox shows All again and the URL returns to `/admin/email-outbox` without a status query parameter.
+
+* Go to page 2 of the unfiltered list to confirm the grid contains mixed statuses and full pagination.
+
+```js
+I.click({"role":"button","text":"Go to next page"})
+```
+
+> The footer pagination updates to the next range of the full outbox count, confirming the complete listing is restored.
+
+* Return to page 1 of the unfiltered outbox listing.
+
+```js
+I.click({"role":"button","text":"Go to previous page"})
+```
+
+> Page 1 shows the full outbox range again, e.g. “1–20 of 2,224”, with All selected in the Status filter.
+
 ## FLOW: filter the email outbox by Sent status
 
 * Open the Status filter combobox in the Email outbox filter card.

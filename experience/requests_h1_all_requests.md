@@ -7,93 +7,181 @@ related:
   - /search?q=00004
   - /
   - /requests?attention=REJECTED_RECENTLY
+  - /requests/b19efbea-c027-4d6d-b833-98b20e9f47a7
+  - /requests?attention=MANUAL_ASSIGNMENT
+  - /search?q=%3Cscript%3Ealert(%22x%22)%3C%2Fscript%3E%20%F0%9F%9A%80
+  - >-
+    /search?q=%3Cscript%3Ealert(%22XSS%22)%3C%2Fscript%3E%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E%3Csvg%2Fonload%3Dalert(2)%3EAAAAAAAAAAAAAAAAAAAAAA
+  - >-
+    /search?q=%F0%9F%98%80%F0%9F%94%A5%F0%9F%92%A5%F0%9F%9A%80%F0%9F%A7%AA%3Cscript%3Ealert(%22FewDominantPink547%22)%3C%2Fscript%3E%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3EFewDominantPink547
 ---
-## FLOW: filter the All requests grid by a dropdown filter
+## FLOW: switch local user role
 
-* Open the Status dropdown and select Under Review, then close it.
+* Open account menu
 ```js
-I.click({"role":"combobox","text":"Status"})
-I.click('Under Review', '#menu-')
-I.pressKey("Escape")
+I.click({role:'button', text:'Your account'})
 ```
-> Status listbox exposes Draft, Submitted, Under Review, Architecture Review, Information Requested, Approved, Rejected, Withdrawn; combobox shows the chosen value and footer count narrows.
+> Local user switcher menu appears with role options and Sign out.
 
-* Open the Priority dropdown and select High, then close it.
+* Choose Local Observer
 ```js
-I.click({"role":"combobox","text":"Priority"})
-I.click('High', '#menu-')
-I.pressKey("Escape")
+I.click({role:'menuitemradio', text:'Local Observer'})
 ```
-> Priority listbox exposes High, Medium, Low; combobox shows High.
-
-* Open the Request type dropdown and select Data Access.
-```js
-I.click({"role":"combobox","text":"Request type"})
-I.click('Data Access', '#menu-')
-```
-> Request type listbox exposes Any, AI Initiative, Data Access, System Integration, Technology Procurement; combobox shows Data Access.
-
-* Clear the filters to restore the full request list.
-```js
-I.click({"role":"button","text":"Clear filters"})
-```
-> Grid shows all 5 rows, footer reads "1–5 of 5", and Request type combobox has no selected value.
+> Observer view exposes Home, My requests, All requests, Dashboards, search, notifications, and filters.
 
 ---
 
-## FLOW: filter the All requests grid by submitted date range
+## FLOW: filter register by status, priority, and business unit
 
-* Focus the Submitted from month segment.
+* Open Status multi-select
+```js
+I.click({role:'combobox', text:'Status'})
+```
+> Status listbox shows Submitted, Under Review, Approved, Rejected, Withdrawn.
+
+* Select multiple statuses
+```js
+I.click({role:'option', text:'Under Review'})
+I.click({role:'option', text:'Approved'})
+```
+> Listbox stays open for multi-select.
+
+* Close Status listbox
+```js
+I.pressKey('Escape')
+```
+> Combobox reads Under Review, Approved.
+
+* Open Priority and select High
+```js
+I.click({role:'combobox', text:'Priority'})
+I.click({role:'option', text:'High'})
+```
+> Priority listbox shows High, Medium, Low.
+
+* Open Business unit and select unit
+```js
+I.click({role:'combobox', text:'Business unit'})
+I.click({role:'option', text:'QA AHK risk (AHK)'})
+```
+> Business unit opens as MUI Select list; grid narrows and footer resets to page one.
+
+* Commit filters
+```js
+I.pressKey('Tab')
+```
+> Filters remain applied; grid shows matching rows.
+
+---
+
+## FLOW: filter requests by date range
+
+* Focus Submitted from and type start date
 ```js
 I.click('.MuiFormControl-root:has-text("Submitted from") span[aria-label="Month"]')
-```
-> Typing goes segment by segment; picker trigger label updates to "Choose date, selected date is Dec 1, 2026"; Clear filters button appears.
-
-* Type the Submitted from date as Dec 1 2026.
-```js
 I.type('12'); I.type('01'); I.type('2026')
 ```
-> Field masks the value as 12/01/2026; filter query fires on blur.
+> Trigger label updates; Clear filters appears.
 
-* Focus Submitted to month and type Dec 31 2026.
+* Focus Submitted to and type end date
 ```js
 I.click('.MuiFormControl-root:has-text("Submitted to") span[aria-label="Month"]')
 I.type('12'); I.type('31'); I.type('2026')
 ```
-> Second trigger label reads "Choose date, selected date is Dec 31, 2026".
+> Trigger label updates.
 
-* Blur the date field to commit the range and trigger the filter.
+* Commit range with Tab
 ```js
 I.pressKey('Tab')
 ```
-> Fields read Submitted from 12/01/2026 and Submitted to 12/31/2026; visible rows show Submitted dates inside the range; footer total reflects the narrowed set.
+> Range commits and footer total reflects narrowed set.
+
+---
+
+## FLOW: change the show scope
+
+* Open Show selector and pick scope
+```js
+I.click({role:'combobox', text:'Show'})
+I.click({role:'option', text:'Rejected in the last 30 days'})
+```
+> Combobox updates; footer resets to page one.
+
+---
+
+## FLOW: filter by assigned reviewer
+
+* Switch to Local Admin role
+```js
+I.click({role:'button', text:'Your account'})
+I.click({role:'menuitemradio', text:'Local Admin'})
+```
+> Assigned reviewer filter appears.
+
+* Open reviewer autocomplete and type query
+```js
+I.click({role:'button', text:'Open'}, '.MuiAutocomplete-root:has-text("Assigned reviewer")')
+I.type('Local')
+```
+> Assignee listbox appears.
+
+* Select reviewer
+```js
+I.click({role:'option', text:'Local Reviewer (local-reviewer@example.com)'})
+```
+> Filter displays reviewer; footer total drops.
 
 ---
 
 ## FLOW: search for a request and open its detail
 
-* Focus the top-bar Search requests box.
+* Focus global search and type request ID
 ```js
-I.click({"role":"searchbox","text":"Search requests"})
-```
-> The top-bar searchbox is the global search; the All requests grid has no free-text filter.
-
-* Type the full Request ID.
-```js
+I.click({role:'searchbox', text:'Search requests'})
 I.type('TSA-1226-00004')
 ```
-> Use the complete Request ID.
 
-* Submit the global search.
+* Submit search
 ```js
-I.pressKey("Enter")
+I.pressKey('Enter')
 ```
-> Search results grid (/search?q=) lists exactly one row with Request ID TSA-1226-00004; result count drops to 1.
+> Results grid lists one row.
 
-* Open the request detail by clicking its Request ID link.
+* Open detail
 ```js
 I.click('TSA-1226-00004', '.MuiDataGrid-root')
 ```
-> Request ID links are clickable within the MUI Data Grid root.
 
 ---
+
+## FLOW: paginate the register
+
+* Advance to next page
+```js
+I.click({role:'button', text:'Go to next page'}, '.MuiTablePagination-root')
+```
+> Footer advances; previous enabled.
+
+* Return to first page
+```js
+I.click({role:'button', text:'Go to previous page'}, '.MuiTablePagination-root')
+```
+> Footer returns to first page; previous disabled.
+
+---
+
+## FLOW: export the register
+
+* Click Export in page header
+```js
+I.click({role:'button', text:'Export'}, '.MuiAppBar-root')
+```
+> Download starts; register remains intact.
+
+---
+
+## ACTION: clear all filters
+
+```js
+I.click({role:'button', text:'Clear filters'})
+```

@@ -22,139 +22,132 @@ related:
   - /requests?attention=MANUAL_ASSIGNMENT
   - /review-queue
   - /search?q=Data%20Access
+  - /requests?attention=ASSIGNEE_WITHOUT_ROLE
 ---
-## FLOW: search for a request type from the Home header search box
+## FLOW: switch the acting user via the account menu
 
-* Click the header search box on the Home page to focus it before typing the query
-
-```js
-I.click({"role":"searchbox","text":"Search requests"}, ".MuiToolbar-root")
-```
-
-> The search box lives in the `.MuiToolbar-root` header bar; clicking it focuses the input so the next step types into it rather than requiring a separate locator.
-
-* Type the query "Data Access" into the focused header search box
-
-```js
-I.type("Data Access")
-```
-
-> Types into the currently focused element, so the prior click-to-focus is what makes this work.
-
-* Submit the search query to navigate to the results page
-
-```js
-I.pressKey("Enter")
-```
-
-> Lands on `/search?q=Data%20Access` with the heading `Results for "Data Access"` and a results grid showing matching requests or the empty state "No requests match". Note: the toolbar searchbox on the results page stays empty — the query is only echoed in the heading, so don't assert the searchbox value there.
-
-## FLOW: open the review queue in the all-in-my-areas view
-
-* Open the Review queue from the Home navigation
-
-```js
-I.click({"role":"link","text":"Review queue"})
-```
-
-> Lands on `/review-queue` with the "Waiting in my areas" tab selected by default; the Home "Your reviews" card offers no "All in my areas" shortcut link, so the view must be picked on the queue page itself.
-
-* Select the "All in my areas" tab in the queue tablist
-
-```js
-I.click({"role":"tab","text":"All in my areas"}, '[role="tablist"]')
-```
-
-> The tab becomes `aria-selected` and the URL switches to `/review-queue?view=all`; the grid below lists review request rows (Request IDs like TSA-...), or shows a clear empty state when the reviewer's areas have none.
-
-## FLOW: switch the acting user to Local Reviewer 2 and open the waiting review queue
-
-* Open the account menu to access the acting-user switcher
-
+* Open the account menu from the header
 ```js
 I.click({"role":"button","text":"Your account"})
 ```
-
-> The account menu lists the role switch options, including Local Reviewer 2, and marks the current acting user.
+> The popover lists a "Local user" group plus role-switch radios (Local Requester, Local Reviewer, Local Reviewer 2, Local Reviewer 3, Local Admin, Local Observer) and Sign out.
 
 * Select Local Reviewer 2 as the acting user
-
 ```js
 I.click({"role":"menuitemradio","text":"Local Reviewer 2"})
 ```
+> Choosing a `menuitemradio` switches the acting user; reviewer roles show Your reviews with Waiting in your areas / Assigned to you / Overdue links.
 
-> The acting user changes; reopening the account popover confirms Local Reviewer 2 and the reviewer’s areas (e.g. Legal).
+* Switch to Local Requester
+```js
+I.click({"role":"menuitemradio","text":"Local Requester"})
+```
+> As Local Requester the Your reviews section is gone while the What do you need? request-type cards remain.
 
-* Close the account popover
-
+* Dismiss the account menu
 ```js
 I.pressKey("Escape")
 ```
-
-> Returns to Home with the Your reviews section reflecting the newly selected reviewer.
-
-* Open the waiting review queue from the Your reviews shortcut
-
-```js
-I.click('a[href*="view=waiting"]')
-```
-
-> Opens `/review-queue?view=waiting` with the "Waiting in my areas" tab selected; the results region is scoped to the acting reviewer’s areas and may show an empty state when no requests are waiting.
+> Closes the popover without altering the current acting user.
 
 ---
 
-## FLOW: open the waiting-in-your-areas review queue from the Home shortcut
-
-* Click the "Waiting in your areas" shortcut link in the Your reviews card on Home
+## ACTION: open the waiting review queue for the acting reviewer
 
 ```js
 I.click('a[href*="view=waiting"]')
 ```
+> Opens `/review-queue?view=waiting` with the Waiting in my areas tab selected; results are scoped to the acting reviewer's areas.
 
-> The link opens `/review-queue?view=waiting`; the "Waiting in my areas" tab is active and the Review queue grid lists request rows rather than the empty state.
+---
 
-## FLOW: open the "Rejected in the last 30 days" work queue from Home
+## FLOW: search for a request type from the Home header search box
 
-* Click the "Rejected in the last 30 days" queue tile on the Home dashboard
+* Click the header search box to focus it
+```js
+I.click({"role":"searchbox","text":"Search requests"}, ".MuiToolbar-root")
+```
+> The search box lives in `.MuiToolbar-root`; clicking focuses the input.
+
+* Type the query into the focused search box
+```js
+I.type("Data Access")
+```
+> Types into the currently focused element after the click-to-focus.
+
+* Submit the search query
+```js
+I.pressKey("Enter")
+```
+> Lands on `/search?q=Data%20Access` with heading `Results for "Data Access"`; the toolbar searchbox stays empty.
+
+---
+
+## FLOW: open the review queue in the all-in-my-areas view
+
+* Open the Review queue from Home navigation
+```js
+I.click({"role":"link","text":"Review queue"})
+```
+> Lands on `/review-queue` with Waiting in my areas selected by default.
+
+* Select the All in my areas tab in the queue tablist
+```js
+I.click({"role":"tab","text":"All in my areas"}, '[role="tablist"]')
+```
+> The tab becomes `aria-selected` and the URL switches to `/review-queue?view=all`; the grid lists review request rows or an empty state.
+
+---
+
+## ACTION: open requests filtered to STEP areas with no review
+
+```js
+I.click({ role: 'link', text: 'STEP areas with no review' })
+```
+> Lands on `/requests?attention=STEP_AREA_NOT_IN_PLAN` with Show pre-set to STEP area with no review; no unfiltered request table renders.
+
+---
+
+## ACTION: open requests filtered to reviews assigned to someone without the role
+
+```js
+I.click({ role: 'link', text: 'Reviews assigned to someone without the role' })
+```
+> Lands on `/requests?attention=ASSIGNEE_WITHOUT_ROLE` with Show pre-set to Assigned to someone without the role; no unfiltered request table renders.
+
+---
+
+## ACTION: open the Rejected in the last 30 days work queue from Home
 
 ```js
 I.click('a[href*="attention=REJECTED_RECENTLY"]')
 ```
+> Opens `/requests?attention=REJECTED_RECENTLY` with Show set to Rejected in the last 30 days; footer total matches the Home tile count.
 
-> The tile links straight to `/requests?attention=REJECTED_RECENTLY`; clicking it opens the All requests list with the Filters card "Show" selector already set to "Rejected in the last 30 days". Confirm the grid lists request rows (not an empty state) and that the footer total (e.g. "1–17 of 17") matches the count on the Home tile.
+---
 
 ## FLOW: start, name, and save an AI Initiative draft so it appears in Your requests
 
 * Click the AI Initiative type tile to start a new draft
-
 ```js
 I.click('AI Initiative', '.MuiCard-root:has-text("What do you need?")')
 ```
+> Scoping to the What do you need? card targets the type tile and opens the draft request form.
 
-> Scoping to the "What do you need?" card targets the type tile and opens the draft request form.
-
-* Fill the Request name field to enable Save draft
-
+* Fill the Request name field
 ```js
 I.fillField('Request name', 'AI Initiative draft ClearContinentalMagenta102')
 ```
-
-> Filling the name enables the "Save draft" button and flips the Request name tab from Incomplete to Complete.
+> Filling the name enables Save draft and flips the Request name tab from Incomplete to Complete.
 
 * Save the draft
-
 ```js
 I.click({role:'button',text:'Save draft'})
 ```
+> The summary card reports the draft as saved instead of Not saved yet.
 
-> After saving, the summary card at the top reports the draft as saved (e.g. "Last saved <date, time>") instead of "Not saved yet".
-
-* Navigate to Home to check the Your requests card
-
+* Navigate to Home to confirm the draft in Your requests
 ```js
 I.click({role:'link',text:'Home'})
 ```
-
-> The "Your requests" card on Home lists the new draft under the entered name and shows no DIB- request ID, since drafts are not yet assigned one.
-
-
+> The Your requests card lists the new draft under the entered name with no DIB- request ID.
